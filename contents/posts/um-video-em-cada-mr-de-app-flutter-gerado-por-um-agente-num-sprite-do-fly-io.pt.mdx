@@ -1,0 +1,164 @@
+---
+title: "Um vídeo em cada MR de app Flutter, gerado por um agente num Sprite do Fly.io"
+seoTitle: "Vídeo automático em cada MR de app Flutter com um Sprite do Fly.io"
+date: "2026-11"
+description: "Todo MR de um app Flutter ganha um vídeo da nova feature, gravado por um agente num Sprite do Fly.io. O flutter test vira quadros de vídeo, os conectores guardam o token do GitHub e cada vídeo custa cerca de US$ 0,40 de modelo."
+slug: "a-video-on-every-flutter-mr-made-by-an-agent-on-a-fly-io-sprite"
+originalUrl: "https://www.linkedin.com/pulse/um-v%C3%ADdeo-em-cada-mr-de-app-flutter-gerado-por-agente-num-tiago-danin-qcarf/"
+lang: "pt"
+cover: "/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/cover.png"
+tags: ["Flutter", "Testing", "Tools", "Article"]
+---
+
+![Um vídeo em cada MR de app Flutter, gerado por um agente num Sprite do Fly.io](/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/cover.png)
+
+Há um ano eu construí um agente que controla meu celular, para poder testar meus aplicativos e gerar artefatos para mim: o [Android-Debug-Bridge-MCP](https://github.com/TiagoDanin/Android-Debug-Bridge-MCP), com a skill [adb-cli](https://github.com/TiagoDanin/Android-Debug-Bridge-MCP/blob/main/skills/adb-cli/SKILL.md). Eu uso desde então, só que surgiu uma nova necessidade. Eu trabalho no desenvolvimento de um aplicativo bancário e, às vezes, uns três prints não resolvem para mostrar o que foi resolvido. Às vezes eu preciso gravar um vídeo. Gravar isso de dentro de um emulador, usando essa skill, não é rápido.
+
+Antes de chegar no vídeo, vale separar os tipos de teste, porque a solução veio de um deles:
+
+- **Caixa preta:** enxerga o app só pela interface, sem conhecer o código. É real: o app instalado num emulador ou aparelho. Exemplo meu: o agente de ADB.
+- **Caixa branca:** tem acesso ao código e troca partes por fakes. É fictício. Exemplo meu: `flutter test` com `find.byType` e plugins falsos.
+- **Caixa cinza:** mistura os dois, com telas reais, dados controlados e gestos de usuário. É fictício, mas com a interface de verdade. Exemplo meu: o vídeo.
+
+Eu já testei meus apps assim. Eu sei que existem as coberturas, então fiquei pensando como eu poderia fazer um vídeo disso.
+
+## Como nasceu o Flutter-MR-Video-Agent
+
+Eu vinha pensando nisso até que, recentemente, a Fly.io, onde eu costumo hospedar os meus projetos, lançou uma competição para usar o Sprite para desenvolver um agente: o [Fly.io Hacksgiving 2026](https://fly.io/hacksgiving/). Então eu pensei, e se todo MR que fosse feito tivesse um agente que gerasse vídeos automaticamente, podendo ser o meu próprio ou o de outra pessoa? Foi aí que comecei o [Flutter-MR-Video-Agent](https://github.com/TiagoDanin/Flutter-MR-Video-Agent).
+
+## Transformando as capturas de tela do teste em vídeo
+
+Tem uma coisa que eu venho estudando, é que o `flutter test` consegue simular capturas de tela. É assim que o [`matchesGoldenFile`](https://api.flutter.dev/flutter/flutter_test/matchesGoldenFile.html) compara a tela com uma imagem guardada. Eu pensei, e se eu pudesse transformar essas simulações de captura em um vídeo? É exatamente isso que eu fiz.
+
+Quem faz isso é o diretor, a classe `DemoDirector`. Ele avança o relógio do teste em passos de um trigésimo de segundo, captura cada quadro e entrega os pixels ao ffmpeg:
+
+```dart
+Future<void> _captureFrame() async {
+  final boundary =
+      boundaryKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+
+  await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    image.dispose();
+    encoder.stdin.add(bytes!.buffer.asUint8List());
+    await encoder.stdin.flush();
+  });
+  framesWritten++;
+}
+```
+
+O `encoder` é um processo do ffmpeg que o próprio teste abre. Ele recebe os quadros crus e já codifica em H.264. O tempo do vídeo vem da contagem de quadros (`framesWritten / framesPerSecond`) e não do relógio da máquina, então o teste pode rodar mais devagar ou mais rápido que o vídeo e o resultado sai igual. O diretor também anota o instante de cada toque e de cada deslize, e é com essa lista que o som é mixado depois.
+
+A skill instala no app, em `tool/demo_video/`, estes arquivos:
+
+- `demo_director.dart`: o diretor, com legenda, câmera com zoom, toque, deslize e espera.
+- `demo_stage.dart`: o palco de 1080x1920, com moldura de celular, dedo visível e primeira tela.
+- `demo_runner.dart`: carrega as fontes, abre o ffmpeg e roda o roteiro dentro de um `testWidgets`.
+- `demo_logo_png.dart` e `demo_logo_svg.dart`: a logo do app.
+- `demo_app.dart`: o único arquivo por app, com a tela, os fakes de plugin e o roteiro.
+
+Só o `demo_app.dart` muda de um MR para o outro, e é o único arquivo que o Claude Code edita. Ele lê o diff, escolhe a tela real que a feature mexeu, troca por fakes os plugins que não existem no teste e escreve o roteiro. A primeira tela do vídeo mostra a logo do app, o título da mudança, o número do MR e quem o abriu:
+
+![Primeira tela do vídeo em quatro apps: Virtual Pocket, Scoreboard, Mini Cenários e Poker Trainer](/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/01-primeira-tela.png)
+
+## O que é um Sprite e por que usei
+
+Tá Tiago, mas onde o Sprite entra nisso? Um Sprite é uma microVM da Fly.io com disco persistente. Ela acorda quando recebe uma requisição, dorme quando fica sem atividade, e não cobra computação enquanto está ociosa. Se eu fosse desenvolver isso para gravar vídeo, eu teria três lugares para rodar:
+
+- **GitHub Actions:** cobra por minuto (cerca de US$ 0,012 num job de 2 minutos). O código do MR roda numa VM limpa, destruída no fim do job, e a credencial de API fica como secret dentro do job.
+- **Sprite da Fly.io:** cobra por uso (cerca de US$ 0,0055 num job de 2 minutos, supondo 2 CPUs e 4 GB em uso médio). O código roda numa microVM isolada, longe dos meus arquivos, e a credencial fica num conector, fora da máquina.
+- **Minha máquina:** de graça. O código do MR roda onde ficam meus arquivos e chaves, e o token fica no meu ambiente.
+
+Fontes: [GitHub](https://docs.github.com/en/billing/reference/actions-runner-pricing) e [Fly.io](https://fly.io/sprites/). O valor do Sprite é uma conta com um perfil que eu supus (2 CPUs e 4 GB), porque não medi o uso de cada job.
+
+Na minha máquina é de graça, mas tem o risco de eu rodar código que alguém abriu num MR, e isso nada mais é do que um script que pode ser malicioso. No GitHub CI eu teria que conectar o Claude Code e instalar a skill toda vez. O [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.html) recomenda não usar runners próprios em repositórios públicos pelo mesmo motivo, porque quem abre um PR consegue rodar código neles. O Fly.io é a solução: sandbox, preço baixo, persistente e eu consigo mandar o bot lá para dentro.
+
+Ele também tem os conectores, que me permitem usar APIs sem expor o meu token de autenticação. O conector guarda a credencial no gateway da Fly, e a máquina só diz o caminho:
+
+```bash
+curl -s "https://api.sprites.dev/v1/gateway/github/<connection_id>/repos/OWNER/REPO/pulls/33"
+```
+
+Não tem cabeçalho de autorização: o gateway reconhece que a chamada vem de dentro do Sprite e coloca a credencial. Uso dois conectores, um do GitHub com OAuth para ler o MR e comentar, e outro do tipo Custom API para subir o vídeo, já que o anexo vive em `uploads.github.com`.
+
+## Chamando o Sprite quando abro um MR
+
+Como o Sprite funciona sob demanda, eu precisava que alguém chamasse a minha máquina para acordar. Quem chama é um GitHub Action que dura segundos: ele manda uma requisição para a URL pública do Sprite e termina, sem esperar o trabalho.
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+...
+jobs:
+  trigger:
+    ...
+    steps:
+      - name: Wake the Sprite
+        env:
+          SPRITE_URL: ${{ secrets.SPRITE_URL }}
+          SPRITE_SECRET: ${{ secrets.SPRITE_SECRET }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          curl --fail-with-body -sS --max-time 30 -X POST "$SPRITE_URL/jobs" \
+            -H "X-Webhook-Secret: $SPRITE_SECRET" -H "Content-Type: application/json" \
+            -d "$(jq -n --arg repo "$GITHUB_REPOSITORY" --argjson number "$PR_NUMBER" --arg sha "$HEAD_SHA" \
+                  '{repo: $repo, number: $number, sha: $sha}')"
+```
+
+No vídeo demo eu contei isso como uma cena. Quando alguém abre um MR, sem a ferramenta o que tenho para ler é o diff. Com a ferramenta, assim que o MR abre o Sprite já comenta nele que está gerando o vídeo. O comentário aparece antes de qualquer trabalho terminar, para quem abriu o MR e para quem vai revisar saberem que o vídeo está a caminho.
+
+![Quadro do vídeo demo: de volta à conversa do MR, um comentário diz "Generating a demo video of this pull request" e que será trocado pelo vídeo](/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/05-comentario-gerando.png)
+
+Quem faz o trabalho é o Sprite, e tudo o que ele fala com o GitHub passa pelos conectores. Ele lê o MR pelo conector do GitHub, o Claude Code escreve o roteiro, o `flutter test` e o ffmpeg gravam, o vídeo sobe pelo conector de upload e o comentário que dizia "gerando" é editado e vira o vídeo. No fim o Sprite apaga o código e o vídeo e volta a dormir.
+
+![Quadro do vídeo demo: o card do GitHub Actions, o card do Sprite com os passos feitos e os pacotes "video" e "comment" voltando ao MR pelos conectores](/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/06-sprite-e-conectores.png)
+
+O fluxo inteiro fica assim:
+
+1. Eu abro o MR.
+2. O GitHub Action chama a URL do Sprite e termina.
+3. O Sprite acorda e comenta no MR: gerando o vídeo.
+4. Lê o MR e o diff pelo conector do GitHub.
+5. O Claude Code edita só o `demo_app.dart`.
+6. No `flutter test`, o diretor captura os quadros.
+7. O ffmpeg monta o vídeo e mixa a trilha e os sons.
+8. O vídeo sobe pelo conector de upload.
+9. O mesmo comentário é editado, agora com o vídeo.
+10. O Sprite apaga o código e o vídeo e volta a dormir.
+
+## O vídeo funcionando
+
+Este é o vídeo do MR #3 do Mini Cenários, que adiciona uma barra de progresso geral na tela de conquistas: a barra nova começa em 0 de 12 e vai para 2 de 12 depois que duas metas são resgatadas.
+
+![Vídeo do MR do Mini Cenários em GIF: a tela de conquistas com a barra de progresso indo de 0 de 12 para 2 de 12](/images/posts/um-video-em-cada-mr-de-app-flutter-gerado-por-um-agente-num-sprite-do-fly-io/02-video-mini-cenarios.gif)
+
+O vídeo tem 26 segundos, e o job que o gerou fechou em três tentativas, porque o Claude Code escreve o roteiro e às vezes erra o primeiro.
+
+## Quanto custou cada MR
+
+Abri seis MRs de teste em quatro apps. O custo de cada um vem do relatório que o Claude Code entrega ao fim do job:
+
+- Virtual Pocket #33, botão de velocidade do ventilador: 2 tentativas, US$ 0,28.
+- Scoreboard #3, selo de vantagem no placar: 2 tentativas, US$ 0,45.
+- Scoreboard #4, selo de empate: 1 tentativa, US$ 0,27.
+- Mini Cenários #3, barra de progresso: 3 tentativas, US$ 0,55.
+- Poker Trainer #5, avaliação da lição: 3 tentativas, US$ 0,49.
+- Poker Trainer #6, medalha no ranking: 2 tentativas, US$ 0,35.
+
+O modelo foi sempre o Sonnet 5.5 em esforço baixo, e esse valor é calculado com os preços da API. Eu usei o Claude Code, que é bem mais barato que a API, então vale comparar as duas formas de pagar:
+
+- **Sem Claude Code (API por token):** cobra por milhão de tokens, US$ 2 de entrada e US$ 10 de saída no Sonnet 5.5 (leitura de cache a US$ 0,10). Os seis MRs custaram US$ 2,39.
+- **Com Claude Code (plano):** mensalidade de US$ 20 (Pro), US$ 100 (Max) ou US$ 200 (Ultra). Nada por token: o uso entra no limite do plano. Os seis MRs equivalem a 12% do Pro, 2,4% do Max ou 1,2% do Ultra.
+
+Fontes: [preços da API](https://platform.claude.com/docs/en/about-claude/pricing) e [planos](https://claude.com/pricing). O `claude -p` logado com a conta do plano continua consumindo o limite da assinatura. A fração da mensalidade é só uma ordem de grandeza, porque a Anthropic mede o limite do plano em uso e não em dólares.
+
+## Conclusão
+
+Eu queria mostrar o que uma feature nova resolveu sem gravar de dentro de um emulador e sem rodar na minha máquina o código que alguém abriu num MR. Hoje, assim que abro um MR, ele ganha um comentário dizendo que o vídeo está sendo gerado, e esse mesmo comentário vira um vídeo vertical de menos de 30 segundos, feito a partir dos testes que o app já tem, por cerca de US$ 0,40 de modelo (nada por token com o plano do Claude Code), e a máquina custou centavos no Fly.io.
+
+O vídeo mostra a interface real do app, mas não é um aparelho. Ele não substitui o agente de ADB nem a QA num aparelho. Outro limite é a segurança: o código do MR roda como o mesmo usuário do servidor, então um MR mal-intencionado poderia ler o token do Claude Code. Por isso o servidor ignora MRs de fork e só aceita os repositórios da lista.
+
+O próximo passo é o GitLab, porque o servidor ainda só fala com o GitHub. Enquanto isso, o repositório tem um app de exemplo e MRs abertos nele para você ver o resultado: o [#1](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/1) com as setas de subir e descer, o [#2](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/2) com o botão de somar maior e o [#3](https://github.com/TiagoDanin/Flutter-MR-Video-Agent/pull/3) com o botão de desfazer. O código e a demonstração em vídeo estão em [github.com/TiagoDanin/Flutter-MR-Video-Agent](https://github.com/TiagoDanin/Flutter-MR-Video-Agent).
