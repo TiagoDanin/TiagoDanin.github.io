@@ -114,7 +114,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         jobTitle: 'Mobile Developer & Security Researcher',
         description: 'Mobile Developer specializing in Flutter, React Native, iOS & Android. Open source contributor and bug hunter on HackerOne.',
         knowsAbout: [
-          'Flutter', 'React Native', 'iOS Development', 'Android Development',
+          'Flutter', 'Dart', 'Firebase', 'React Native', 'iOS Development', 'Android Development',
           'Swift', 'Kotlin', 'TypeScript', 'JavaScript',
           'Cybersecurity', 'Bug Bounty', 'Open Source', 'DevOps',
         ],
