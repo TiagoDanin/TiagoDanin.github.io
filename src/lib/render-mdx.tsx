@@ -1,5 +1,6 @@
 import { compile, run, type RunOptions } from '@mdx-js/mdx';
 import rehypeShiki from '@shikijs/rehype';
+import remarkGfm from 'remark-gfm';
 import { Fragment } from 'react';
 import { jsx, jsxs } from 'react/jsx-runtime';
 import { YouTubeEmbed } from '@/components/ui/YouTubeEmbed';
@@ -56,6 +57,8 @@ export async function renderMdx(source: string, variant: string = DEFAULT_VARIAN
   const code = String(
     await compile(source, {
       outputFormat: 'function-body',
+      // MDX is CommonMark only: without GFM a pipe table renders as one paragraph.
+      remarkPlugins: [remarkGfm],
       rehypePlugins: [
         [
           rehypeShiki,

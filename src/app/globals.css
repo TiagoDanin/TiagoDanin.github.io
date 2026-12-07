@@ -419,6 +419,31 @@
   margin-bottom: 1.25em;
 }
 
+/*
+ * GFM tables (remark-gfm in render-mdx). `display: block` is what lets a wide
+ * table scroll sideways on a phone instead of stretching the page.
+ */
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin-bottom: 1.25em;
+  font-size: 0.9375em;
+}
+
+.prose th, .prose td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.5em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background-color: hsl(var(--secondary));
+  font-weight: 600;
+}
+
 .prose hr {
   border-color: hsl(var(--border));
   margin: 2em 0;

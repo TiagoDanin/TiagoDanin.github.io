@@ -74,6 +74,9 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
 
+  /** Stops `next dev` from writing its AGENTS.md block; the rules live in CLAUDE.md. */
+  agentRules: false,
+
   /**
    * Shiki highlights the MDX code blocks at build time. Left in the bundle,
    * webpack pulls its ~200 grammar files and the Oniguruma wasm through the
