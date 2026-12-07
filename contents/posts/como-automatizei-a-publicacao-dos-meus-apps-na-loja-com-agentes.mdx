@@ -1,0 +1,171 @@
+---
+title: "How I Automated Publishing My Apps to the Store with Agents"
+seoTitle: "Claude Code Skill to Publish Apps on Google Play with Agents"
+date: "2026-12"
+description: "A Claude Code skill that takes an app from an empty Play Console to Changes in review. Phases in files, state in YAML, the Orca browser, the Google Play Developer API and the exact point where it stops."
+slug: "how-i-automated-publishing-my-apps-to-the-store-with-agents"
+originalUrl: "https://www.linkedin.com/pulse/como-automatizei-publica%C3%A7%C3%A3o-dos-meus-apps-na-loja-com-tiago-danin-cjwtf/"
+lang: "en"
+cover: "/images/posts/como-automatizei-a-publicacao-dos-meus-apps-na-loja-com-agentes/cover-en.png"
+tags: ["Flutter", "Android", "Tools", "Article"]
+---
+
+![How I automated publishing my apps to the store with agents](/images/posts/como-automatizei-a-publicacao-dos-meus-apps-na-loja-com-agentes/cover-en.png)
+
+Today I will tell the story of how I automated launching an app on the store so it ships in one Claude Code session. Before that, publishing a new app cost 4 to 8 hours of Play Console. I will show how I built the skill and how I automated each part.
+
+The skill was born on September 4, 2026, on Flag QWZ, and it has now gone through more than 10 submitted apps. Scoreboard, a scoreboard app of mine, for example, went from a nonexistent app in the Play Console to "Changes in review" in a single session.
+
+Those hours do not go into anything hard, but into a long process, full of screens, where it is easy to lose the point where I stopped. To hand this to an agent, I had to solve one thing at a time: teach the path, remember what was already done, work the console and know where to stop.
+
+## What you need first
+
+To follow the same path, you need four things: Claude Code or Codex installed, Orca, a developer account on the Play Console (the dashboard where you publish to Google Play) already signed in on the Orca browser, and the app's Flutter project.
+
+[Orca](https://orca.dev) is a desktop app for working with agents that ships an embedded browser and an `orca` command to control it.
+
+## First, teach the path
+
+With that installed, the agent can already click, but it does not know what to do or in what order. The skill teaches that. To build yours, the first file is `SKILL.md`, which works as an index. This is a start, summarized from mine:
+
+```markdown
+---
+name: publish-store
+description: "Publishes a Flutter app to Google Play, phase by phase. Use when I ask
+to publish to the store, upload to the Play Store or set up the listing."
+---
+# Publish Store
+
+Before anything else, read publish-store.yaml and continue from the first pending task.
+
+## Phases
+1. App identity and registration: read references/phase-1-play-store.md
+2. Store listing: read references/phase-2-play-store.md
+3. Assets: read references/phase-3-assets.md
+4. In-app purchases (skip if it sells nothing): read references/phase-4-purchases.md
+5. Upload and submission: read references/phase-5-submission.md
+
+## Rules
+- Do not run git push. Build the command and ask me to run it.
+- Do not tick an attestation or accept a term on my behalf.
+- Do not decide prices: bring the data and the math.
+- Submit only with my authorization for that version.
+```
+
+The `description` is how Claude Code decides to call the skill, so write there the phrases you would use to ask for it. The phases live in separate files, so you can write only the first one for now.
+
+## The first step is very manual
+
+`SKILL.md` gives the path, but it does not say where on it this app is. Since the publishing process is long, to keep more control I use a YAML that stores the status of each skill task. Each app has its own `publish-store.yaml`, with each task `done` or `pending` and the decision taken in a comment. The one for a new app starts almost empty:
+
+```yaml
+schema: 1
+google_play:
+  application_id: ""      # comes from the repository, confirmed by you
+  listing_exists: false   # does the app exist in the console?
+tasks:
+  google_play:
+    create_app_registration: pending
+```
+
+With the path and the state ready, the first `pending` task of a new app comes up, and this is where the biggest limit shows. Creating the app in the console, answering the App content declarations, choosing countries and opening the Publishing overview are steps the Google Play API does not cover. That is why an app's first publication is the most manual part, and it is where Orca works.
+
+Before opening the console, phase 1 reads the app's identity from the repository itself. Writing the commands in the phase keeps the model from choosing where to look on its own. This is the start of `references/phase-1-play-store.md`:
+
+```bash
+# technical name of the Dart package
+grep -m1 '^name:' <app>/pubspec.yaml
+
+# application id and namespace
+grep -nE 'applicationId|namespace' <app>/android/app/build.gradle.kts
+
+# declared version
+grep -m1 '^version:' <app>/pubspec.yaml
+```
+
+If the `applicationId` is defined more than once, the phase stops and asks which one goes to the store, because publishing with the wrong id uploads to another app.
+
+After the commands, the same file describes in order: show what was found and wait for my confirmation, look for the app in the console, create it if it does not exist, fill in the "Set up your app" tasks and record each result in the YAML.
+
+## That is why I control the console with Orca
+
+If the API does not do this part, someone has to click. To publish, I use Orca. The reason is that it lets me control the browser on the Google Play Console without breaking my workflow, and it does not need the window in focus. That matters because the Play Console has many long forms.
+
+The skill uses the session that is already signed in on the Orca browser, without asking for a password. These are the basic commands it uses:
+
+```bash
+orca tab create --url https://play.google.com/console --json   # opens the console
+orca snapshot                    # lists the page elements, with an id for each
+orca click --element e12         # clicks the element by id
+```
+
+You do not type these commands: write in the phase file that the skill must use them. But clicking is not enough, and what holds the automation together is a loop the skill repeats on every console task:
+
+![The skill's loop on each console task: observe, fill in, save, re-read the screen and only then record in the YAML](/images/posts/como-automatizei-a-publicacao-dos-meus-apps-na-loja-com-agentes/console-loop-en.png)
+
+The re-read exists because the click returns `ok: true` when it delivered the command, not when the page reacted. A clicked button does not prove the form was saved.
+
+## Once published, the API
+
+Once the app is published, it makes no sense to repeat the clicks for every version, and you can use the Google Play Developer API. For the script to talk to it, you need a service account. A service account is a Google Cloud robot user, and to create yours the path is the [official guide](https://developers.google.com/android-publisher/getting_started):
+
+1. Create a project in Google Cloud and enable the Google Play Developer API.
+2. Create the service account and download the JSON key.
+3. In the Play Console, under Users and permissions, invite its email and give it only the permissions it needs.
+
+Keep the key out of git. With it ready, you can ask Claude Code itself for the script:
+
+```text
+Write scripts/play_api.py for the Google Play Developer API (androidpublisher v3).
+The service account key comes from the PLAY_SA_JSON variable and is never printed.
+Commands: check, status, listing, images, release and datasafety.
+With no flag, validate and discard the edit. --hold saves without sending to review.
+--commit sends to review.
+```
+
+The script talks to the API through that service account and covers the texts, the images, the AAB with name and notes, the track state and the Data safety form:
+
+```bash
+python -I play_api.py check      <package>
+python -I play_api.py listing    <package> --store <repo>/store
+python -I play_api.py images     <package> --store <repo>/store
+python -I play_api.py release    <package> --aab app.aab --track production --name "1.3.0 (4)"
+python -I play_api.py datasafety <package> --csv data-safety.csv
+```
+
+With no flag, the command only rehearses. `--hold` saves without sending, and `--commit` saves and, on an app that is already published, sends it to review. On an app that has never been published, `release` needs `--draft`.
+
+With that, the split between the two paths ended up like this:
+
+| Step                                                                 | Path                           |
+| -------------------------------------------------------------------- | ------------------------------ |
+| Create the app, App content declarations, countries, Publishing overview | Orca, through the console  |
+| Listing texts and images                                             | `listing` and `images`, through the API |
+| AAB (the app package), version name and notes                        | `release`, through the API     |
+| Data safety                                                          | `datasafety`, through the API  |
+
+The browser script stays in every phase, because it holds whenever the API fails or does not cover the case. Version 1.3.0 of Love Wrapped, for example, was sent by the script. All of this was confirmed on Google Play. Flag QWZ is different: there the CI (the server that builds the app) sends the AAB, and the skill only prepares and validates.
+
+## Knowing where to stop
+
+With Orca and the API, the skill can already get to the end on its own, and that is exactly why I had to define where the end is. Uploading the build puts nothing in review, because submission is a separate step. So I defined that, for the skill, "published" means "Changes in review" read on the Publishing overview, and it stops there. It does not wait for approval or for the release. Through the API the rule is the same: without `--commit` nothing goes to review (`--hold` only saves), and with it, on an app that is already published, the upload is already the submission.
+
+For the skill not to go past that on its own, there are the rules you saw in `SKILL.md`. They do not stop the skill from filling in App content. It answers the declarations from the app's code, but the attestation is only ticked with my authorization, which I can give once at the start.
+
+A goal I state, like "only stop when the production build is in review", counts as authorization for that version. That is how Scoreboard went all the way in one session.
+
+Stopping in the right place also requires proving it got there. It is the same distrust as the click: at the end of each version, the skill records in the YAML what it read in the console, not what it thinks happened. For Love Wrapped, the path of 1.3.0 was this:
+
+![Path of Love Wrapped version 1.3.0: release with --commit, re-reading the Publishing overview and recording in the YAML only if the state read is Changes in review](/images/posts/como-automatizei-a-publicacao-dos-meus-apps-na-loja-com-agentes/release-path-en.png)
+
+When it cannot confirm, the rule is to say so, instead of reporting success.
+
+## Conclusion
+
+This let me publish more than 10 apps quickly to the store, and I also automated the ASO part. But that is a story for another post.
+
+The process can also be done for App Store Connect, following the same logic: phases in files, state in the YAML, re-reading the screen and stopping where authorization is missing.
+
+The full `SKILL.md`, with all ten steps, is in this [gist](https://gist.github.com/TiagoDanin/bea50d9a7c1058e24cb1484a76769d10) (in Portuguese).
+
+If you want to build yours, I would start with a single step, like the store listing, and make it work up to the point where you have to decide. Only then would I expand. Which step of your publishing would you automate first?
