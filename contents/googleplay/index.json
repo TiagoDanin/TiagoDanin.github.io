@@ -3,7 +3,7 @@
 		"name": "Stone World",
 		"slug": "stone-world",
 		"tagline": "Push the rune stones home. No timers, no lives.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.stoneworld",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.stoneworld&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "A push box puzzle in pixel art: push rune stones onto an ancient altar, take keys from chests and open gates across 20 hand-made chambers.",
 		"storeDescription": "Stone World is a Sokoban-style puzzle game in pixel art. In each chamber you push rune stones onto an ancient altar, take keys from chests and open the gates in the way, and when every rune is lit the portal to the next chamber opens. A stone only moves when you push it, so a stone pushed into a corner stays there, and restarting is always one tap away. There are 20 hand-made chambers, no timers and no lives, and everything works offline. The game is free, with a full-screen ad after every fifth chamber and one optional purchase that opens every chamber and removes the ads.",
 		"category": "Games",
@@ -126,7 +126,7 @@
 			"privacy",
 			"video"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/wrapped-love-stories/icon.webp",
 		"screenshots": [
 			{
@@ -209,7 +209,7 @@
 			"gamification",
 			"offline"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/poker-trainer/icon.webp",
 		"screenshots": [
 			{
@@ -292,7 +292,7 @@
 			"offline",
 			"event-sourcing"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/scoreboard/icon.webp",
 		"screenshots": [
 			{
@@ -398,7 +398,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "FlyControl",
@@ -448,7 +448,7 @@
 			"cloud",
 			"ios"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/flycontrol/icon.webp",
 		"screenshots": [
 			{
@@ -477,7 +477,7 @@
 		"name": "CAM Covers",
 		"slug": "cam-covers",
 		"tagline": "Make your photos look like real music album covers.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Turns a photo into a music player screen with your own song title and artist, ready to share.",
 		"storeDescription": "CAM Covers turns your photos into music album covers inspired by real music players, from a grunge rock album to a dreamy lo-fi single. Pick a player style, drop in a photo, type the song title and artist, and share the result on Instagram, WhatsApp, Facebook or TikTok. Everything is rendered on your phone, with no account.",
 		"category": "Photography",
@@ -549,7 +549,7 @@
 		"name": "Direção Fácil",
 		"slug": "direcao-facil",
 		"tagline": "Pass your CNH exam. 5 minutes a day.",
-		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil",
+		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Gamified app to help Brazilians pass the CNH theory exam with short lessons and DETRAN-style quizzes.",
 		"storeDescription": "Direção Fácil is the complete app for passing the theory test of the Brazilian driver's license (CNH) and actually learning traffic law. Study by topic in learning trails, practise with DETRAN-style questions based on the traffic code, and see which topics still cost you points. The real test has 30 multiple-choice questions and you pass with 21. Not affiliated with DETRAN, SENATRAN or any government agency.",
 		"category": "Education",
@@ -628,7 +628,7 @@
 		"name": "Idle Elevator",
 		"slug": "idle-elevator",
 		"tagline": "How high can your elevator go?",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Idle clicker game where you manage an elevator that never stops climbing. Upgrade attributes, collect coins, and unlock prestige bonuses.",
 		"storeDescription": "Idle Elevator is an idle clicker game where you manage an elevator that climbs endlessly. Tap to earn extra coins while the elevator rises automatically, pick up passengers for a 3x income bonus, chain combos to multiply earnings, and hit BOOST to accelerate the elevator by 5x. Invest in Speed, Capacity and Profit upgrades, buying in bulk with 10x, 100x or MAX. Reach enough floors to unlock prestige and restart with permanent income bonuses. Your elevator keeps earning offline for up to 4 hours.",
 		"category": "Games",
@@ -706,7 +706,7 @@
 		"name": "The Slime Dungeon",
 		"slug": "the-slime-dungeon",
 		"tagline": "Surrounded by adorable danger. How long can you last?",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Survive in a dungeon full of slimes! You are stuck with adorable creatures. How long can you survive?",
 		"storeDescription": "You wake up trapped in a dungeon filled with slimes: cute, relentless and closing in. Move with the joystick, aim your fireballs and keep an eye on your stamina. Open chests for potions, survive the growing waves and put your score on the Google Play Games leaderboard. Built with Flutter and the Bonfire game engine.",
 		"category": "Games",
@@ -779,7 +779,7 @@
 		"name": "Virtual Pocket Air Conditioning",
 		"slug": "virtual-pocket-air-conditioning",
 		"tagline": "An air conditioner hum, in your pocket.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "A virtual air conditioner in your pocket: one button, a wind animation and the continuous hum of an AC unit.",
 		"storeDescription": "Virtual Pocket Air Conditioning turns your phone into a pretend air conditioner. Press the power button and the hum of an AC unit fades in, with cool air waves on screen. It does not cool anything, but plenty of people sleep better with that sound in the background. Built as a fun project to study animations in Flutter.",
 		"category": "Health & Fitness",
@@ -924,7 +924,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "Mini Cenários",
@@ -975,7 +975,7 @@
 			"decorating"
 		],
 		"iconImage": "/images/apps/mini-cenarios/icon.webp",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"screenshots": [
 			{
 				"src": "/images/apps/mini-cenarios/en/screenshot-1.webp",
@@ -1298,7 +1298,7 @@
 	{
 		"name": "SwipeClean",
 		"slug": "swipeclean",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.swipe_clean",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.swipe_clean&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"tagline": "Clean your gallery with a swipe.",
 		"description": "A photo and video cleaner: swipe to keep or mark, compare similar photos side by side, find identical copies by origin and compress instead of deleting.",
 		"storeDescription": "SwipeClean shows one photo or video at a time: swipe one way to keep it, the other to mark it for deletion. Nothing is deleted until you review the To delete list and confirm, and on Android 11 or newer what you delete goes to the system trash. Similar photos appear side by side and you pick the one that stays. Identical copies are matched by file content and shown by origin (Camera, WhatsApp, Downloads), with the camera original suggested. Videos and photos can be compressed instead of deleted, in the same album with the same date. The analysis runs on the phone and your gallery never leaves it. Free, with ads after many decisions and one lifetime Premium, in English and Portuguese.",
@@ -1438,7 +1438,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "Petmob",

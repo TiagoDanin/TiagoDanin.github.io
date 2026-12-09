@@ -3,7 +3,7 @@
 		"name": "Stone World",
 		"slug": "stone-world",
 		"tagline": "Empurre as pedras rúnicas até o altar. Sem relógio, sem vidas.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.stoneworld",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.stoneworld&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Um quebra-cabeça de empurrar caixas em pixel art: leve pedras rúnicas até um altar antigo, pegue chaves em baús e abra portões em 20 câmaras feitas à mão.",
 		"storeDescription": "Stone World é um jogo de quebra-cabeça no estilo Sokoban, em pixel art. Em cada câmara você empurra pedras rúnicas até um altar antigo, pega chaves em baús e abre os portões que estão no caminho, e quando todas as runas acendem o portal para a próxima câmara se abre. A pedra só anda quando é empurrada, então uma pedra encostada num canto fica ali, e recomeçar está sempre a um toque. São 20 câmaras feitas à mão, sem relógio e sem vidas, e tudo funciona offline. O jogo está em inglês e é gratuito, com um anúncio em tela cheia a cada cinco câmaras e uma compra opcional que abre todas as câmaras e remove os anúncios.",
 		"category": "Jogos",
@@ -126,7 +126,7 @@
 			"privacy",
 			"video"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/wrapped-love-stories/icon.webp",
 		"screenshots": [
 			{
@@ -209,7 +209,7 @@
 			"gamification",
 			"offline"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/poker-trainer/icon.webp",
 		"screenshots": [
 			{
@@ -292,7 +292,7 @@
 			"offline",
 			"event-sourcing"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/scoreboard/icon.webp",
 		"screenshots": [
 			{
@@ -398,7 +398,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "FlyControl",
@@ -448,7 +448,7 @@
 			"cloud",
 			"ios"
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/flycontrol/icon.webp",
 		"screenshots": [
 			{
@@ -477,7 +477,7 @@
 		"name": "CAM Covers",
 		"slug": "cam-covers",
 		"tagline": "Transforme suas fotos em capas de álbum de verdade.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Transforma uma foto numa tela de player de música, com o título e o artista que você quiser, pronta para compartilhar.",
 		"storeDescription": "O CAM Covers transforma suas fotos em capas de álbum inspiradas em players de música de verdade, de um disco de rock grunge a um single lo-fi. Escolha um estilo de player, coloque uma foto, digite o título da música e o artista, e compartilhe no Instagram, WhatsApp, Facebook ou TikTok. Tudo é montado no seu celular, sem conta.",
 		"category": "Fotografia",
@@ -549,7 +549,7 @@
 		"name": "Direção Fácil",
 		"slug": "direcao-facil",
 		"tagline": "Passe na prova da CNH. 5 minutos por dia.",
-		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil",
+		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "App gamificado para passar na prova teórica da CNH, com lições curtas e simulados no estilo do DETRAN.",
 		"storeDescription": "O Direção Fácil é o app completo para passar na prova teórica da CNH e aprender legislação de trânsito de verdade. Estude por tema em trilhas, pratique com questões no estilo do DETRAN baseadas no CTB e veja quais temas ainda te custam pontos. A prova tem 30 questões de múltipla escolha e aprova quem acerta 21. Não é afiliado ao DETRAN, à SENATRAN nem a nenhum órgão do governo.",
 		"category": "Educação",
@@ -628,7 +628,7 @@
 		"name": "Idle Elevator",
 		"slug": "idle-elevator",
 		"tagline": "Até onde seu elevador consegue subir?",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Jogo idle clicker em que você cuida de um elevador que nunca para de subir. Melhore atributos, junte moedas e desbloqueie bônus de prestígio.",
 		"storeDescription": "Idle Elevator é um jogo idle clicker em que você cuida de um elevador que sobe sem parar. Toque para ganhar moedas extras enquanto ele sobe sozinho, pegue passageiros para triplicar a renda, emende combos para multiplicar os ganhos e acione o BOOST para deixar o elevador 5x mais rápido. Invista em Velocidade, Capacidade e Lucro, comprando de 10x, 100x ou MAX. Chegue longe o bastante para liberar o prestígio e recomeçar com bônus de renda permanentes. O elevador continua rendendo offline por até 4 horas.",
 		"category": "Jogos",
@@ -706,7 +706,7 @@
 		"name": "The Slime Dungeon",
 		"slug": "the-slime-dungeon",
 		"tagline": "Cercado de um perigo fofo. Quanto tempo você aguenta?",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Sobreviva numa masmorra cheia de slimes! Você está preso com criaturas adoráveis. Quanto tempo consegue sobreviver?",
 		"storeDescription": "Você acorda preso numa masmorra cheia de slimes: fofos, incansáveis e cada vez mais perto. Ande com o joystick, mire as bolas de fogo e fique de olho na sua energia. Abra baús para achar poções, sobreviva às ondas que só crescem e coloque sua pontuação no ranking do Google Play Games. Feito com Flutter e o motor de jogo Bonfire.",
 		"category": "Jogos",
@@ -779,7 +779,7 @@
 		"name": "Virtual Pocket Air Conditioning",
 		"slug": "virtual-pocket-air-conditioning",
 		"tagline": "O barulhinho do ar-condicionado, no bolso.",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"description": "Um ar-condicionado virtual no bolso: um botão, uma animação de vento e o zumbido contínuo de um aparelho de ar.",
 		"storeDescription": "O Ar Condicionado Virtual de Bolso transforma o celular num ar-condicionado de mentira. Aperte o botão e o zumbido do aparelho vai subindo, com ondas de ar frio na tela. Ele não esfria nada, mas muita gente dorme melhor com esse som ao fundo. Nasceu como projeto para estudar animações no Flutter.",
 		"category": "Saúde e fitness",
@@ -924,7 +924,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "Mini Cenários",
@@ -975,7 +975,7 @@
 			"decorating"
 		],
 		"iconImage": "/images/apps/mini-cenarios/icon.webp",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"screenshots": [
 			{
 				"src": "/images/apps/mini-cenarios/br/screenshot-1.webp",
@@ -1298,7 +1298,7 @@
 	{
 		"name": "SwipeClean",
 		"slug": "swipeclean",
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.swipe_clean",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.swipe_clean&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"tagline": "Limpe sua galeria com um deslize.",
 		"description": "Um limpador de fotos e vídeos: deslize para manter ou marcar, compare fotos parecidas lado a lado, ache cópias idênticas por origem e comprima em vez de excluir.",
 		"storeDescription": "O SwipeClean mostra uma foto ou vídeo por vez: deslize para um lado para manter, para o outro para marcar para excluir. Nada é apagado até você revisar a lista Para excluir e confirmar, e no Android 11 ou mais novo o que você exclui vai para a lixeira do sistema. Fotos parecidas aparecem lado a lado e você escolhe a que fica. Cópias idênticas são encontradas pelo conteúdo do arquivo e mostradas por origem (Câmera, WhatsApp, Downloads), com a original da câmera sugerida. Vídeos e fotos podem ser comprimidos em vez de excluídos, no mesmo álbum e com a mesma data. A análise acontece no celular e a galeria não sai dele. Grátis, com anúncios depois de muitas decisões e um Premium vitalício, em português e inglês.",
@@ -1438,7 +1438,7 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
 	},
 	{
 		"name": "Petmob",
