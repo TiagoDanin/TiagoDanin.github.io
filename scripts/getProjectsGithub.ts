@@ -3,13 +3,15 @@ import fs from 'fs'
 
 const baseUrl = (page: number): string => `https://api.github.com/users/TiagoDanin/repos?page=${page}&per_page=100`
 const pages: number[] = [0,1,2]
+const token = process.env.GITHUB_TOKEN
+const headers = token ? { Authorization: `Bearer ${token}` } : undefined
 
 let allProjects: any[] = []
 
 const main = async (): Promise<void> => {
 	console.log('Get github projects')
 	for (const page of pages) {
-		const response = await fetch(baseUrl(page))
+		const response = await fetch(baseUrl(page), { headers })
 		const data = await response.json() as any
 		if (!Array.isArray(data)) {
 			console.error(`GitHub API error on page ${page} (status ${response.status}):`, data)
