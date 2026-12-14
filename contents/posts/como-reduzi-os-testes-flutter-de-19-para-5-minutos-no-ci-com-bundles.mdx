@@ -1,0 +1,213 @@
+---
+title: "How I Cut Flutter Tests from 19 to 5 Minutes in CI with Bundles"
+seoTitle: "Faster Flutter Tests in CI with Bundles: from 19 to 5 Minutes"
+date: "2026-12"
+description: "How running many Flutter test files inside one bundle took a CI job from 19m20s to 5m46s without deleting any of the 4511 tests, and the shared state failures that showed up along the way."
+slug: "how-i-cut-flutter-tests-from-19-to-5-minutes-in-ci-with-bundles"
+originalUrl: "https://www.linkedin.com/pulse/como-reduzi-os-testes-flutter-de-19-para-5-minutos-ci-tiago-danin-ka3kf/"
+lang: "en"
+cover: "/images/posts/como-reduzi-os-testes-flutter-de-19-para-5-minutos-no-ci-com-bundles/cover-en.png"
+tags: ["Flutter", "Testing", "DevOps", "Article"]
+---
+
+![How I cut Flutter tests from 19 to 5 minutes in CI with bundles](/images/posts/como-reduzi-os-testes-flutter-de-19-para-5-minutos-no-ci-com-bundles/cover-en.png)
+
+The other day I ran into a problem I had to solve: one of the pipelines of an app of ours, at Idopter Labs, took more than 19 minutes. The CI job ran 4511 tests spread across 378 files. Today the same job finishes in ~5m40s, with no test deleted and the pipeline coverage intact.
+
+Most of the gain came from running many test files inside a single file, the bundle. I will show how to set this up in your suite and, above all, the failures that appeared once the files started sharing global state that stayed hidden while they ran one at a time.
+
+## What you need first
+
+To follow the same path you need four things: a Flutter project with many `*_test.dart` files, a CI job that runs all of them, the current time of each step in that job, so you have something to compare against, and a way to generate code before the tests, which here is a Dart script.
+
+It also helps to know how many cores the runner (the machine that executes the job) has. The API of our self-hosted GitLab does not tell, so I added a line to the job:
+
+```bash
+echo "RUNNER vcpus=$(nproc) memory_mb=$(free -m | awk '/Mem:/{print $2}') cgroup_cpu=$(cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo n/a)"
+# RUNNER vcpus=4 memory_mb=7940 cgroup_cpu=max 100000
+```
+
+That is 4 shared vCPUs and 7.9 GB of memory. I was testing on an 8-core Mac, so any gain I saw there would reach CI smaller.
+
+## Where the 19 minutes were
+
+I started with the tests, running the whole suite with `--machine`, because it produces a JSON with the result of each test and that lets me filter the suite. The 1588 `testWidgets` added up to 190 seconds, there were 1412 calls to `pumpAndSettle` spread over 148 files, and some ViewModel tests took 10 to 24 seconds waiting on real `Future.delayed` calls. It was slow, but none of that explained 19 minutes on its own.
+
+The rest of the time was in the job itself:
+
+```yaml
+- flutter analyze --fatal-infos --no-pub
+- flutter test test --no-pub --concurrency=50 --coverage --machine --fail-fast > flutter_test_machine.json || TEST_EXIT=$?
+- tojunit -o report.xml < flutter_test_machine.json
+- lcov --ignore-errors unused --extract coverage/lcov.info '*/utils/*' '*/domain/providers/*' '*_view_model.dart' -o coverage/lcov.info
+```
+
+I saw three problems in this snippet. `analyze` ran to the end before the first test, so both times added up. `--coverage` instrumented the whole suite, but `lcov --extract` then threw away everything outside `utils`, `domain/providers` and `*_view_model.dart`. And `--concurrency=50` asked for 50 test processes at once on a 4 vCPU machine.
+
+There was one more cost that does not show up in the JSON. `flutter test` compiles each test file and starts a `flutter_tester` process for it, and `--concurrency` sets how many of those files run in parallel (without the flag, Flutter uses half of the cores, which matches what I measured on the Mac). With 378 files, the fixed cost repeats 378 times, and changing only the flag removes none of those repetitions.
+
+## One test file that imports all the others
+
+To pay for compiling and starting processes fewer times, the way out is to have fewer files. The bundle is a generated `.dart` file that imports several `*_test.dart` files and calls the `main()` of each one inside a `group`. A single process loads and runs all of them.
+
+![How flutter test runs by default, with one process per file, and how I wanted it, with one process for many files](/images/posts/como-reduzi-os-testes-flutter-de-19-para-5-minutos-no-ci-com-bundles/process-per-file-vs-bundle-en.png)
+
+I wrote the generator myself because the idea fits in about 100 lines of Dart, and I wanted to decide which files go into each bundle and be able to change the generated code when something broke. Mine is [in this Gist](https://gist.github.com/TiagoDanin/092caefabf3b2d62bdc74a234fbb2d52). If you would rather adapt it to your project, you can ask an agent:
+
+```text
+Write scripts/generate_test_bundles.dart. It lists the *_test.dart files in test/,
+distributes them into N bundles balanced by size and generates
+test/test_bundle/bundle_<n>_test.dart, importing each file with an alias
+and calling its main() inside a group named after the file path.
+```
+
+The balancing is simple: files are sorted from largest to smallest and each one goes to the lightest bundle so far.
+
+```dart
+testFiles.sort((first, second) => second.lengthSync().compareTo(first.lengthSync()));
+
+final shards = List.generate(shardCount, (_) => <File>[]);
+final shardSizes = List.filled(shardCount, 0);
+for (final file in testFiles) {
+  final lightestShard = shardSizes.indexOf(
+    shardSizes.reduce((first, second) => first < second ? first : second),
+  );
+  shards[lightestShard].add(file);
+  shardSizes[lightestShard] += file.lengthSync();
+}
+```
+
+Each bundle looks roughly like this (the paths are illustrative):
+
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import '../../utils/a_test.dart' as t0;
+import '../../domain/providers/b_test.dart' as t1;
+
+void main() {
+  group('utils/a_test.dart', () {
+    t0.main();
+  });
+  group('domain/providers/b_test.dart', () {
+    t1.main();
+  });
+}
+```
+
+The name has to end in `_test.dart`, because `flutter test <folder>` only discovers files with that suffix. The `test/test_bundle/` folder goes into `.gitignore` and into the `exclude` list of `analysis_options.yaml`. Files with `main() async`, 42 in my case, stay out of the bundles, and the generator lists each one in a `standalone.txt` so `flutter test` runs them separately.
+
+PS: `flutter test` already has `--total-shards` and `--shard-index`, but they split tests across separate runs, and each run still compiles and starts one process per file.
+
+## Coverage only on the tests that feed the number
+
+The other problem was coverage: `--coverage` on everything cost at least 1 extra minute to measure files the pipeline throws away. So the generator now builds two groups of bundles. The coverage group gets the tests from `utils` and `domain/providers`, the ones in the mirror folder of a ViewModel and any test that imports a `*_view_model.dart`. The rest runs without instrumentation.
+
+![The 378 files split into two groups of bundles, one run with coverage and the other without](/images/posts/como-reduzi-os-testes-flutter-de-19-para-5-minutos-no-ci-com-bundles/coverage-groups-en.png)
+
+Looking at the imports matters because many ViewModels are only exercised by screen tests. That left 202 files in the coverage group and 176 in the other one. Still separate, without bundles, the first ran in 1m46s and the second in 52s on the Mac. What was left was actually joining the files.
+
+## The 91 failures of the first bundle
+
+When the bundles ran, 91 tests failed. In separate files, each one gets a clean isolate (the memory space where Dart code runs). In a bundle, they all share the same isolate, with the same singletons and global variables, and the state of one test leaks into the next.
+
+Most failures had the same message: `Type X is already registered inside GetIt`. GetIt is the package that keeps the app dependencies in a global container, and registering the same type twice is an error. I counted before touching anything: 32 files use GetIt, 244 call `ServiceLocatorMock.setup()`, which registers the singletons, and only 9 clear the container in `tearDown`. Instead of editing 244 files, I made the generator wrap each one in a `group` that resets GetIt before and after:
+
+```dart
+group('utils/a_test.dart', () {
+  setUpAll(() async {
+    await GetIt.instance.reset();
+    reset(mockClient);
+    clearInteractions(mockDio);
+  });
+  tearDownAll(() => GetIt.instance.reset());
+  t0.main();
+});
+```
+
+The 91 failures dropped to 14. The `mockClient` and `mockDio` lines came later, when a repository test expected 1 call and got 2: both are global, used by 23 files, and the recorded calls piled up.
+
+The remaining 14 were in a ViewModel test that passed on its own. The code uses `GoogleFonts.figtree()`, which downloads the font from `fonts.gstatic.com` at runtime. Tests block HTTP, so the download fails with status 400 and the exception blows up in the middle of another test in the same isolate. Turning off `allowRuntimeFetching` only swaps one exception for another, because the font is not in the assets either. In the package version used by the project, the HTTP client is a public variable, and the generator puts there a client whose response never arrives:
+
+```dart
+google_fonts_base.httpClient =
+    http_testing.MockClient((_) => Completer<http.Response>().future);
+```
+
+Since the download never completes, it never throws, and no test waits for it. With the bundles, the group without coverage went from 52s to somewhere between 15 and 19 seconds.
+
+Then came layout errors, such as `Actual: <1028.1> Which: is not a value less than <800.0>`. Eight files called `tester.binding.setSurfaceSize(const Size(1080, 1920))`, 52 times in total, and seven of them never went back to the default test size, 800 by 600. The next test inherited the larger screen.
+
+I tried to restore the size in a generated `tearDown` and got `'inTest': is not true`, because `setSurfaceSize` can only be called during a test. The whole group fell over: 114 tests passing and 2688 failing. I reverted it and fixed it at the source, with a helper that registers the restore inside the test itself, as the method documentation recommends:
+
+```dart
+Future<void> setSurfaceSizeWithReset(WidgetTester tester, Size size) async {
+  await tester.binding.setSurfaceSize(size);
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+}
+```
+
+That gave me the rule I now follow: the generator only gets fixes that apply to any file, such as GetIt, global mocks and fonts. Everything else is fixed in the test that causes the problem.
+
+With the suite passing, what was left was deciding how many bundles to split the files into.
+
+## How many bundles and how much parallelism
+
+I ran the suite with 2, 4, 8, 12 and 20 bundles, and all 4511 tests passed in the five runs. The differences stayed close to the variation between runs, around 10 seconds. With 8 bundles, the two groups ran in about 50s and 20s, against 1m46s and 52s with separate files.
+
+For `--concurrency`, I measured the original suite, without bundles, on the 8-core Mac (without coverage / with coverage):
+
+- `--concurrency=2`: 4m32s / 6m21s
+- `--concurrency=4`: 2m45s / 3m47s
+- `--concurrency=8`: 2m00s / 3m01s
+- `--concurrency=12`: 1m55s / 3m00s
+- `--concurrency=20`: 1m55s / 3m40s
+
+The gain stops when the flag reaches the number of cores, and with 20 and coverage the time even gets worse. `--concurrency=50` on a 4 vCPU runner was on the bad side of that curve. In CI, I use `nproc` for both the number of bundles and `--concurrency`, so the same script works on any runner.
+
+## Analyze and tests in the same job
+
+The first version in the pipeline had two jobs: one with `analyze` and the coverage group, the other with the group without it. The time dropped from 19m20s to 8m55s, but each job spent more than 2 minutes just on setup (apt, pip, `pub get`), `analyze` alone took 108s and the two competed for the same runner. I merged everything into one job, with the three tasks in parallel:
+
+```bash
+export TEST_JOBS="$(nproc)"
+dart scripts/generate_test_bundles.dart coverage "$TEST_JOBS"
+dart scripts/generate_test_bundles.dart plain "$TEST_JOBS"
+START="$(date +%s)"
+(
+  flutter analyze --fatal-infos --no-pub > analyze.log 2>&1
+  echo "$?" > analyze.status
+  echo "TIMING analyze=$(( $(date +%s) - START ))s" > analyze.timing
+) &
+(
+  flutter test test/test_bundle/coverage $(cat test/test_bundle/coverage/standalone.txt) --no-pub --concurrency="$TEST_JOBS" --coverage --machine --fail-fast > flutter_test_machine.json 2> coverage_tests.err
+  echo "$?" > coverage.status
+  echo "TIMING tests_coverage=$(( $(date +%s) - START ))s" > coverage.timing
+) &
+(
+  flutter test test/test_bundle/plain $(cat test/test_bundle/plain/standalone.txt) --no-pub --concurrency="$TEST_JOBS" --machine --fail-fast > flutter_test_machine_plain.json 2> plain_tests.err
+  echo "$?" > plain.status
+  echo "TIMING tests_plain=$(( $(date +%s) - START ))s" > plain.timing
+) &
+wait
+```
+
+Each task writes its own status to a file, because `wait` alone does not say which one failed, and the job has to check all three before passing. On the runner, this was the output:
+
+```text
+RUNNER vcpus=4 memory_mb=7940 cgroup_cpu=max 100000
+TIMING analyze=275s
+TIMING tests_coverage=281s
+TIMING tests_plain=222s
+TIMING all_three_parallel=281s jobs=4
+lines......: 93.8% (7460 of 7953 lines)
+```
+
+![GitLab job duration before (19 minutes and 20 seconds) and after (5 minutes and 46 seconds)](/images/posts/como-reduzi-os-testes-flutter-de-19-para-5-minutos-no-ci-com-bundles/duration-before-after-en.png)
+
+## Conclusion
+
+The pipeline that took over 19 minutes now finishes in 5m46s on the same 4 vCPU runner, without deleting any of the 4511 tests and with 93.8% coverage on the pipeline filter.
+
+Bundles come at a price: tests now share state, and a forgotten singleton or screen size breaks a file that has nothing to do with the origin. The job setup is also still there. In this last measurement it took about 1 minute with a warm cache, so part of the drop from 8m55s to 5m46s comes from the cache, and with a cold one the setup goes back over 2 minutes.
+
+The next cut I would make is a Docker image that already ships apt, pip and the global packages. To try it on your suite, I would start with the [generator in the Gist](https://gist.github.com/TiagoDanin/092caefabf3b2d62bdc74a234fbb2d52) with a few bundles, just to see which tests break. How long does `flutter test` take in your CI today?
