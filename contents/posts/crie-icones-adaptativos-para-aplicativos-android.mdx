@@ -9,6 +9,24 @@ cover: "/images/posts/crie-icones-adaptativos-para-aplicativos-android/cover.jpg
 tags: ["Android", "Mobile", "Tutorial", "Video"]
 ---
 
-Android adaptive icons allow your app to have a consistent and beautiful appearance on any device, regardless of the launcher or icon shape chosen by the user. In this video, you'll learn how to create and correctly configure adaptive icons in Android Studio.
+To create an adaptive icon in Android Studio, right-click `res`, choose **New > Image Asset**, set the icon type to **Launcher Icons (Adaptive and Legacy)**, and provide a foreground and a background layer. Android Studio generates the `ic_launcher` files for every density. Android adaptive icons give your app a consistent look on any launcher, regardless of the icon shape the user picks. The video below walks through the whole process.
 
 <YouTubeEmbed videoId="YRJnugSqrl4" title="Create Adaptive Icons for Android Apps" />
+
+## How an adaptive icon is built
+
+An adaptive icon is two layers that the launcher stacks and masks: a background and a foreground. Each layer is 108 x 108 dp. The launcher crops it to a circle, squircle or square depending on the device, so only the central 66 dp circle is guaranteed to stay visible. Keep logos and text inside it.
+
+The generated file is an XML in `res/mipmap-anydpi-v26/ic_launcher.xml`:
+
+```xml
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+```
+
+The `monochrome` layer is optional and is what Android 13 and later use for themed icons, which take the color of the user's wallpaper. Reuse the foreground if it is a single flat shape.
+
+The manifest points to it with `android:icon="@mipmap/ic_launcher"` and `android:roundIcon="@mipmap/ic_launcher_round"`. Android versions before 8.0 ignore the XML and use the legacy PNGs the Image Asset tool also generates.

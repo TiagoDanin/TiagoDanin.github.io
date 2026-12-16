@@ -9,6 +9,24 @@ cover: "/images/posts/crie-icones-adaptativos-para-aplicativos-android/cover.jpg
 tags: ["Android", "Mobile", "Tutorial", "Video"]
 ---
 
-Os ícones adaptáveis do Android permitem que o seu app tenha uma aparência consistente e bonita em qualquer dispositivo, independente do launcher ou da forma do ícone escolhida pelo usuário. Neste vídeo, você aprende como criar e configurar ícones adaptáveis corretamente no Android Studio.
+Para criar um ícone adaptável no Android Studio, clique com o botão direito em `res`, escolha **New > Image Asset**, defina o tipo como **Launcher Icons (Adaptive and Legacy)** e informe uma camada de frente e uma de fundo. O Android Studio gera os arquivos `ic_launcher` para todas as densidades. Com isso o app mantém a mesma aparência em qualquer launcher, independente da forma de ícone que o usuário escolheu. O vídeo abaixo mostra o processo inteiro.
 
 <YouTubeEmbed videoId="YRJnugSqrl4" title="Crie Ícones Adaptáveis para Aplicativos Android" />
+
+## Como um ícone adaptável é montado
+
+Um ícone adaptável são duas camadas que o launcher empilha e recorta: fundo e frente. Cada camada tem 108 x 108 dp. O launcher recorta em círculo, squircle ou quadrado conforme o aparelho, então só o círculo central de 66 dp fica sempre visível. Mantenha logo e texto dentro dele.
+
+O arquivo gerado é um XML em `res/mipmap-anydpi-v26/ic_launcher.xml`:
+
+```xml
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>
+```
+
+A camada `monochrome` é opcional e é a que o Android 13 ou superior usa nos ícones temáticos, que pegam a cor do papel de parede. Reaproveite a camada da frente se ela for uma forma única e chapada.
+
+O manifest aponta para ele com `android:icon="@mipmap/ic_launcher"` e `android:roundIcon="@mipmap/ic_launcher_round"`. Versões anteriores ao Android 8.0 ignoram o XML e usam os PNGs legados que a ferramenta Image Asset também gera.

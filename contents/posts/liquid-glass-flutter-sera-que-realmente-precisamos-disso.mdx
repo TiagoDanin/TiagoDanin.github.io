@@ -11,6 +11,8 @@ tags: ["Flutter", "UI/UX", "Article"]
 
 ![Liquid Glass in Flutter - do we really need it?](/images/posts/liquid-glass-flutter-sera-que-realmente-precisamos-disso/cover-en.png)
 
+Short answer: for most Flutter apps, no. Flutter draws every pixel itself, so Liquid Glass does not arrive with an iOS update the way it does in native or React Native apps, and a translucent effect costs readability and accessibility. It is worth building only if the goal is an Apple-native look, and then SwiftUI fits better.
+
 You know that moment when Apple releases something new and suddenly everyone is talking about it? That's what happened with Liquid Glass. If you followed WWDC 2025 or have already looked at iOS 26, you saw that new effect all over the operating system — wet glass, with blur. But do we really need this in Flutter?
 
 It didn't take long for the community to start comparing: "In React Native, you just update Xcode and that's it, Liquid Glass in the app!" And it's true — since React Native uses native components, if Apple changes the look, your app already follows along. It seems like magic, but it comes at a price. Many apps might break out of nowhere. For example, the iOS navigation bar changed from fixed to floating, and that impacts many apps, which will start properly testing these new approaches more frequently once it leaves beta, as more devs and end users will have access.

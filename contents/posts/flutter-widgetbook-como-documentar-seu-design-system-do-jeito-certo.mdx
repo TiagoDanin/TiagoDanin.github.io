@@ -11,6 +11,8 @@ tags: ["Flutter", "Design System", "Widgetbook", "Mobile", "UI/UX", "Article"]
 
 ![Flutter Widgetbook: How to Document your Design System the Right Way!](/images/posts/flutter-widgetbook-como-documentar-seu-design-system-do-jeito-certo/cover-en.png)
 
+Widgetbook is the Storybook of Flutter: a separate entry point in the same project where each widget renders in every state, with live parameters, so you can check a design system against Figma outside the app. This is how I set it up on Direção Fácil, and how it became context for Claude Code.
+
 When I started developing Direção Fácil, it was clear from early on that the app would have its own design system. Every button, every card, every progress bar with a specific look, all designed pixel-perfect in Figma.
 
 To implement the components faster, I used an LLM with Figma as a reference. It was a straightforward process: I designed it, fed it to the model, tweaked it, moved on to the next. When I was done, I had 25 components ready: `DFButton` in 5 variants, `DFModule` in 4 states, `DFQuizBar`, `DFQuestion`, and another dozen more.
