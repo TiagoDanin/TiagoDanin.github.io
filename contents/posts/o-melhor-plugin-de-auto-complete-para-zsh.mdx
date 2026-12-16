@@ -11,7 +11,7 @@ tags: ["UI/UX", "Linux", "Tools", "Tutorial", "Article"]
 
 ![The Best Autocomplete Plugin for ZSH](/images/posts/o-melhor-plugin-de-auto-complete-para-zsh/cover.png)
 
-One of the greatest wonders of using ZSH is its customization flexibility, with a large number of plugins developed by users. About a year ago (in 2017) I found the best one, zsh-autosuggestions.
+The best autocomplete plugin for ZSH is zsh-autosuggestions: it shows the rest of a command from your history in gray as you type, and one keypress accepts it. It works on Oh My Zsh, Prezto and plain ZSH, and installs with `brew install zsh-autosuggestions` or a `git clone` into your plugins folder. I found it in 2017 and have not switched since.
 
 ## What it does
 
@@ -56,5 +56,11 @@ If the gray is too dark on your terminal theme, that is one line:
 ```sh
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=245'
 ```
+
+## zsh-autosuggestions or zsh-autocomplete?
+
+They are two different plugins with almost the same name. zsh-autosuggestions (zsh-users) completes from your history, inline and in gray. zsh-autocomplete (marlonrichert) opens a menu of completions while you type, drawn from ZSH's own completion system instead of your history. If you searched for "zsh autocomplete plugin" and wanted the dropdown, that is the second one.
+
+Both can run together. zsh-autocomplete has to be sourced before any call to `compinit`, so with Oh My Zsh its `source` line goes above `source $ZSH/oh-my-zsh.sh` in `~/.zshrc`. If Tab behaves strangely after installing it, that is usually the order.
 
 The productivity boost is noticeable in the first few days. Long commands you already ran once, with the right flags, come back with a single keystroke.
