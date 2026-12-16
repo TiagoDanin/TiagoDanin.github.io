@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { AppScreenshots } from "@/components/sections/AppScreenshots";
+import { CallToAction } from "@/components/sections/CallToAction";
+import { getCallToActionData } from "@/lib/sections";
 import { queryCollection } from "nextjs-studio/server";
 import { getAppLegalApps } from "@/lib/legal";
 import { localePath, type Locale } from "@/lib/i18n/locales";
@@ -384,6 +386,7 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
           </div>
         </section>
       )}
+      <CallToAction {...getCallToActionData(locale)} />
     </div>
   );
 }

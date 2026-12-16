@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { t } from '@lingui/core/macro';
 import { queryCollection } from 'nextjs-studio/server';
 import NPMRankingsClient from '@/components/sections/NPMRankingsClient';
+import { CallToAction } from '@/components/sections/CallToAction';
+import { getCallToActionData } from '@/lib/sections';
 import { HTML_LANG } from '@/lib/i18n/locales';
 import { getI18nInstance, initI18n, resolveLocale } from '@/lib/i18n/server';
 import { localeAlternates, markdownAlternate, openGraphDefaults, ORIGIN, pageUrl, twitterDefaults } from '@/lib/i18n/seo';
@@ -132,6 +134,7 @@ export default async function NPMRankingsPage({ params }: PageProps<'/[lang]/ran
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <NPMRankingsClient npmData={[...npmData]} locale={locale} />
+      <CallToAction {...getCallToActionData(locale)} />
     </>
   );
 }

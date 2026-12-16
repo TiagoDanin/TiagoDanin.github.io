@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CallToAction } from '@/components/sections/CallToAction';
+import { getCallToActionData } from '@/lib/sections';
 import { ExternalLink, Github, Package, Archive, Globe, Scale, Download, Tag, Hash } from 'lucide-react';
 import Link from 'next/link';
 import { Trans } from '@lingui/react/macro';
@@ -628,6 +630,7 @@ export default async function ProjectPage({ params }: PageProps<'/[lang]/project
           })()}
         </div>
       </div>
+      <CallToAction {...getCallToActionData(locale)} />
     </>
   );
 }

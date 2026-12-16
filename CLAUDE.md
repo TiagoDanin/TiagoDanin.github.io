@@ -368,6 +368,9 @@ Two `next-sitemap` behaviours that produced wrong output and will again if rever
 - **`alternateRefs.href` is treated as that language's root** and the path is appended again, turning `/about/` into `/about/about/`. `hrefIsAbsolute: true` on each ref stops it.
 - `/sitemap` renders all four as tables, reading the XML from `public/` at build time. That is why `yarn deploy` builds twice: the first build has no sitemaps to read.
 - Blog posts carry Giscus comments via the `GiscusComments` component.
+- **IndexNow (Bing):** `public/<key>.txt` holds the key and `scripts/submitIndexNow.ts` posts the two site sitemaps' URLs. It runs in `deploy.yml` after the Pages deploy (`continue-on-error`), never inside `yarn deploy`, because the crawler has to see the new content.
+- **Every page that earns search traffic ends with `CallToAction`** (home, about, posts, talks, projects, apps, both rankings). Routes that rank and have none are a gap.
+- **`gsc-page2` skill:** the 28-day routine for queries at positions 10 to 30.
 
 ### RSS
 
@@ -377,7 +380,7 @@ The Portuguese posts and talks used to reach no feed at all: the generator filte
 
 ### Machine-readable layer
 
-`scripts/generateLlms.ts` writes a second, plain-text face of the site into `public/`: `llms.txt` (slim index, llmstxt.org), `llms-full.txt` (whole site in one file), the `posts.txt` / `talks.txt` / `projects.txt` / `timeline.txt` / `faq.txt` lists, and a `.md` mirror of every HTML page at the same path. The lists are separate files so `llms.txt` stays short enough to be read in full.
+`scripts/generateLlms.ts` writes a second, plain-text face of the site into `public/`: `llms.txt` (slim index, llmstxt.org), `llms-full.txt` (whole site in one file), the `posts.txt` / `talks.txt` / `projects.txt` / `timeline.txt` / `faq.txt` lists, and a `.md` mirror of every HTML page at the same path. The lists are separate files so `llms.txt` stays short enough to be read in full. The owner keeps this layer on purpose: do not remove it, whatever a post about SEO says.
 
 Three things about it are worth knowing:
 

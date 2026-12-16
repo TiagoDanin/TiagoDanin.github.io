@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { t } from '@lingui/core/macro';
 import { queryCollection } from 'nextjs-studio/server';
 import GitHubRankingsClient from '@/components/sections/GitHubRankingsClient';
+import { CallToAction } from '@/components/sections/CallToAction';
+import { getCallToActionData } from '@/lib/sections';
 import { HTML_LANG } from '@/lib/i18n/locales';
 import { canonicalHomepage } from '@/lib/homepage';
 import { getI18nInstance, initI18n, resolveLocale } from '@/lib/i18n/server';
@@ -67,6 +69,7 @@ export default async function GitHubRankingsPage({ params }: PageProps<'/[lang]/
   const locale = resolveLocale((await params).lang);
   const i18n = initI18n(locale);
 
+  const contact = getCallToActionData(locale);
   const githubData = queryCollection('github');
   const repos = [...githubData] as unknown as GithubRepoEntry[];
 
@@ -139,6 +142,7 @@ export default async function GitHubRankingsPage({ params }: PageProps<'/[lang]/
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <GitHubRankingsClient githubData={rankingData} locale={locale} />
+      <CallToAction email={contact.email} linkedInUrl={contact.linkedInUrl} />
     </>
   );
 }

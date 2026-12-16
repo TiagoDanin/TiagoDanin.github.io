@@ -45,3 +45,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Notify Bing via IndexNow
+        run: yarn tsx scripts/submitIndexNow.ts
+        continue-on-error: true
