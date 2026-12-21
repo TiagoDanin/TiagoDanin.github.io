@@ -4,7 +4,7 @@ slug: "wrapped-love-stories-privacy"
 app: "wrapped-love-stories"
 appName: "Love Wrapped"
 kind: "privacy"
-updatedAt: "2026-11-07"
+updatedAt: "2026-12-21"
 lang: "pt"
 description: "O Love Wrapped lê sua conversa do WhatsApp no seu celular e nunca a envia. Ele guarda só os números da história de vocês, manda estatísticas de uso e relatórios de falha ao Google, mostra um anúncio em vídeo antes de o app fazer um vídeo para quem não tem Premium e vende o Premium pelo Google Play."
 ---
@@ -46,7 +46,9 @@ O vídeo e as imagens das cenas são desenhados no seu celular. Um vídeo fica n
 
 #### Estatísticas de uso
 
-O Google Analytics para Firebase registra eventos como abrir o app, qual tela está aberta, começar uma importação (por compartilhamento ou pelo seletor), se ela deu certo ou por que falhou, o tamanho da conversa em faixas amplas (por exemplo "10 mil a 50 mil mensagens", "1 a 3 anos"), quanto tempo a leitura levou, quantas cenas a história tem, chegar ao fim da história, compartilhar uma cena (o tipo de cena, nunca o conteúdo), criar, cancelar, compartilhar ou salvar um vídeo, começar e concluir o anúncio antes de o vídeo ser feito, ver a tela do Premium e se uma compra foi concluída. Ele também registra até onde você chegou numa história antes de sair, assistir de novo, chegar a uma cena bloqueada, renomear as pessoas (só onde, nunca os nomes), mudar a cor de uma cena, a ordem ou o fundo da tela de bloqueio (só o tipo de fundo), ligar ou desligar o som, apagar um Wrapped ou todos os dados, uma conversa que não pôde ser lida ou salva, um anúncio em vídeo que não estava disponível, o resultado da etapa de consentimento de anúncios, as etapas de uma compra (iniciada, pendente, com falha, preço indisponível, resultado da restauração) e quando um cartão de avaliação foi pedido. A cada abertura do app depois da primeira, ele registra uma volta ao app com os dias desde a última visita e desde a instalação, em faixas, quantos Wrappeds você tem numa faixa como "2 a 3" e se você tem o Premium. Cada estatística também leva junto se você tem o Premium, essa faixa de Wrappeds, o idioma que o app mostra, o mês em que o app foi instalado, se o som está ligado e se o seu consentimento permite anúncios. Nenhum evento leva um nome, uma palavra, uma mensagem ou qualquer outra coisa da sua conversa. O app não cria conta nem envia identificador de usuário, então esses eventos ficam ligados a uma instalação do app, não a uma pessoa. O Analytics também vê o modelo do aparelho, o sistema operacional, a versão do app e a localização aproximada, e pode ler o ID de publicidade do aparelho.
+O Google Analytics para Firebase registra eventos como abrir o app, qual tela está aberta, começar uma importação (por compartilhamento ou pelo seletor), se ela deu certo ou por que falhou, o tamanho da conversa em faixas amplas (por exemplo "10 mil a 50 mil mensagens", "1 a 3 anos"), quanto tempo a leitura levou, quantas cenas a história tem, chegar ao fim da história, compartilhar uma cena (o tipo de cena, nunca o conteúdo), criar, cancelar, compartilhar ou salvar um vídeo, começar e concluir o anúncio antes de o vídeo ser feito, ver a tela do Premium e se uma compra foi concluída. Ele também registra até onde você chegou numa história antes de sair, assistir de novo, chegar a uma cena bloqueada, renomear as pessoas (só onde, nunca os nomes), mudar a cor de uma cena, a ordem ou o fundo da tela de bloqueio (só o tipo de fundo), ligar ou desligar o som, apagar um Wrapped ou todos os dados, uma conversa que não pôde ser lida ou salva, um anúncio em vídeo que não estava disponível, o resultado da etapa de consentimento de anúncios, as etapas de uma compra (iniciada, pendente, com falha, preço indisponível, resultado da restauração) e quando um cartão de avaliação foi pedido. A cada abertura do app depois da primeira, ele registra uma volta ao app com os dias desde a última visita e desde a instalação, em faixas, quantos Wrappeds você tem numa faixa como "2 a 3" e se você tem o Premium. Cada estatística também leva junto se você tem o Premium, essa faixa de Wrappeds, o idioma que o app mostra, o mês em que o app foi instalado, se o som está ligado e se o seu consentimento permite anúncios. Nenhum evento leva um nome, uma palavra, uma mensagem ou qualquer outra coisa da sua conversa. O app não cria conta nem envia identificador de usuário ao Google, então esses eventos ficam ligados a uma instalação do app, não a uma pessoa. O Analytics também vê o modelo do aparelho, o sistema operacional, a versão do app e a localização aproximada, e pode ler o ID de publicidade do aparelho.
+
+Os mesmos eventos, telas e marcações também vão para o Superwall, o serviço que pode mostrar a tela do Premium. O app identifica a instalação para o Superwall com um ID aleatório que ele mesmo cria, apagado quando você limpa os dados do app ou o desinstala. O Superwall recebe ainda a versão do app, o idioma do aparelho, o que a tela do Premium precisa para se montar (como os tipos de cena bloqueados e se há um desconto temporário valendo) e informações do aparelho e da localização aproximada obtida do endereço IP.
 
 #### Anúncios
 
@@ -60,20 +62,23 @@ O Firebase Crashlytics recebe um relatório quando o app trava ou um erro é cap
 
 #### Pedido de avaliação
 
-Na 3ª, na 5ª e na 10ª vez que você abre o app, se tiver pelo menos um Wrapped, ele pode pedir ao Google Play que mostre o cartão de avaliação. É o Google Play que decide se o cartão aparece. Suas estrelas e o comentário, se houver, vão para o Google Play, sob os termos dele, e o app nunca fica sabendo se você avaliou nem o que escreveu.
+Depois da 2ª e da 5ª vez que você salva ou compartilha um vídeo que fez, o app pergunta "Está gostando do app?" com cinco estrelas. Quatro ou cinco estrelas podem abrir o cartão de avaliação do Google Play, e é o Google Play que decide se ele aparece. De uma a três estrelas, o app oferece abrir seu e-mail com uma mensagem para mim, que você escreve e envia por conta própria. As estrelas que você escolhe no app não são guardadas; as estatísticas só registram se você escolheu 4 a 5, 1 a 3 ou "Agora não". O comentário que você escrever vai para o Google Play, sob os termos dele, e o app nunca fica sabendo se você avaliou nem o que escreveu.
 
 #### Compra do Premium
 
 O Premium é uma compra única feita pelo Google Play. O Google Play cuida do pagamento: eu nunca vejo seu cartão nem seus dados de pagamento. O app pergunta ao Google Play se sua conta Google comprou o Premium quando você compra, quando você toca em "Restaurar compra" e, sem avisar, quando o app abre, para reconhecer uma compra feita em outro celular. O Google me repassa, pelo Play Console, as informações do pedido que entrega a todo desenvolvedor, como número do pedido, data, país e valor.
 
+No Brasil, o app pode oferecer o Premium por um preço menor durante 24 horas, uma única vez, na próxima abertura depois de você ver a tela do Premium de uma história grátis. É o mesmo Premium, vendido como um segundo produto no Google Play. O app guarda no celular quando as 24 horas começaram e a hora mais recente que viu no relógio do aparelho, para que mudar o relógio não prolongue a oferta. O Superwall, que mostra a tela do Premium, recebe do Google Play os eventos de compra e de reembolso do produto Premium e o ID aleatório da instalação descrito acima, quando o app o informa.
+
 ### O que fica no seu celular
 
-Seus Wrappeds salvos, como descrito acima, se você tem o Premium e se o som está ligado. O app também guarda dois valores para ele mesmo: quantas vezes você abriu o app (para de contar em 10) e o dia da última abertura. Eles não saem do celular do jeito que estão; as estatísticas só levam as faixas de dias descritas acima. Desinstalar o app apaga tudo. Vídeos que você salvou na galeria ficam lá até você apagar.
+Seus Wrappeds salvos, como descrito acima, se você tem o Premium e se o som está ligado. O app também guarda alguns valores para ele mesmo: quantas vezes você abriu o app (para de contar em 10), o dia da última abertura, quantas vezes você salvou ou compartilhou um vídeo (para em 5), se você já viu a tela do Premium, quando a oferta de 24 horas começou e a hora mais recente vista no relógio do celular, e um ID aleatório de instalação que o app cria para o Superwall. Eles não saem do celular do jeito que estão, exceto o ID de instalação; as estatísticas só levam as faixas de dias descritas acima. Desinstalar o app apaga tudo. Vídeos que você salvou na galeria ficam lá até você apagar.
 
 ### Quem mais recebe
 
-O app não tem servidor próprio. O que ele envia vai para o Google:
+O app não tem servidor próprio. O que ele envia vai para o Google e para o Superwall:
 
+- **Superwall** recebe as estatísticas descritas acima, os eventos de compra do Premium e mostra a tela do Premium ([política de privacidade do Superwall](https://superwall.com/privacy)).
 - **Google Analytics para Firebase** e **Firebase Crashlytics** recebem as estatísticas e os relatórios de falha.
 - **Google AdMob** recebe o que precisa para mostrar os anúncios e registrar a sua escolha de consentimento, como descrito acima. Ele nunca recebe nada da sua conversa.
 - **Google Play** processa o pagamento do Premium e informa ao app se você o tem.
@@ -88,11 +93,11 @@ A conversa é lida só para montar a história que você pediu, a seu pedido. Os
 
 ### Onde fica armazenado
 
-Sua conversa e seus Wrappeds ficam no seu celular. O Google armazena as estatísticas, os relatórios de falha e os dados de compra nos servidores dele, que podem estar fora do Brasil, inclusive nos Estados Unidos, e aplica a essas transferências as salvaguardas descritas nos termos de processamento de dados dele.
+Sua conversa e seus Wrappeds ficam no seu celular. O Google e o Superwall armazenam as estatísticas, os relatórios de falha e os dados de compra nos servidores deles, que podem estar fora do Brasil, inclusive nos Estados Unidos, e aplicam a essas transferências as salvaguardas descritas nos termos de processamento de dados deles.
 
 ### Por quanto tempo
 
-O arquivo exportado é apagado assim que é lido. Os Wrappeds salvos ficam no seu celular até você apagar ou desinstalar o app. Estatísticas e relatórios de falha ficam pelo prazo de retenção configurado no Firebase, e depois o Google os apaga. O Google Play guarda os dados dele segundo as políticas do próprio Google.
+O arquivo exportado é apagado assim que é lido. Os Wrappeds salvos ficam no seu celular até você apagar ou desinstalar o app. Estatísticas e relatórios de falha ficam pelo prazo de retenção configurado no Firebase, e depois o Google os apaga. O Superwall guarda os dados dele segundo a própria política. O Google Play guarda os dados dele segundo as políticas do próprio Google.
 
 ### Seus direitos
 
