@@ -1173,51 +1173,6 @@
 		]
 	},
 	{
-		"name": "Last Haven",
-		"slug": "last-haven",
-		"tagline": "Três sobreviventes, um vale selvagem e um rádio quebrado.",
-		"description": "Um jogo de sobrevivência e colônia na vertical: colete, construa, plante e pesquise com três sobreviventes, resista aos saqueadores e monte um rádio para pedir resgate.",
-		"storeDescription": "Last Haven é um jogo de sobrevivência e colônia para o celular, no espírito de RimWorld, só que bem menor. Você decide o que construir e em que ordem, e os colonos escolhem o próprio trabalho a partir de seis habilidades e de uma lista de prioridades. Fome, energia, humor e saúde mudam ao longo de um dia de oito minutos, o vale manda chuva, seca, febre e andarilhos, e o jogo pausa quando os saqueadores aparecem para você dar ordens com calma. Doze pesquisas em três eras terminam num transmissor de rádio: construa e aguente três dias até o resgate. Na vertical, sem internet, em português e inglês, e dá para jogar até o fim sem pagar.",
-		"category": "Jogos",
-		"icon": "🏕️",
-		"accentColor": "#5B7F3A",
-		"features": [
-			{
-				"icon": "🪓",
-				"title": "Colonos com trabalho próprio",
-				"description": "Seis habilidades de 1 a 10 e uma lista de prioridades: quem constrói constrói, quem planta planta e a médica vai até quem se machucou."
-			},
-			{
-				"icon": "🌧️",
-				"title": "Um vale que não dá sossego",
-				"description": "Chuva forte, seca, febre, andarilhos pedindo para ficar, sucata pelo vale e, depois, os saqueadores."
-			},
-			{
-				"icon": "📻",
-				"title": "Pesquisa até o resgate",
-				"description": "Doze pesquisas em três eras, da fogueira ao laboratório. A última é o transmissor de rádio."
-			},
-			{
-				"icon": "⏯️",
-				"title": "Feito para partidas curtas",
-				"description": "Na vertical e quase sempre com uma mão, com pausa e velocidades de 1x a 4x perto do polegar e salvamento a cada minuto."
-			}
-		],
-		"buildStory": {
-			"problem": "Jogos de colônia como RimWorld são feitos para mouse, tela grande e noites longas. Eu queria o mesmo ciclo de necessidades, trabalhos e ataques num celular segurado com uma mão por poucos minutos.",
-			"solution": "Um app em Flutter sem motor de jogo: uma simulação em Dart puro com ticks fixos, pathfinding com Dijkstra, gerador aleatório xorshift e saves em JSON por espaço, desenhada por um único CustomPainter. As peças nascem como SVGs gerados por script, e PNGs pintados substituem cada uma pelo id conforme ficam prontos.",
-			"learned": "Misturar arte pintada e vetorial no mesmo mapa aparece. O terreno e alguns objetos já são pintados e o resto ainda é SVG, então a colônia fica desigual até as outras peças serem pintadas também."
-		},
-		"tags": [
-			"flutter",
-			"game",
-			"simulation",
-			"survival",
-			"android"
-		],
-		"iconImage": "/images/apps/last-haven/icon.webp"
-	},
-	{
 		"name": "Ver-o-Guia Belém",
 		"slug": "ver-o-guia-belem",
 		"tagline": "Belém do Pará no bolso, com fonte para cada informação.",

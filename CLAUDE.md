@@ -47,7 +47,7 @@ Package manager is **Yarn 4** (`packageManager: yarn@4.6.0`, Corepack). Node ver
 
 **No headless test runner is configured** (no jest/vitest, no `test` script). Stories carry `play` functions with real assertions, but without `@storybook/addon-vitest` they only execute when a story is opened in the browser, where results show in the Interactions panel. Nothing runs them in CI. Treat correctness claims for UI changes as unverified until exercised in Storybook or the site, and do not report play functions as passing tests unless you actually watched them run.
 
-**`yarn lint` is currently broken.** The script still calls `next lint`, which Next 16 removed; it now parses `lint` as a directory and fails with `Invalid project directory provided`. There is also no `eslint.config.*` / `.eslintrc*` in the repo. Do not run it to validate a change and do not report it as passing. Verify types by reading them directly or with `npx tsc --noEmit`.
+**`yarn lint` is currently broken.** The script still calls `next lint`, which Next 16 removed; it now parses `lint` as a directory and fails with `Invalid project directory provided`. There is also no `eslint.config.*` / `.eslintrc*` in the repo. Do not run it to validate a change and do not report it as passing. Verify types by reading them directly or with `node node_modules/typescript/lib/tsc.js --noEmit` (`npx` fails with `MODULE_NOT_FOUND` in Git Bash on this machine). One error is known and predates any change: `status` in `app/[appId]/page.tsx`.
 
 ## Architecture
 
@@ -150,7 +150,7 @@ That move has three consequences worth knowing before debugging them:
 
 **Sweep components, not just pages.** Twice in this codebase a page read as fully Portuguese while a component it mounts stayed English: `FullProjects` on `/br/projects`, and every accessible name on the shell. A page-level check misses them because the string lives one file away. Check `aria-label`, `alt`, `title`, `placeholder` and `sr-only` text alongside visible copy.
 
-**Project routes** are `/project/[type]/[slug]`, where `type` is one of ten collections mapped in `src/app/project/[type]/[slug]/page.tsx`: `github`, `private`, `npm`, `luarocks`, `pypi`, `atom`, `googleplay`, `windows`, `aur`, `offline`. Slugs come from `titleToSlug(project.name ?? project.title)`. Adding a new project source means adding the collection *and* registering it in `getProjectsMap()` plus `urlPrefixMap`.
+**Project routes** are `/project/[type]/[slug]`, where `type` is one of the ten collections in `PROJECT_TYPES` (`src/lib/projects.ts`): `github`, `private`, `npm`, `luarocks`, `pypi`, `atom`, `googleplay`, `windows`, `aur`, `offline`. Slugs come from `titleToSlug(project.name ?? project.title)`. Adding a new project source means adding the collection *and* registering it in `PROJECT_TYPES` plus `urlPrefixMap`, both in that file.
 
 Other dynamic routes: `/app/[appId]`, `/skills/[slug]`, `/social/[network]`, `/tags/[tag]`, `/blog/tags/[tag]`, `/timeline/[year]/[slug]`, `/legal/[app]`.
 
@@ -221,6 +221,8 @@ A JSON collection carries a translation the way MDX does, by filename: `contents
 - **`.one()` prefers the default locale.** It is the only method that guesses, which is why singleton reads survived the migration untouched.
 
 There is **no fallback**: `.locale("es")` on a collection with no Spanish returns empty, exactly like MDX. A partially translated collection renders a partially empty page, by design.
+
+**The project collections are the exception, and the fallback lives in `getProjectsMap()`** (`src/lib/projects.ts`): a collection with no file for the locale falls back to English. Only `googleplay` is translated, so without the fallback every other `/br/project/*` is a 404 and most `/br/tags/*` are empty, while hreflang and the language switcher keep pointing at them. That shipped once and nothing failed in the build. Read projects through that function.
 
 This requires the `nextjs-studio` change that reads locale from JSON collections (`parseLocaleFromFilename` accepts `.json`, `detectCollectionType` counts distinct slugs, `defaultLocale` stamping, locale-aware `reindexFile`). The studio UI has a locale switcher for MDX but **not for JSON**, so `index.br.json` is edited by hand for now.
 
@@ -353,7 +355,8 @@ A regex sweep over the whole repo is the wrong tool here: it cannot tell a route
 - Always set `alternates.canonical`. Use `localeAlternates(locale, path)` from `src/lib/i18n/seo.ts` rather than writing the `languages` map by hand.
 - **A page's `openGraph` replaces the layout's, it does not merge into it.** Every page that declared a title of its own silently dropped the layout's `og:image` and `og:site_name`, and the whole site shared without a thumbnail until this was found in the built HTML. Spread `openGraphDefaults(locale)` inside every `openGraph` block and `twitterDefaults()` inside every `twitter` block; page-specific keys placed after the spread still win, which is how `/post/[slug]` keeps its cover image.
 - **Open Graph profile tags are `profile:first_name`, not `og:profile:first_name`.** They are a separate namespace in the spec and Next emits them that way. Grepping the output for `og:profile` finds nothing and looks like the tags were dropped; they were not.
-- Descriptions are truncated to 160 chars before use.
+- Descriptions are truncated to 160 chars before use on posts, talks and projects. `/app/[appId]` does not truncate: its meta description is the short `description`, never `storeDescription`, which runs past 600.
+- **`seoTitle` is a fallback, not an override.** `metaTitle()` takes the first candidate that fits 60 characters with ` | Tiago Danin` included, and `title` comes first. A `title` of up to 46 characters always wins, so to change a short one edit `title` itself; a `seoTitle` must also stay within 46 to keep the brand.
 - Page priorities and changefreq are centralized in the `transform` function of `next-sitemap.config.cjs`; add new route prefixes there rather than leaving them at the 0.7 default.
 - The site has **five** sitemaps, all generated and git-ignored. `scripts/generateSitemaps.ts` writes `sitemap.xml` (the index), `sitemap-site-br.xml` (the `/br/**` pages), `sitemap-project-github.xml` (the `/project/github/[slug]` landing pages, **both languages**) and `sitemap-homepage-github.xml` (the GitHub Pages homepages served under the custom domain, normalized from each repo's `homepage` field). `next-sitemap` then writes `sitemap-site.xml` for the English pages; it has `generateIndexSitemap: false` so it never overwrites the index, and excludes `/project/github/*`, `/br/*` and `/en/*` so the lists stay disjoint.
 - **The page lists come from `dist/`, so `yarn sitemap` needs a build first.** `yarn deploy` chains build -> sitemap -> build, which is what makes it correct; running `yarn sitemap` against a stale `dist/` writes a sitemap of the previous build's pages, and against no `dist/` it throws. The two site sitemaps are exact mirrors of each other by construction, and a sitemap can no longer list a URL that was never exported. Both used to enumerate `contents/` separately and disagree: after the `[lang]` migration the English file listed 63 URLs against 379 the week before, having dropped every post, talk, project, app, tag, skill, timeline event and blog page, while the Portuguese one listed posts and talks and no project, app, timeline or social page at all.
@@ -407,7 +410,7 @@ Documented so nobody rediscovers them as new bugs:
 ## Important Notes
 
 - **Never add a link to the navbar, the footer or any menu unless it was asked for.** Creating a page does not imply linking to it. `contents/menu` is the owner's curation: every entry competes for attention with the ones already there, and which routes earn a place is his call, not a side effect of building something. Create the route, register it where the build genuinely needs it (`contents/llms`, if it should carry a Markdown mirror), and stop. The same goes for links added into existing page copy to "improve internal linking": propose them, do not insert them.
-- **`nextjs-studio` currently points at `portal:../Nextjs-Studio`.** The site does not build without it: the locale-on-JSON support exists only in the local clone. Before any push or deploy, publish that package and swap the `portal:` for a version range.
+- **`nextjs-studio` comes from npm (`^1.1.0`).** If it is ever switched to `portal:../Nextjs-Studio` for local work, publish the package and restore the version range before any push or deploy.
 - TypeScript errors are ignored during builds (`typescript.ignoreBuildErrors: true`). The build will not surface type errors, and `yarn lint` is broken (see above), so type safety has to be checked by reading types or running `tsc` manually.
 - Images are unoptimized (`images.unoptimized`) for static export compatibility; `next/image` gets no server-side optimization.
 - All data must be pre-generated before building (`yarn build` chains `yarn data` for RSS and the llms layer; GitHub/NPM data is committed under `contents/`).
