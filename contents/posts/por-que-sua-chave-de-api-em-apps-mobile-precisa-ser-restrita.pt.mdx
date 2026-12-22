@@ -88,13 +88,19 @@ Chave válida vira insumo. Ela é usada para rodar operação de terceiro em cim
 
 ## A solução são três camadas
 
-O Google Cloud Console já entrega tudo o que é necessário.
+O Google Cloud Console já entrega tudo o que é necessário. As duas restrições têm nomes parecidos e respondem perguntas diferentes: a restrição de aplicativo define **quem** pode usar a chave, a restrição de API define **o que** a chave pode chamar.
 
-**1. Application restriction.** Restringe a chave por package name (`com.exemplo.app`) combinado com o fingerprint SHA-1 do certificado de assinatura. O Google valida se a chamada vem daquela combinação exata. Quem extrai a chave precisaria assinar um APK com o certificado da empresa para conseguir usá-la. No iOS o equivalente é o bundle ID.
+### 1. Restrição de aplicativo: quem pode usar a chave
 
-**2. API restriction.** Limita quais serviços do Maps aquela chave pode acessar. Se o app usa só Static Maps e Places, só esses dois ficam habilitados. Qualquer tentativa de Geocoding ou Directions volta como `REQUEST_DENIED` na hora. Reduz drasticamente a superfície explorável.
+É a "application restriction" do console. Restringe a chave por package name (`com.exemplo.app`) combinado com o fingerprint SHA-1 do certificado de assinatura. O Google valida se a chamada vem daquela combinação exata. Quem extrai a chave precisaria assinar um APK com o certificado da empresa para conseguir usá-la. No iOS o equivalente é o bundle ID.
 
-**3. Usage cap.** Define um teto de gasto mensal. É o último recurso: protege o bolso, mas não impede o abuso. A chave continua sendo consumida até bater o limite, e quando bate, o app legítimo também para de funcionar até o próximo ciclo.
+### 2. Restrição de API: o que a chave pode chamar
+
+É a "API restriction". Limita quais serviços do Maps aquela chave pode acessar. Se o app usa só Static Maps e Places, só esses dois ficam habilitados. Qualquer tentativa de Geocoding ou Directions volta como `REQUEST_DENIED` na hora. Reduz drasticamente a superfície explorável.
+
+### 3. Usage cap: quanto ela pode gastar
+
+Define um teto de gasto mensal. É o último recurso: protege o bolso, mas não impede o abuso. A chave continua sendo consumida até bater o limite, e quando bate, o app legítimo também para de funcionar até o próximo ciclo.
 
 As três trabalham juntas. Application restriction barra a origem, API restriction reduz o escopo, usage cap segura o prejuízo quando as outras duas falham. Só a terceira, sozinha, é exatamente o cenário que encontrei.
 

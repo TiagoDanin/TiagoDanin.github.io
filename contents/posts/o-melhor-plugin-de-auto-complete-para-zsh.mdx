@@ -1,7 +1,7 @@
 ---
-title: "The Best Autocomplete Plugin for ZSH"
+title: "The Best ZSH Autocomplete Plugin"
 date: "2018-12"
-description: "zsh-autosuggestions completes commands from your history as you type. How to install it on Oh My Zsh or Homebrew, and why the accept key is not Tab."
+description: "zsh-autosuggestions or zsh-autocomplete? What each one does, how to install both on Oh My Zsh, Homebrew and Ubuntu, and why Tab does not accept a suggestion."
 slug: "the-best-autocomplete-plugin-for-zsh"
 originalUrl: "https://dev.to/tiagodanin/o-melhor-plugin-de-auto-complete-para-zsh-2g8m"
 lang: "en"
@@ -43,6 +43,15 @@ brew install zsh-autosuggestions
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 ```
 
+On Ubuntu and Debian it is in the official repositories:
+
+```sh
+sudo apt install zsh-autosuggestions
+echo 'source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh' >> ~/.zshrc
+```
+
+In all three cases, open a new terminal or run `exec zsh` to load it.
+
 If you also use zsh-syntax-highlighting, source that one last. It wraps the widgets other plugins define and needs to find them already in place.
 
 ## Accepting a suggestion
@@ -60,6 +69,40 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=245'
 ## zsh-autosuggestions or zsh-autocomplete?
 
 They are two different plugins with almost the same name. zsh-autosuggestions (zsh-users) completes from your history, inline and in gray. zsh-autocomplete (marlonrichert) opens a menu of completions while you type, drawn from ZSH's own completion system instead of your history. If you searched for "zsh autocomplete plugin" and wanted the dropdown, that is the second one.
+
+| | zsh-autosuggestions | zsh-autocomplete |
+|---|---|---|
+| What you see | The rest of the command, in gray on the same line | A list of completions below the line |
+| Where it comes from | Your command history | ZSH's completion system, plus history search and recent directories |
+| Accept with | `→` or `End` | `Tab` inserts the first item, `↓` enters the list |
+| Maintainer | zsh-users | marlonrichert |
+
+zsh-autosuggestions can also fall back to the completion system when your history has no match. It is one line in `~/.zshrc`:
+
+```sh
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+```
+
+### Installing zsh-autocomplete
+
+With Homebrew, or by cloning the repository:
+
+```sh
+brew install zsh-autocomplete
+# or
+git clone --depth 1 https://github.com/marlonrichert/zsh-autocomplete.git ~/.zsh/zsh-autocomplete
+```
+
+Then source it near the top of `~/.zshrc`, using the path that matches how you installed it:
+
+```sh
+# Homebrew
+source $(brew --prefix)/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+# git clone
+source ~/.zsh/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+```
+
+On Ubuntu, also add `skip_global_compinit=1` to `~/.zshenv`, otherwise the system configuration starts the completion system before the plugin does.
 
 Both can run together. zsh-autocomplete has to be sourced before any call to `compinit`, so with Oh My Zsh its `source` line goes above `source $ZSH/oh-my-zsh.sh` in `~/.zshrc`. If Tab behaves strangely after installing it, that is usually the order.
 

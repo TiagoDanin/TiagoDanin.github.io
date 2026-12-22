@@ -46,12 +46,12 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/app/[appId
 
   return {
     title: t(i18n)`${app.name} - Android App`,
-    description: app.storeDescription,
+    description: app.description,
     keywords: [...app.tags, "android", "google play", "tiago danin", app.name.toLowerCase()],
     alternates: localeAlternates(locale, `/app/${app.slug}`),
     openGraph: {
       title: t(i18n)`${app.name} | Android App by Tiago Danin`,
-      description: app.storeDescription,
+      description: app.description,
       url: pageUrl(locale, `/app/${app.slug}`),
       type: "website",
       ...openGraphDefaults(locale),

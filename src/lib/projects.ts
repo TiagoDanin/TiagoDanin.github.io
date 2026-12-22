@@ -64,17 +64,19 @@ export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 /**
  * Every collection is read through `.locale()`. Only `googleplay` carries an
- * `index.br.json` today, and without the filter it would list each app twice;
- * the others hold just the default-locale file, so the filter is a no-op there.
- * Slugs come from `name`, which the translation keeps, so both languages get
- * the same type/slug pairs.
+ * `index.br.json` today, and without the filter it would list each app twice.
+ * The others hold just the default-locale file, where `.locale('br')` returns
+ * nothing, so they fall back to it: without that every `/br/project/github/*`
+ * was a 404 and most `/br/tags/*` were empty. Slugs come from `name`, which the
+ * translation keeps, so both languages get the same type/slug pairs.
  */
 export function getProjectsMap(locale: Locale = DEFAULT_LOCALE): Record<string, GenericProject[]> {
   return Object.fromEntries(
-    PROJECT_TYPES.map((type) => [
-      type,
-      [...queryCollection(type).locale(locale)] as unknown as GenericProject[],
-    ])
+    PROJECT_TYPES.map((type) => {
+      const translated = [...queryCollection(type).locale(locale)];
+      const projects = translated.length > 0 ? translated : [...queryCollection(type).locale(DEFAULT_LOCALE)];
+      return [type, projects as unknown as GenericProject[]];
+    })
   ) as Record<string, GenericProject[]>;
 }
 

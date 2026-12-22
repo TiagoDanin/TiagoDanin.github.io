@@ -88,13 +88,19 @@ A valid key becomes raw material. It gets used to run someone else's operation o
 
 ## The fix is three layers
 
-The Google Cloud Console already ships everything you need.
+The Google Cloud Console already ships everything you need. The two restrictions have similar names and answer different questions: an application restriction defines **who** can use the key, an API restriction defines **what** the key can call.
 
-**1. Application restriction.** Restricts the key by package name (`com.example.app`) combined with the SHA-1 fingerprint of the signing certificate. Google validates that the call comes from that exact combination. Whoever extracts the key would have to sign an APK with the company's certificate to use it. On iOS the equivalent is the bundle ID.
+### 1. Application restrictions: who can use the key
 
-**2. API restriction.** Limits which Maps services that key can reach. If the app only uses Static Maps and Places, only those two stay enabled. Any attempt at Geocoding or Directions comes back as `REQUEST_DENIED` right away. It shrinks the exploitable surface dramatically.
+Restricts the key by package name (`com.example.app`) combined with the SHA-1 fingerprint of the signing certificate. Google validates that the call comes from that exact combination. Whoever extracts the key would have to sign an APK with the company's certificate to use it. On iOS the equivalent is the bundle ID.
 
-**3. Usage cap.** Sets a monthly spending ceiling. This is the last resort: it protects the wallet, but it does not prevent abuse. The key keeps being consumed until it hits the limit, and when it does, the legitimate app stops working too until the next cycle.
+### 2. API restrictions: what the key can call
+
+Limits which Maps services that key can reach. If the app only uses Static Maps and Places, only those two stay enabled. Any attempt at Geocoding or Directions comes back as `REQUEST_DENIED` right away. It shrinks the exploitable surface dramatically.
+
+### 3. Usage cap: how much it can spend
+
+Sets a monthly spending ceiling. This is the last resort: it protects the wallet, but it does not prevent abuse. The key keeps being consumed until it hits the limit, and when it does, the legitimate app stops working too until the next cycle.
 
 The three work together. Application restriction blocks the origin, API restriction narrows the scope, usage cap contains the damage when the other two fail. Relying on the third one alone is exactly the scenario I found.
 

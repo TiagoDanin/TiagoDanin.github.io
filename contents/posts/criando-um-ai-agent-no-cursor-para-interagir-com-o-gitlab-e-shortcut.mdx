@@ -1,7 +1,8 @@
 ---
 title: "Creating an AI Agent in Cursor to Interact with GitLab and Shortcut"
+seoTitle: "Connect Cursor to GitLab and Shortcut with MCP"
 date: "2025-05"
-description: "In the world of agile development, we talk a lot about productivity, automation, and less repetitive work. But in practice, how many times have you wasted time just to open a merge request? Finding the issue context, writing the description, adding links, titles."
+description: "How to connect Cursor to GitLab and Shortcut with MCP servers, and the agent prompt I use to open draft merge requests with the story context filled in."
 slug: "creating-an-ai-agent-in-cursor-to-interact-with-gitlab-and-shortcut"
 originalUrl: "https://blog.idopterlabs.com.br/criando-um-ai-agent-no-cursor-para-interagir-com-o-gitlab-e-shortcut-4243a7a29bf8"
 lang: "en"
@@ -11,34 +12,39 @@ tags: ["AI", "GitHub", "DevOps", "Tools", "Article"]
 
 ![Creating an AI Agent in Cursor to Interact with GitLab and Shortcut](/images/posts/criando-um-ai-agent-no-cursor-para-interagir-com-o-gitlab-e-shortcut/cover-en.png)
 
+To connect Cursor to GitLab, add GitLab's MCP server to Cursor's `mcp.json` and approve the access in the browser. With Shortcut's server next to it, an agent can read the story, summarize the diff and open the merge request as a draft. The configuration and the prompt I use are below.
+
 ## Cursor, MCP, and AI Agents: The Combo That Changed My Way of Working
 
 Cursor goes far beyond a code editor with "AI chat". It understands the project context, reads and edits files, accesses documentation, runs terminal commands, and allows you to create agents that automate entire tasks.
 
 The secret lies in integrations with MCP servers — the Model Context Protocol. It's a "plugins" system that connects Cursor and LLMs to external tools. In the presented case, the GitLab MCP (for repositories) and Shortcut (for stories) are used. With MCP, LLMs can fetch data, run commands, create MRs, and query issues.
 
-The configuration is simple: go to Cursor settings > MCP and add a new server. In the JSON file, put the startup commands:
+## Connecting Cursor to GitLab and Shortcut
+
+In Cursor, go to Settings > Cursor Settings > Tools & MCP, select New MCP Server and add both to the `mcp.json` that opens:
 
 ```json
 {
   "mcpServers": {
     "gitlab": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-gitlab"],
-      "env": {
-        "GITLAB_PERSONAL_ACCESS_TOKEN": "seu_token"
-      }
+      "type": "http",
+      "url": "https://gitlab.com/api/v4/mcp"
     },
     "shortcut": {
       "command": "npx",
       "args": ["-y", "@shortcut/mcp"],
       "env": {
-        "SHORTCUT_API_TOKEN": "seu_token"
+        "SHORTCUT_API_TOKEN": "your_token"
       }
     }
   }
 }
 ```
+
+GitLab opens the browser for you to authorize the access, so there is no token to paste. On a self-managed instance, replace `gitlab.com` with your own domain. The [GitLab documentation](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) lists the available tools.
+
+When I wrote this article, in May 2025, I used the `@modelcontextprotocol/server-gitlab` package with a personal access token. That package is now marked as no longer supported on npm, and the official GitLab server replaces it. Tool names differ between the two, so adjust `gitlab.create_merge_request` in the prompt below if your agent does not find it.
 
 After restarting Cursor, all available MCPs appear. It's fully adaptable — if you switch to GitHub, just swap the MCP.
 

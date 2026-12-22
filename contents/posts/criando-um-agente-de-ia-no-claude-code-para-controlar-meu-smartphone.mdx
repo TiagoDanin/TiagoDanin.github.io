@@ -1,7 +1,8 @@
 ---
 title: "Creating an AI Agent in Claude Code to Control my Smartphone"
+seoTitle: "Control an Android Phone with Claude Code"
 date: "2025-08"
-description: "Automating Android app documentation and testing with an AI agent in Claude Code, wired to an MCP server that drives a real device over ADB."
+description: "How to let Claude Code tap, type and read the screen of an Android phone over ADB, with an MCP server you install in one command. Includes a real app test."
 slug: "creating-an-ai-agent-in-claude-code-to-control-my-smartphone"
 originalUrl: "https://dev.to/tiagodanin/creating-an-ai-agent-in-claude-code-to-control-my-smartphone-1e3e"
 lang: "en"
@@ -10,6 +11,14 @@ tags: ["Android", "AI", "Mobile", "Testing", "Tools", "UI/UX", "Article"]
 ---
 
 ![Creating an AI Agent in Claude Code to Control my Smartphone](/images/posts/criando-um-agente-de-ia-no-claude-code-para-controlar-meu-smartphone/cover-en.png)
+
+Claude Code can control an Android phone through ADB: it reads the elements on the screen, taps, types and takes screenshots. You need ADB installed, a device with USB debugging enabled (or an emulator) and an MCP server that exposes those actions. I built one, and it installs with a single command:
+
+```bash
+claude mcp add --scope project android-debug-bridge-mcp -- npx android-debug-bridge-mcp
+```
+
+This is about the agent operating the phone. To follow a Claude Code session from your phone, the feature is [Remote Control](https://code.claude.com/docs/en/remote-control).
 
 ## Automating Android App Documentation and Testing with Artificial Intelligence
 
