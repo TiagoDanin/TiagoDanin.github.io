@@ -64,7 +64,7 @@ When you scan a product the app does not know, the number of the code and the co
 
 #### Plan and limits of use
 
-We keep whether the subscription of your code is active, whether it is a trial and until when it lasts. Your card stays with Google Play, and we do not see it. We also keep how many questions, photos and lookups you made in the day, to apply the limits and prevent abuse.
+We keep whether the subscription of your code is active, whether it is a trial and until when it lasts. To confirm it, the app shows our server the receipt of the purchase, signed by Google. Your card stays with Google Play, and we do not see it. We also keep how many questions, photos and lookups you made in the day, to apply the limits and prevent abuse.
 
 ### Who receives your data
 
@@ -75,7 +75,7 @@ We keep whether the subscription of your code is active, whether it is a trial a
 - **OpenAI, Microsoft or Cloudflare, from the United States.** One of them writes the answer of the Coach or picks the products, and another takes over if the first one fails in the Coach. They receive what the app sends in "Questions to the Coach" or in "Products of the routine".
 - **Telegram.** It is where we receive notices. If you go over the limits of the Coach, the notice carries your code, which limit it was, how many questions you asked that day, whether the plan is paid or a trial and how much the answers cost, with no text of the conversation. When a new product shows up, the notice carries only the data of the product and the country.
 - **Open Beauty Facts, from France.** It is a public product database. It receives from our server only the number of the barcode. If our server is down, your phone asks it directly, and then it also receives your IP.
-- **Superwall, from the United States.** Shows the offers when there is a plan for sale, and tells our server whether the subscription is active. It receives your code, the offers you see, the purchase, the kinds of step in your routine, the range of what you spend in a month and the currency. Along with it go the model of the phone, the version of Android and of the app, the language, country and time zone set on the phone, the IP address and an identifier of the installation. It only receives anything about people who have an account and are 18 or older.
+- **Superwall, from the United States.** Shows the offers when there is a plan for sale, and tells our server whether the subscription is active. It receives your code, the offers you see, the purchase, the kinds of step in your routine, the range of what you spend in a month and the currency. It also receives the same usage numbers and the same pages that Google does, described just below, including what you did in the app shortly before you made the account. Along with it go the model of the phone, the version of Android and of the app, the language, country and time zone set on the phone, the IP address and an identifier of the installation. It only receives anything about people who have an account and are 18 or older.
 
 We always ask for AI servers that do not keep the question after answering and do not train on it. There are exceptions: these companies may keep a message to investigate abuse or because the law requires it, and OpenAI may keep any question and answer for that, as a rule for up to 30 days.
 
@@ -83,7 +83,7 @@ We do not sell your data.
 
 ### Use of the app, errors and the code reader
 
-- **Use of the app and errors.** The app uses Google Analytics and Firebase Crashlytics, from Google, so we know what works and what breaks. They receive the pages and articles you open, counts of what you do (such as the steps of the routine and how many days in a row you kept it, as a range), the offers you see, the stars you give when asked for a rating, where you said you found the app, the range of what you spend in a month with its currency and, when the app fails, the technical report of the error. Along with that go the model of the device, the version of Android and of the app, the language, the IP address, which points to the country and region, and an identifier of the installation. The pages about spots, reactions and support are left out. Photos, skin scores, your name, your email, the diary and the questions to the Coach never go along. The app does not use the advertising identifier.
+- **Use of the app and errors.** The app uses Google Analytics and Firebase Crashlytics, from Google, so we know what works and what breaks. They receive the pages and articles you open, what you do in them (such as the steps of the routine you ticked, how many days in a row you kept it, as a range, the questions at the start you went through, without the answers about your skin, and the settings you changed), how you got into the account (Google or email), whether there are photos, without saying which, the offers you see and whether you subscribed, the stars you give when asked for a rating, where you said you found the app and the range of what you spend in a month with its currency. When the app fails, Crashlytics receives the technical report of the error with the list of the last pages and actions before it. Of the diary, the water, the shelf and the habit tests, only that you used them goes, and not what is in them. Along with that go the model of the device, the version of Android and of the app, the language, the IP address, which points to the country and region, and an identifier of the installation. The pages about spots, reactions and support are left out. Photos, skin scores, your name, your email, the diary and the questions to the Coach never go along. The app does not use the advertising identifier.
 - **Google's reader.** Barcodes and labels are read on the phone by a Google library, ML Kit. It may send Google data about the device and the app, an identifier of the installation, and usage and performance measures. The images and the text it reads are not sent. See [Google's policy](https://policies.google.com/privacy).
 - **What you open or send.** Sharing a card, looking for where to buy, creating a calendar event, rating on Google Play, calling a support line or writing to us opens another app. From there on, its own policy applies.
 
@@ -103,7 +103,8 @@ For the photo and the Coach, it is sent on the basis of your yes (LGPD, article 
 
 - **On the phone:** until you delete it or uninstall.
 - **The photo and what went with it:** 12 months at most. After that, it is deleted by itself.
-- **Account, numbers of the answers, counts, limits and subscription:** until you use Delete everything.
+- **Numbers of the Coach's answers:** 12 months at most.
+- **Account, counts, limits and subscription:** until you use Delete everything.
 - **Records of access to the server, with the IP:** about 30 days.
 - **Data of a new product:** stays in the base, linked to nobody.
 - **Error reports:** 90 days at Google.
@@ -116,7 +117,7 @@ For the photo and the Coach, it is sent on the basis of your yes (LGPD, article 
 - **Without internet:** the app keeps the request and deletes from the server when you open it again with internet. Only uninstall after that.
 - **Without the app:** write to us from the email of your account and ask us to delete it. We delete the account and everything tied to it within 15 days.
 - **Uninstalling:** deletes what is on the phone, but not the account or what is on the server. The photos there leave within 12 months. To delete the rest, use one of the ways above.
-- **To stop sending:** a new selfie is sent as well, so stop taking selfies. For the Coach, just stop asking. What was done before you changed your mind is still valid, but you can delete it.
+- **To stop sending:** in Profile, Photos and privacy, turn off "Send my front photo". No new photo goes, and the ones on the server are deleted. The selfie keeps working the same. For the Coach, just stop asking. What was done before you changed your mind is still valid, but you can delete it.
 
 After something is deleted, Google may take up to 180 days to clear its own backup copies. A notice that already reached our Telegram stays there, with a code that no longer leads to anybody.
 

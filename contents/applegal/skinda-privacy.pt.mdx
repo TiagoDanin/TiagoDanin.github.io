@@ -64,7 +64,7 @@ Quando você lê um produto que o app não conhece, vão o número do código e 
 
 #### Plano e limites de uso
 
-A gente guarda se a assinatura do seu código está ativa, se é teste e até quando vale. Seu cartão fica com a Google Play, e a gente não vê. Também guarda quantas perguntas, fotos e buscas você fez no dia, para respeitar os limites e evitar abuso.
+A gente guarda se a assinatura do seu código está ativa, se é teste e até quando vale. Para confirmar, o app mostra ao nosso servidor o recibo da compra, assinado pelo Google. Seu cartão fica com a Google Play, e a gente não vê. Também guarda quantas perguntas, fotos e buscas você fez no dia, para respeitar os limites e evitar abuso.
 
 ### Quem recebe seus dados
 
@@ -75,7 +75,7 @@ A gente guarda se a assinatura do seu código está ativa, se é teste e até qu
 - **OpenAI, Microsoft ou Cloudflare, dos Estados Unidos.** Uma delas escreve a resposta do Coach ou escolhe os produtos, e outra assume se a primeira falhar no Coach. Elas recebem o que o app envia em "Perguntas ao Coach" ou em "Produtos da rotina".
 - **Telegram.** É por onde a gente recebe avisos. Se você passar dos limites do Coach, o aviso leva o seu código, qual limite passou, quantas perguntas fez no dia, se o plano é pago ou teste e quanto as respostas custaram, sem nenhum texto da conversa. Quando aparece um produto novo, o aviso leva só os dados do produto e o país.
 - **Open Beauty Facts, da França.** É uma base pública de produtos. Recebe do nosso servidor só o número do código de barras. Se o nosso servidor estiver fora do ar, o seu celular pergunta direto a ela, que então também recebe o seu IP.
-- **Superwall, dos Estados Unidos.** Mostra as ofertas quando há plano à venda, e avisa o nosso servidor se a assinatura está ativa. Recebe o seu código, as ofertas que você vê, a compra, os tipos de passo da sua rotina, a faixa do seu gasto por mês e a moeda. Junto vão o modelo do aparelho, a versão do Android e do app, o idioma, o país e o fuso horário configurados no celular, o endereço IP e um identificador da instalação. Ele só recebe algo de quem tem conta e 18 anos ou mais.
+- **Superwall, dos Estados Unidos.** Mostra as ofertas quando há plano à venda, e avisa o nosso servidor se a assinatura está ativa. Recebe o seu código, as ofertas que você vê, a compra, os tipos de passo da sua rotina, a faixa do seu gasto por mês e a moeda. Recebe também os mesmos números de uso e as mesmas telas que o Google recebe, descritos logo abaixo, inclusive o que você fez no app pouco antes de criar a conta. Junto vão o modelo do aparelho, a versão do Android e do app, o idioma, o país e o fuso horário configurados no celular, o endereço IP e um identificador da instalação. Ele só recebe algo de quem tem conta e 18 anos ou mais.
 
 A gente pede sempre servidores de IA que não guardam a pergunta depois de responder e que não treinam com ela. Existem exceções: essas empresas podem guardar uma mensagem para investigar abuso ou porque a lei manda, e a OpenAI pode guardar qualquer pergunta e resposta para isso, em regra por até 30 dias.
 
@@ -83,7 +83,7 @@ A gente não vende seus dados.
 
 ### Uso do app, erros e leitor de códigos
 
-- **Uso do app e erros.** O app usa o Google Analytics e o Firebase Crashlytics, do Google, para a gente saber o que funciona e o que quebra. Eles recebem as telas e os artigos que você abre, contagens do que você faz (como os passos da rotina e há quantos dias você segue, em faixas), as ofertas que você vê, as estrelas que dá no pedido de avaliação, onde você disse que achou o app, a faixa do seu gasto por mês com a moeda e, quando o app falha, o relatório técnico do erro. Junto vão o modelo do aparelho, a versão do Android e do app, o idioma, o endereço IP, que indica o país e a região, e um identificador da instalação. As telas de mancha, de reação e de apoio ficam de fora. Fotos, notas da pele, nome, e-mail, diário e perguntas ao Coach nunca vão junto. O app não usa o identificador de publicidade.
+- **Uso do app e erros.** O app usa o Google Analytics e o Firebase Crashlytics, do Google, para a gente saber o que funciona e o que quebra. Eles recebem as telas e os artigos que você abre, o que você faz neles (como os passos da rotina que marcou, há quantos dias você segue, em faixas, as perguntas do começo por onde passou, sem as respostas sobre a pele, e os ajustes que mudou), como você entrou na conta (Google ou e-mail), se há fotos, sem dizer quais, as ofertas que você vê e se assinou, as estrelas que dá no pedido de avaliação, onde você disse que achou o app e a faixa do seu gasto por mês com a moeda. Quando o app falha, o Crashlytics recebe o relatório técnico do erro com a lista das últimas telas e ações antes dele. Do diário, da água, da estante e dos testes de hábito, vai só que você usou, e não o que está lá. Junto vão o modelo do aparelho, a versão do Android e do app, o idioma, o endereço IP, que indica o país e a região, e um identificador da instalação. As telas de mancha, de reação e de apoio ficam de fora. Fotos, notas da pele, nome, e-mail, diário e perguntas ao Coach nunca vão junto. O app não usa o identificador de publicidade.
 - **Leitor do Google.** Os códigos e rótulos são lidos no celular por uma biblioteca do Google, o ML Kit. Ela pode enviar ao Google dados do aparelho e do app, um identificador da instalação e medidas de uso e desempenho. As imagens e os textos lidos não são enviados. Veja a [política do Google](https://policies.google.com/privacy).
 - **O que você abre ou envia.** Compartilhar um cartão, procurar onde comprar, criar um evento no calendário, avaliar na Google Play, ligar para um número de apoio ou escrever para nós abre outro app. A partir dali vale a política dele.
 
@@ -103,7 +103,8 @@ Para a foto e o Coach, o envio vale pelo seu sim (LGPD, art. 33, VIII). Para o q
 
 - **No celular:** até você apagar ou desinstalar.
 - **Foto e o que foi com ela:** 12 meses no máximo. Depois disso, ela é apagada sozinha.
-- **Conta, números das respostas, contagens, limites e assinatura:** até você usar Apagar tudo.
+- **Números das respostas do Coach:** 12 meses no máximo.
+- **Conta, contagens, limites e assinatura:** até você usar Apagar tudo.
 - **Registros de acesso ao servidor, com o IP:** cerca de 30 dias.
 - **Dados de um produto novo:** ficam na base, sem ligação com ninguém.
 - **Relatórios de erro:** 90 dias no Google.
@@ -116,7 +117,7 @@ Para a foto e o Coach, o envio vale pelo seu sim (LGPD, art. 33, VIII). Para o q
 - **Sem internet:** o app guarda o pedido e apaga do servidor quando você abrir de novo com internet. Só desinstale depois disso.
 - **Sem o app:** escreva para nós do e-mail da sua conta e peça para apagar. A gente apaga a conta e tudo o que está ligado a ela em até 15 dias.
 - **Desinstalar:** apaga o que está no celular, mas não a conta nem o que está no servidor. As fotos de lá saem em até 12 meses. Para apagar o resto, use uma das opções acima.
-- **Para não enviar mais:** uma selfie nova também é enviada, então deixe de tirar selfies. No Coach, é só não perguntar mais. O que já foi feito antes de você mudar de ideia continua valendo, mas você pode apagar.
+- **Para não enviar mais:** em Perfil, Fotos e privacidade, desligue "Enviar minha foto de frente". Nenhuma foto nova vai, e as que estão no servidor são apagadas. A selfie continua funcionando igual. No Coach, é só não perguntar mais. O que já foi feito antes de você mudar de ideia continua valendo, mas você pode apagar.
 
 Depois que algo é apagado, o Google pode levar até 180 dias para limpar as cópias de segurança dele. Um aviso que já chegou ao nosso Telegram fica lá, com um código que não leva mais a ninguém.
 
