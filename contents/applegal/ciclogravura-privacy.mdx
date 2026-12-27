@@ -4,9 +4,9 @@ slug: "ciclogravura-privacy"
 app: "ciclogravura"
 appName: "Ciclogravura"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-27"
 lang: "en"
-description: "Ciclogravura has no account and keeps your sand bottles on your phone. It shows a rewarded ad only when you ask for one, sells Premium through Google Play and sends usage statistics and crash reports to Google. This is what reaches whom, and how to limit it."
+description: "Ciclogravura has no account and keeps your sand bottles on your phone. It shows a rewarded ad only when you ask for one, sells Premium through your phone's store and sends usage statistics and crash reports to Google. This is what reaches whom, and how to limit it."
 ---
 
 Ciclogravura is a game about drawing landscapes in a glass bottle with coloured sand. Your bottles, your collection and your progress stay on your phone. What leaves it is usage statistics, crash reports, what Google's ad network needs when you choose to watch an ad, and, if you buy Premium, what Google Play needs to process the payment. This page says what each of those is.
@@ -55,9 +55,21 @@ Premium is a one-time purchase made through Google Play. Google Play handles the
 
 Your bottle in progress, each level's attempt, your finished bottles and their pictures, your stars in the campaign, which bottles and items you opened with an ad, whether you have Premium and whether tilt is on. The app also keeps a few numbers of its own: the day of the first and of the last launch, how many times you have opened it, whether you have kept a bottle or graded a level yet, and on which launch it last asked for a rating. They never leave the phone as they are; the statistics only carry ranges made from them, such as "2 to 5 launches". Uninstalling the app removes all of it. Pictures you shared stay wherever you sent them.
 
+### The Premium screen (Superwall)
+
+The screen that offers Premium is delivered by Superwall, a service run by another company. The app identifies the installation to it with a random ID it creates itself, not derived from anything on your device and erased when you uninstall the app. Superwall receives that ID, the same statistics, screens and tags described above, technical data such as device model, system and app version, language, IP address and country, what you did on the screen and, from the store, the purchase and refund events. None of it carries your name, your email or the names you give your bottles. [Superwall privacy policy](https://superwall.com/privacy).
+
+### On iPhone
+
+The iPhone version works the same way, with Apple in the place of Google Play. The App Store handles the Premium payment, tells the app whether your Apple Account owns it and shares with me the same kind of order information, under the [Apple Privacy Policy](https://www.apple.com/legal/privacy/). When the app starts, it is Superwall that checks for a purchase made before.
+
+Before the first ad can load, the system asks whether the app may track your activity. If you do not allow it, the videos you ask for still play, without the advertising ID, and the app works the same. You can change your answer in Settings, Privacy & Security, Tracking.
+
+The rating card is the App Store's own, and Apple decides whether it appears. A picture you share goes through the iPhone's share sheet; if you choose to save it there, the app adds it to your photos and never sees your library.
+
 ### Who else receives it
 
-The app has no server of its own. What it sends goes to Google:
+The app has no server of its own. What it sends goes to Superwall, to Apple when you buy on iPhone, and to Google:
 
 - **Google AdMob** receives what it needs to show the rewarded ads you ask for and to record your consent choice, as described above.
 - **Google Play** processes the Premium payment and tells the app whether you own Premium.

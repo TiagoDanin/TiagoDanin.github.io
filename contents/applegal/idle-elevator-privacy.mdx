@@ -4,12 +4,12 @@ slug: "idle-elevator-privacy"
 app: "idle-elevator"
 appName: "Idle Elevator"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-27"
 lang: "en"
-description: "Idle Elevator has no account and keeps your save on the phone. It sends game statistics and crash reports to Firebase, and uses Google AdMob for an optional video that doubles your offline earnings."
+description: "Idle Elevator has no account and keeps your save on the phone. It sends game statistics and crash reports to Firebase, shows ads from Google AdMob, and sells Premium and coin packs through your phone's store."
 ---
 
-Idle Elevator is an idle game for Android. It has no account and no server of its own. Your progress lives on your phone, and the only data that leaves it is a set of game statistics and crash reports.
+Idle Elevator is an idle game for Android and iPhone. It has no account and no server of its own. Your progress lives on your phone. What leaves it is a set of game statistics and crash reports, what Google's ad network needs to show ads, what Superwall needs to show the Premium offer and, if you buy something, what your phone's store needs to process the payment.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
@@ -41,13 +41,25 @@ Firebase Crashlytics receives a report when the game crashes or hits an error it
 
 ### Ads
 
-When you come back, the game shows what the elevator earned while you were away. COLLECT gives you that amount, as always. A second button, shown only when a video is ready, plays a short rewarded video ad and then gives you twice the amount. There are no banners and no ads that appear on their own. Google AdMob serves the video. To pick and measure ads, AdMob uses the advertising ID, your IP address, the device model and how you interact with the ad, and it may show ads based on your interests.
+Rewarded videos play only when you ask for one: to double what the elevator earned while you were away or what a chest pays, to refill the boost, to get the coins an upgrade is missing, or to raise the prestige bonus. After a prestige, the game may also show a full-screen ad, at most once every five minutes and never on your first day. There are no banners, and with Premium no ad is ever shown. Google AdMob serves the ads. To pick and measure ads, AdMob uses the advertising ID, your IP address, the device model and how you interact with the ad, and it may show ads based on your interests.
 
 Where the law asks for consent, such as in the EU and the UK, the game shows Google's consent form before any ad loads, and you can change your answer later in Settings, "Ad privacy". You can also reset or delete the advertising ID in Android settings, under Privacy, Ads (on some phones, Google, Ads). Deleting it stops personalised ads on the whole device.
 
+### Purchases
+
+The shop sells Premium, a one-time purchase, and packs of coins. Your phone's store (Google Play on Android, the App Store on iPhone) handles the payment: I never see your card or your payment details. The game asks the store what your account bought, to deliver it and to turn Premium back on in another phone. The store shares with me the order information it gives every developer, such as the order number, date, country and amount.
+
+The screen that offers Premium is delivered by Superwall, a service run by another company. It receives a random ID of this installation, the same statistics described above, technical data such as device model, system and app version, language, IP address and country, what you did on the screen and, from the store, the purchase and refund events. None of it carries your name or email. [Superwall privacy policy](https://superwall.com/privacy).
+
+### On iPhone
+
+Before the first ad can load, the system asks whether the game may track your activity. If you do not allow it, ads still show, without the advertising ID, and the game works the same. You can change your answer in Settings, Privacy & Security, Tracking.
+
+The game skips its own rating question and asks for the App Store's rating card right away; Apple decides whether it appears. When the game starts, it is Superwall that checks for a Premium bought before. Reminders are turned off in the game's Settings or in the iPhone's Settings, under Notifications.
+
 ### Who else receives it
 
-Google, which runs Firebase and processes this data on my behalf, on servers that may be outside Brazil, including in the United States. Google AdMob also receives what it needs to show the video you ask for and to record your consent choice. Their terms: [Firebase privacy](https://firebase.google.com/support/privacy) and [Google Privacy Policy](https://policies.google.com/privacy).
+Google, which runs Firebase and processes this data on my behalf, on servers that may be outside Brazil, including in the United States. Google AdMob also receives what it needs to show ads and to record your consent choice. Superwall receives what the Purchases section describes, and Google Play or Apple ([Apple Privacy Policy](https://www.apple.com/legal/privacy/)) process what you buy. Their terms: [Firebase privacy](https://firebase.google.com/support/privacy) and [Google Privacy Policy](https://policies.google.com/privacy).
 
 I do not sell this data or hand it to a data broker, and the statistics are not shared with advertisers. The statistics are used to find bugs and to balance the game, on the basis of my legitimate interest in keeping it working. The video relies on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings.
 
@@ -65,7 +77,7 @@ The game is rated for everyone but is not directed at children. I do not knowing
 
 ### Changes
 
-If this policy changes, the date at the top changes with it. If the game adds more ads or any purchase, this page is updated before that version is released.
+If this policy changes, the date at the top changes with it. A change in what is collected is described here before the version that makes it is released.
 
 ### Contact
 

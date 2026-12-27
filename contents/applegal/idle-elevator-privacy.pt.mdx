@@ -4,12 +4,12 @@ slug: "idle-elevator-privacy"
 app: "idle-elevator"
 appName: "Idle Elevator"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-27"
 lang: "pt"
-description: "O Idle Elevator não tem conta e guarda seu progresso no celular. Ele envia estatísticas do jogo e relatórios de falha ao Firebase e usa o Google AdMob num vídeo opcional que dobra os ganhos offline."
+description: "O Idle Elevator não tem conta e guarda seu progresso no celular. Ele envia estatísticas do jogo e relatórios de falha ao Firebase, mostra anúncios do Google AdMob e vende o Premium e pacotes de moedas pela loja do celular."
 ---
 
-O Idle Elevator é um jogo idle para Android. Ele não tem conta nem servidor próprio. Seu progresso fica no seu celular, e o único dado que sai dele é um conjunto de estatísticas do jogo e relatórios de falha.
+O Idle Elevator é um jogo idle para Android e iPhone. Ele não tem conta nem servidor próprio. Seu progresso fica no seu celular. O que sai dele é um conjunto de estatísticas do jogo e relatórios de falha, o que a rede de anúncios do Google precisa para mostrar anúncios, o que o Superwall precisa para mostrar a oferta do Premium e, se você comprar algo, o que a loja do seu celular precisa para processar o pagamento.
 
 Eu, Tiago Danin, sou o desenvolvedor e o controlador desses dados, nos termos da LGPD (Lei 13.709/2018). Se você está na União Europeia, o GDPR te dá os mesmos direitos e eu respondo do mesmo jeito. Escreva para TiagoDanin@outlook.com sobre qualquer coisa disso.
 
@@ -41,13 +41,25 @@ O Firebase Crashlytics recebe um relatório quando o jogo trava ou dá um erro d
 
 ### Anúncios
 
-Quando você volta, o jogo mostra o que o elevador ganhou enquanto você estava fora. COLETAR te dá esse valor, como sempre. Um segundo botão, que só aparece quando há um vídeo pronto, toca um anúncio curto em vídeo e depois te dá o dobro. Não há banners nem anúncios que aparecem sozinhos. Quem entrega o vídeo é o Google AdMob. Para escolher e medir os anúncios, o AdMob usa o ID de publicidade, o seu endereço IP, o modelo do aparelho e como você interage com o anúncio, e pode mostrar anúncios baseados nos seus interesses.
+Os vídeos com recompensa só tocam quando você pede: para dobrar o que o elevador ganhou enquanto você estava fora ou o que um baú paga, recarregar o impulso, receber as moedas que faltam para uma melhoria ou aumentar o bônus de prestígio. Depois de um prestígio, o jogo também pode mostrar um anúncio de tela cheia, no máximo um a cada cinco minutos e nunca no primeiro dia. Não há banners, e com o Premium nenhum anúncio aparece. Quem entrega os anúncios é o Google AdMob. Para escolher e medir os anúncios, o AdMob usa o ID de publicidade, o seu endereço IP, o modelo do aparelho e como você interage com o anúncio, e pode mostrar anúncios baseados nos seus interesses.
 
 Onde a lei pede consentimento, como na União Europeia e no Reino Unido, o jogo mostra o formulário de consentimento do Google antes de carregar qualquer anúncio, e você pode mudar a resposta depois em Configurações, "Privacidade dos anúncios". Você também pode redefinir ou apagar o ID de publicidade nas configurações do Android, em Privacidade, Anúncios (em alguns celulares, Google, Anúncios). Apagar o ID encerra os anúncios personalizados no aparelho todo.
 
+### Compras
+
+A loja do jogo vende o Premium, uma compra única, e pacotes de moedas. A loja do seu celular (Google Play no Android, App Store no iPhone) cuida do pagamento: eu nunca vejo seu cartão nem seus dados de pagamento. O jogo pergunta à loja o que a sua conta comprou, para entregar e para ligar o Premium de novo em outro celular. A loja me repassa os dados de pedido que dá a todo desenvolvedor, como número do pedido, data, país e valor.
+
+A tela que oferece o Premium é entregue pelo Superwall, um serviço de outra empresa. Ele recebe um ID aleatório desta instalação, as mesmas estatísticas descritas acima, dados técnicos como modelo do aparelho, versão do sistema e do app, idioma, endereço IP e país, o que você fez na tela e, da loja, os eventos de compra e de reembolso. Nada disso leva o seu nome ou e-mail. [Política de privacidade do Superwall](https://superwall.com/privacy).
+
+### No iPhone
+
+Antes de o primeiro anúncio carregar, o sistema pergunta se o jogo pode rastrear a sua atividade. Se você não permitir, os anúncios continuam aparecendo, sem o ID de publicidade, e o jogo funciona igual. Dá para mudar a resposta em Ajustes, Privacidade e Segurança, Rastreamento.
+
+O jogo pula a pergunta de avaliação dele e pede direto o cartão da App Store; é a Apple que decide se ele aparece. Quando o jogo abre, quem confere um Premium comprado antes é o Superwall. Os lembretes se desligam nas Configurações do jogo ou nos Ajustes do iPhone, em Notificações.
+
 ### Quem mais recebe
 
-O Google, que opera o Firebase e trata esses dados em meu nome, em servidores que podem estar fora do Brasil, inclusive nos Estados Unidos. O Google AdMob também recebe o que precisa para mostrar o vídeo que você pede e para registrar a sua escolha de consentimento. Os termos deles: [privacidade do Firebase](https://firebase.google.com/support/privacy) e [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR).
+O Google, que opera o Firebase e trata esses dados em meu nome, em servidores que podem estar fora do Brasil, inclusive nos Estados Unidos. O Google AdMob também recebe o que precisa para mostrar os anúncios e para registrar a sua escolha de consentimento. O Superwall recebe o que a seção Compras descreve, e o Google Play ou a Apple ([Política de Privacidade da Apple](https://www.apple.com/br/legal/privacy/)) processam o que você compra. Os termos deles: [privacidade do Firebase](https://firebase.google.com/support/privacy) e [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR).
 
 Não vendo esses dados nem repasso para corretor de dados, e as estatísticas não são compartilhadas com anunciantes. Elas servem para achar bugs e equilibrar o jogo, com base no meu legítimo interesse em mantê-lo funcionando. O vídeo depende do seu consentimento onde a lei exige e, nos demais casos, do meu legítimo interesse e das escolhas que você faz nas configurações de anúncios do Android.
 
@@ -65,7 +77,7 @@ O jogo tem classificação livre, mas não é direcionado a crianças. Não cole
 
 ### Mudanças
 
-Se esta política mudar, a data no topo muda junto. Se o jogo ganhar mais anúncios ou alguma compra, esta página é atualizada antes de essa versão sair.
+Se esta política mudar, a data no topo muda junto. Uma mudança no que é coletado é descrita aqui antes de sair a versão que a faz.
 
 ### Contato
 
