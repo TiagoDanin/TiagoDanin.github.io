@@ -514,6 +514,30 @@ const config: StudioConfig = {
         ],
       },
     },
+    shortlinks: {
+      schema: {
+        collection: "shortlinks",
+        label: "Short Links: Apps",
+        fields: [
+          { name: "code", type: "text", required: true },
+          { name: "name", type: "text", required: true },
+          { name: "slug", type: "text", required: true },
+          { name: "androidPackage", type: "text" },
+          { name: "appleId", type: "text" },
+          { name: "fallbackPath", type: "text" },
+        ],
+      },
+    },
+    shortlinksources: {
+      schema: {
+        collection: "shortlinksources",
+        label: "Short Links: Networks",
+        fields: [
+          { name: "code", type: "text", required: true },
+          { name: "source", type: "text", required: true },
+        ],
+      },
+    },
     sitemap: {
       schema: {
         collection: "sitemap",

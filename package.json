@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --webpack",
-    "data": "yarn data:rss && yarn data:llms && yarn i18n:compile",
+    "data": "yarn data:rss && yarn data:llms && yarn data:shortlinks && yarn i18n:compile",
     "build": "yarn data && next build --webpack && tsx scripts/flattenDefaultLocale.ts",
     "start": "next start",
     "lint": "next lint",
@@ -15,6 +15,7 @@
     "data:npm": "tsx scripts/getProjectsNPM.ts",
     "data:rss": "tsx scripts/generateRss.ts",
     "data:llms": "tsx scripts/generateLlms.ts",
+    "data:shortlinks": "tsx scripts/generateShortLinks.ts",
     "i18n:extract": "lingui extract --clean",
     "i18n:compile": "lingui compile",
     "deploy": "yarn data:github && yarn build && yarn sitemap && yarn build",

@@ -1,0 +1,13 @@
+[
+  { "code": "000", "source": "link" },
+  { "code": "001", "source": "instagram" },
+  { "code": "002", "source": "youtube" },
+  { "code": "003", "source": "tiktok" },
+  { "code": "004", "source": "linkedin" },
+  { "code": "005", "source": "x" },
+  { "code": "006", "source": "facebook" },
+  { "code": "007", "source": "threads" },
+  { "code": "008", "source": "whatsapp" },
+  { "code": "009", "source": "telegram" },
+  { "code": "010", "source": "github" }
+]

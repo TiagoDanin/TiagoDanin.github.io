@@ -25,6 +25,9 @@ yarn sitemap               # generateSitemaps.ts + next-sitemap
 # Machine-readable layer (also runs inside yarn build)
 yarn data:llms             # llms.txt, the *.txt lists and the .md page mirrors
 
+# Short links to the apps (also runs inside yarn build)
+yarn data:shortlinks       # public/r/<code>/index.html, one per app and network
+
 # Translation catalogs
 yarn i18n:extract          # scan src/ for marked strings, rewrite the .po files (--clean drops obsolete)
 yarn i18n:compile          # .po -> src/locales/<locale>/messages.ts (git-ignored, required to run anything)
@@ -39,7 +42,7 @@ yarn deploy                # data:github + build + sitemap + build (second build
 
 Package manager is **Yarn 4** (`packageManager: yarn@4.6.0`, Corepack). Node version is pinned in `.nvmrc`.
 
-`yarn build` runs `yarn data` first (`data:rss` + `data:llms` + `i18n:compile`), so a plain build never ships a stale text layer or a stale catalog, then finishes with `scripts/flattenDefaultLocale.ts`. `yarn sitemap` is **not** part of `build`: only `yarn deploy` chains it. Run `yarn data:github` / `yarn data:npm` manually when you need fresh external data.
+`yarn build` runs `yarn data` first (`data:rss` + `data:llms` + `data:shortlinks` + `i18n:compile`), so a plain build never ships a stale text layer or a stale catalog, then finishes with `scripts/flattenDefaultLocale.ts`. `yarn sitemap` is **not** part of `build`: only `yarn deploy` chains it. Run `yarn data:github` / `yarn data:npm` manually when you need fresh external data.
 
 **A missing `i18n:compile` fails silently.** The compiled catalog is git-ignored, and Lingui renders the English source when it cannot find a translation, so a forgotten compile looks like "the translation did not work" rather than an error. That is why it is chained into `data` and into both `storybook` scripts.
 
@@ -155,6 +158,8 @@ That move has three consequences worth knowing before debugging them:
 Other dynamic routes: `/app/[appId]`, `/skills/[slug]`, `/social/[network]`, `/tags/[tag]`, `/blog/tags/[tag]`, `/timeline/[year]/[slug]`, `/legal/[app]`.
 
 **`/legal/[app]` is the privacy policy and terms of each app**, the URL pasted into the Play Console. It reads `contents/applegal/<app>-privacy.mdx` and `<app>-terms.mdx` (plus `.pt.mdx`), and the route list comes from their `app` field, not from `googleplay`, so an app can have its documents before it has a card on `/apps`. `/app/[appId]` links to it when the slugs match. Write the documents from what the app's code ships, not from its roadmap.
+
+**`/r/<code>/` is the short link to an app**, the one pasted into social bios: 4 digits for the app plus 3 for the network, so `/r/0002001` is Wrapped Love Stories on Instagram. It is not a route under `[lang]`: `scripts/generateShortLinks.ts` writes one small HTML file per combination into `public/r/` (git-ignored), and the page sends Android to Google Play, iPhone and iPad to the App Store, and everything else to `/app/<slug>/` (`/br/` for a browser in Portuguese), always with the five `utm_*` tags. The codes live in `contents/shortlinks/` and `contents/shortlinksources/`, and a new app or network is one line there. **Never renumber or reuse a code**: the links are already out. An app without `androidPackage` or `appleId` falls back to the site on that device, so fill each one only once the store page is public (`appstore_api.py check`, in the `publish-store` skill, lists the Apple ids). `fallbackPath` is for an app with no page under `/app/`; drop it when the page exists. The pages carry `noindex`, which keeps them out of the sitemaps. `next dev` does not serve them at the short URL: check them in `dist/`.
 
 **`googleplay` has an `index.br.json`**, the only project collection that does. Every read goes through `.locale()` (`getProjectsMap(locale)` included) or each app lists twice. Keep `name` identical in both files: `projectSlug()` builds `/project/googleplay/[slug]` from it. Store artwork lives in `public/images/apps/<slug>/` as WebP (`icon.webp`, `screenshot-N.webp`), taken from the Play listing or the app's `store/` folder; when the screenshots differ by language they sit in `en/` and `br/`, and each locale file points `screenshots` at its own set. `iconImage` is optional: an app without artwork (Petmob) falls back to its `icon` emoji through `AppIcon`. The `<slug>.webp` files at the root of that folder are 192px leftovers that nothing references.
 

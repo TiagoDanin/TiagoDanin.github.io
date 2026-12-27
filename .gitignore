@@ -55,6 +55,9 @@
 /public/project/
 /public/rankings/
 /public/faq/
+
+# Short links written by scripts/generateShortLinks.ts
+/public/r/
 note.md
 
 # misc
