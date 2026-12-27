@@ -4,12 +4,12 @@ slug: "direcao-facil-privacy"
 app: "direcao-facil"
 appName: "Direção Fácil"
 kind: "privacy"
-updatedAt: "2026-12-21"
+updatedAt: "2026-12-27"
 lang: "en"
-description: "Direção Fácil keeps your study progress in your account, shows optional rewarded ads and sells Premium through Google Play, as a one-time purchase or a subscription. What it stores and how to delete it."
+description: "Direção Fácil keeps your study progress in your account, shows optional rewarded ads and sells Premium through your phone's store, as a one-time purchase or a subscription. What it stores and how to delete it."
 ---
 
-Direção Fácil is a study app for the Brazilian driver's licence (CNH) theory exam. To keep your progress between sessions and phones it needs an account, and to pay for itself it shows optional ads and sells Premium. This page says what the app stores, who else touches it and how to have it deleted.
+Direção Fácil is a study app for the Brazilian driver's licence (CNH) theory exam, for Android and iPhone. To keep your progress between sessions and phones it needs an account, and to pay for itself it shows optional ads and sells Premium. This page says what the app stores, who else touches it and how to have it deleted.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
@@ -21,7 +21,7 @@ Before you sign in, the app asks which state you will take the exam in, when it 
 
 #### Your account
 
-Studying requires signing in, with Google or with an email and password. The account holds your email, the name you type when registering and, with Google, your profile photo.
+Studying requires signing in: with Google on Android, with Apple on iPhone, or with an email and password on both. The account holds your email, the name you type when registering and, with Google, your profile photo. With Apple, it holds the name and email you decide to share. If you choose to hide your email, Apple passes a forwarding address instead of yours.
 
 #### Your progress
 
@@ -31,13 +31,13 @@ Your profile stores your XP and level, your streak and the days you studied, ach
 
 #### Usage statistics
 
-Google Analytics for Firebase records the screens you open and events such as starting and finishing a quiz, answering a question, leaving a quiz, finishing a lesson, keeping or losing a streak, running out of lives, signing in or out, finishing or skipping onboarding, watching an ad, buying or restoring Premium and deleting the account. It also records a sign-in that did not finish (with the error code), a daily quest completed, content that failed to load, an ad that could not be shown and why, the Premium offer opened and closed (from which screen, and how it ended) and when a rating card was requested. When you open the app already signed in, it records the time since your last study day and since your account was created, in ranges of days, with your streak, your lives, whether you have Premium and how many lessons you finished. Each statistic is tagged with your onboarding answers (as option positions), whether you are signed in, the month your account was created, ranges of lessons finished and of lives, whether you have Premium, whether the consent form allows ads, the version of the question database and, once you change them, your sound and vibration settings. The app does not send your account ID, your name or your email to Analytics. Analytics also sees your device model, operating system, app version and approximate location, and it may read the device's advertising ID.
+Google Analytics for Firebase records the screens you open and events such as starting and finishing a quiz, answering a question, leaving a quiz, finishing a lesson, keeping or losing a streak, running out of lives, signing in or out, finishing or skipping onboarding, watching an ad, buying or restoring Premium and deleting the account. It also records a sign-in that did not finish (with the error code), a daily quest completed, content that failed to load, an ad that could not be shown and why, the Premium offer opened and closed (from which screen, and how it ended) and when a rating card was requested. When you open the app already signed in, it records the time since your last study day and since your account was created, in ranges of days, with your streak, your lives, whether you have Premium and how many lessons you finished. Each statistic is tagged with your onboarding answers (as option positions), whether you are signed in, the month your account was created, ranges of lessons finished and of lives, whether you have Premium, whether the consent form allows ads, the version of the question database and, once you change them, your sound and vibration settings. The app does not send your account ID, your name or your email to Analytics. Analytics also sees your device model, operating system, app version and approximate location, and it may read the device's advertising ID (on iPhone, only if you allow tracking).
 
 The same events, screens and tags also go to Superwall, the service that shows the Premium screen. The app identifies the installation to Superwall with a random ID it creates itself, erased when you clear the app's data, uninstall it or delete your account. Superwall also receives the package name, the app version and the device language, and collects device information (model, system, region, currency, time zone, network type, install date) and the approximate location derived from your IP address. Your name, email and account ID do not go to it.
 
 #### Crash reports and performance
 
-Firebase Crashlytics receives a report when the app crashes: the error, the device model, the Android version, the state of the app at that moment and an ID that Crashlytics creates for this installation. Errors the app handles on its own are reported too. The report carries no account ID. Development builds of the app send none. Firebase Performance Monitoring measures how long screens and network requests take.
+Firebase Crashlytics receives a report when the app crashes: the error, the device model, the system version, the state of the app at that moment and an ID that Crashlytics creates for this installation. Errors the app handles on its own are reported too. The report carries no account ID. Development builds of the app send none. Firebase Performance Monitoring measures how long screens and network requests take.
 
 #### Notifications
 
@@ -45,19 +45,21 @@ If you turn on the daily reminder, the app asks for notification permission and 
 
 #### Widget
 
-The home screen widget shows your streak, the lesson of the day and how many days are left in your plan. Those texts stay on the phone.
+On Android, the home screen widget shows your streak, the lesson of the day and how many days are left in your plan. Those texts stay on the phone.
 
 #### Ads
 
 The only ads are rewarded ones: when you run out of lives you can choose to watch an ad to get one back. Nothing plays unless you tap it. Before the first ad, where the law of the place you are in requires it, the app shows Google's consent form, and you can change your answer later in Profile, Ad privacy (Privacidade dos anúncios). Google AdMob serves them, and to pick and measure ads it uses the advertising ID, your IP address, the device model and how you interact with the ad. You can reset or delete the advertising ID in Android settings, under Privacy, Ads (on some phones, Google, Ads).
 
+On iPhone, the system first asks whether the app may track your activity. If you do not allow it, the ads you ask for still show, without the advertising ID, and the app works the same. You can change your answer in Settings, Privacy & Security, Tracking.
+
 #### Premium
 
-Premium is either a one-time purchase or a monthly subscription, with a 7-day free trial for those who never subscribed. Both are paid through Google Play and belong to your Google Play account, not to your app account. The offer screen is Superwall's, which receives the result of the purchase, whether the subscription is active and, from Google Play, purchase, renewal, cancellation and refund events, with the random installation ID when the app provides it. I never see your card details.
+Premium is either a one-time purchase or a monthly subscription, with a 7-day free trial for those who never subscribed. Both are paid through your phone's store (Google Play on Android, the App Store on iPhone) and belong to your store account, not to your app account. The offer screen is Superwall's, which receives the result of the purchase, whether the subscription is active and, from the store, purchase, renewal, cancellation and refund events, with the random installation ID when the app provides it. I never see your card details.
 
 #### Rating request
 
-On the 3rd, 5th and 10th time you open the app, or after a lesson with no mistakes or a passed mock exam, it may ask Google Play to show its rating card. Google Play decides whether the card appears. Your stars and any review go to Google Play under its own terms, and the app never learns whether you rated it or what you wrote.
+On the 3rd, 5th and 10th time you open the app, or after a lesson with no mistakes or a passed mock exam, it may ask the store (Google Play or the App Store) to show its rating card. The store decides whether the card appears. Your stars and any review go to the store under its own terms, and the app never learns whether you rated it or what you wrote.
 
 ### What stays on your phone
 
@@ -69,11 +71,11 @@ The app has no server of its own. The questions and sign images come inside it.
 
 - **Firebase Authentication and Cloud Firestore** (Google) hold your account and progress. Security rules let only your signed-in account read or write your profile.
 - **Google Analytics for Firebase, Crashlytics, Performance Monitoring, Remote Config and Cloud Messaging** receive the statistics, reports and tokens described above.
-- **Google Sign-In**, if you choose it, confirms your identity with your Google account.
+- **Google Sign-In** (Android) and **Sign in with Apple** (iPhone), if you choose them, confirm your identity with your Google or Apple account.
 - **Google AdMob** receives what it needs to show the rewarded ads.
-- **Google Play** processes the Premium purchase and subscription.
+- **Google Play** or the **App Store** processes the Premium purchase and subscription.
 - **Superwall** receives the statistics and data described above and the purchase events, and shows the Premium screen ([Superwall privacy policy](https://superwall.com/privacy)).
-Their terms: [Firebase privacy](https://firebase.google.com/support/privacy), [Google Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).
+Their terms: [Firebase privacy](https://firebase.google.com/support/privacy), [Google Privacy Policy](https://policies.google.com/privacy), [Apple Privacy Policy](https://www.apple.com/legal/privacy/) and [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 I do not sell your data or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
@@ -87,17 +89,17 @@ Google and Superwall store data on servers that may be outside Brazil, including
 
 ### How long it is kept
 
-Your account and progress exist for as long as the account does. The answers older versions of the app saved under a random ID are not linked to anyone and are still kept to improve the course. Analytics statistics and crash reports are kept for the retention period configured in Firebase. Superwall, AdMob and Google Play keep their own records under their own policies, and Google Play keeps purchase records for as long as tax and consumer law require.
+Your account and progress exist for as long as the account does. The answers older versions of the app saved under a random ID are not linked to anyone and are still kept to improve the course. Analytics statistics and crash reports are kept for the retention period configured in Firebase. Superwall, AdMob, Google Play and the App Store keep their own records under their own policies, and the stores keep purchase records for as long as tax and consumer law require.
 
 ### Deleting your account and your other rights
 
-In the app, open Profile (Perfil) and tap Delete account (Excluir conta). The app asks you to confirm, with your password or by picking your Google account again, and right away deletes your profile and progress from Firestore, your account from Firebase Authentication and what was stored on the phone. If you cannot get into the app, write to TiagoDanin@outlook.com from the account's email and ask for deletion: within 15 days I delete all of that and reply to confirm. Signing out does not delete anything. Premium belongs to your Google Play account and is not deleted with it. Deleting the account does not cancel a subscription either: cancel it in Google Play, under Subscriptions.
+In the app, open Profile (Perfil) and tap Delete account (Excluir conta). The app asks you to confirm, with your password or by signing in with Google or Apple again, and right away deletes your profile and progress from Firestore, your account from Firebase Authentication and what was stored on the phone. With Apple, it also undoes the link between the app and your Apple account. If you cannot get into the app, write to TiagoDanin@outlook.com from the account's email and ask for deletion: within 15 days I delete all of that and reply to confirm. Signing out does not delete anything. Premium belongs to your store account and is not deleted with it. Deleting the account does not cancel a subscription either: cancel it under Subscriptions, in Google Play or the App Store.
 
 You can also ask me what data exists about you, to correct it, to receive a copy, or to withdraw consent. I answer within 15 days, the period the LGPD sets. You may also complain to the ANPD, Brazil's data protection authority.
 
 ### Security
 
-Traffic to Firebase and Google Play is encrypted, and access to your profile is limited to your account by security rules. No system is completely secure, and I cannot promise that nobody will ever break in, but I will tell you and the ANPD if an incident puts your data at risk.
+Traffic to Firebase and the store is encrypted, and access to your profile is limited to your account by security rules. No system is completely secure, and I cannot promise that nobody will ever break in, but I will tell you and the ANPD if an incident puts your data at risk.
 
 ### Children
 
