@@ -4,12 +4,12 @@ slug: "tomely-privacy"
 app: "tomely"
 appName: "Tomely"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-28"
 lang: "en"
 description: "Tomely keeps your medications and doses in your own account, sends no ads, and never ties your health data to analytics. This is what it stores, where, and how to delete it."
 ---
 
-Tomely is a medication reminder for Android. To remind you of a dose it has to know what you take and when, and that is health data. This page says what the app stores, who else touches it and how you erase all of it.
+Tomely is a medication reminder for Android and iPhone. To remind you of a dose it has to know what you take and when, and that is health data. This page says what the app stores, who else touches it and how you erase all of it.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
@@ -42,6 +42,17 @@ Reminders are scheduled on the device, so they ring even without a connection. T
 Reminder notifications show the medication name, including on the lock screen. If other people handle your phone, you can hide notification content in Android's settings.
 
 On the 3rd, 5th and 10th time you open the app, it may ask Google Play to show its rating card. Google Play decides whether the card appears. Your stars and any review go to Google Play under its own terms, and the app never learns whether you rated it or what you wrote.
+
+### On iPhone
+
+The iPhone version stores the same data in the same account, for the same reasons. What changes:
+
+- You sign in with Apple instead of Google, or with an email and password. Apple gives the app your name and your email, or a private relay address if you choose to hide it, and no photo. When you delete the account, the app also asks Apple to undo that link.
+- Reminders are notifications scheduled by the iPhone itself. If you answer one with the app closed, your answer and its time stay on the phone until the app opens. To hide medication names on the lock screen, go to Settings, Notifications, Show Previews.
+- The app does not read or write Apple Health, does not ask to track you and has no Firebase Cloud Messaging.
+- The rating card is the App Store's own, and Apple decides whether it appears.
+
+What Apple does with your sign-in is described in [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ### Who else receives it
 
