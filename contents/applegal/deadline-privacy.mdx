@@ -6,22 +6,22 @@ appName: "Deadline"
 kind: "privacy"
 updatedAt: "2026-12-28"
 lang: "en"
-description: "Deadline has no account and keeps your runs on your phone. It shows ads, sells a one-time Premium through Google Play and sends usage statistics to Google. This is what reaches whom, and how to limit it."
+description: "Deadline has no account and keeps your runs on your phone. It shows ads, sells a one-time Premium through Google Play on a screen delivered by Superwall, and sends usage statistics to Google and Superwall and crash reports to Google. This is what reaches whom, and how to limit it."
 ---
 
-Deadline is a duel of nerve against a masked Dealer. Your runs, your record and your settings stay on your phone. What leaves it is usage statistics, crash reports, what Google's ad network needs to show ads, and, if you buy Premium, what Google Play needs to process the payment. This page says what each of those is.
+Deadline is a duel of nerve against a masked Dealer. Your runs, your record and your settings stay on your phone. What leaves it is usage statistics, crash reports, what Google's ad network needs to show ads, what Superwall needs to show the Premium offer, and, if you buy Premium, what Google Play needs to process the payment. This page says what each of those is.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
 ### What stays on your phone
 
-The run in progress (so you can continue it later), your chosen difficulty, how many runs you played and won, your winning streak and your best one, your best round, whether you unlocked the Insane level, whether you have Premium, whether you finished your first round (when the tips stop), how many times and when you first and last opened the app, how many defeats you had and when the last full-screen ad showed (to space the ads), and your sound, music and vibration settings. They are kept in the app's own storage and are never uploaded to me or to any server. Uninstalling the app removes all of it.
+The run in progress (so you can continue it later), your chosen difficulty, how many runs you played and won, your winning streak and your best one, your best round, whether you unlocked the Insane level, whether you have Premium, whether you finished your first round (when the tips stop), how many times and when you first and last opened the app, how many defeats you had and when the last full-screen ad showed (to space the ads), whether you answered the rating question, and your sound, music and vibration settings. The random identifier sent to Superwall is also kept here. They are kept in the app's own storage, and what leaves the phone about them is only the statistics described below. Uninstalling the app removes all of it.
 
 ### What the app collects on its own
 
 #### Usage statistics
 
-Google Analytics for Firebase records events such as starting or resuming a run, the difficulty, each shot (at whom, live or blank, and the odds shown), the lives left, how a round and a run ended, the reward and the items you and the Dealer used, pausing, whether the extra life was offered and how you got it, whether an ad loaded or showed, your answer to the ad consent form (whether ads may be requested), opening the Premium screen, buying, cancelling or restoring Premium and whether the store answered, opening the rules, changing a setting, asking Google Play for the rating sheet and, when you come back, how many days passed since your last and your first visit (in ranges). It also keeps a few traits of the installation: whether you have Premium, the chosen difficulty, whether Insane is unlocked, ranges of runs, wins and best streak, the month of your first launch, whether ads may be requested, and the version of the game's balance. The app does not create an account or send a user ID, so these events are tied to an app installation, not to a name. Analytics also sees your device model, operating system, app version and approximate location, and it may read the device's advertising ID.
+Google Analytics for Firebase records events such as starting or resuming a run, the difficulty, each shot (at whom, live or blank, and the odds shown), the lives left, how a round and a run ended, the reward and the items you and the Dealer used, pausing, whether the extra life was offered and how you got it, whether an ad loaded or showed, your answer to the ad consent form (whether ads may be requested), opening the Premium offer, buying, cancelling or restoring Premium and whether the store answered, opening the rules, changing a setting, the rating question (on which opening of the app it appeared, the stars you chose and whether you asked to write an e-mail), when Google Play's rating card was requested and, when you come back, how many days passed since your last and your first visit (in ranges). It also keeps a few traits of the installation: whether you have Premium, the chosen difficulty, whether Insane is unlocked, ranges of runs, wins and best streak, the month of your first launch, whether ads may be requested, and the version of the game's balance. The app does not create an account or send Google a user ID, so these events are tied to an app installation, not to a name. Analytics also sees your device model, operating system, app version and approximate location, and it may read the device's advertising ID.
 
 #### Crash reports
 
@@ -33,27 +33,38 @@ Google AdMob serves two kinds of ads. A rewarded video, which you choose to watc
 
 Where the law asks for consent, such as in the EU and the UK, the app shows Google's consent form before any ad loads, and you can change your answer later in Settings, "Ad privacy". You can also reset or delete the advertising ID in Android settings, under Privacy, Ads (on some phones, Google, Ads). Deleting it stops personalised ads on the whole device.
 
+#### Premium offer screen (Superwall)
+
+The screen that offers Premium is delivered by Superwall, a service run by another company. To download and show it, Superwall receives a random identifier the app creates for this installation, technical data such as device model, system and app version, language, IP address and country, and the same usage statistics, screens visited and Premium status described above. It also records what you did on the offer screen and the purchases made through it. None of it carries your name or your email. [Superwall privacy policy](https://superwall.com/privacy).
+
 #### Premium purchase
 
-Premium is a one-time purchase made through Google Play. Google Play handles the payment: I never see your card or your payment details. The app asks Google Play whether your Google account has bought Premium when you buy, when you tap "Restore purchase" and quietly when the app starts, so a purchase made on another phone is picked up. Google shares with me, through the Play Console, the order information it gives every developer, such as the order number, date, country and amount.
+Premium is a one-time purchase made through Google Play. Google Play handles the payment: I never see your card or your payment details. The app and Superwall ask Google Play whether your Google account has bought Premium when you buy, when you tap "Restore purchase" and quietly when the app starts, so a purchase made on another phone is picked up. Google shares with me, through the Play Console, the order information it gives every developer, such as the order number, date, country and amount. Google Play also tells Superwall when a purchase in this app is made or refunded.
+
+#### Rating request
+
+On the 3rd, 5th and 10th time you open the app, until you answer, it may ask you to rate it from one to five stars. The number you tap goes into the usage statistics. Four or five stars ask Google Play to show its own rating card. Google Play decides whether the card appears, what you rate or write there goes to Google Play under its own terms, and the app never learns of it.
+
+Three stars or fewer offer to write to me. Only if you accept, your e-mail app opens with my address and the app's name and version in the subject, and you decide what to write and whether to send it. An e-mail you send gives me your address and what you wrote, used only to answer you and fix the problem.
 
 ### On iPhone
 
-The iPhone version works the same way, with Apple in the place of Google Play. The App Store handles the Premium payment, tells the app whether your Apple Account owns it and shares with me the same kind of order information, under the [Apple Privacy Policy](https://www.apple.com/legal/privacy/). When the app starts, it is Superwall that checks for a purchase made before: it runs the offer screen, and it receives the result of the purchase, the app's events listed above and a random ID created for this installation.
+The iPhone version works the same way, with Apple in the place of Google Play. The App Store handles the Premium payment, tells the app whether your Apple Account owns it and shares with me the same kind of order information, under the [Apple Privacy Policy](https://www.apple.com/legal/privacy/). When the app starts, it is Superwall that checks for a purchase made before.
 
 Before the first ad can load, the system asks whether the app may track your activity. If you do not allow it, ads still show, without the advertising ID, and the app works the same. You can change your answer in Settings, Privacy & Security, Tracking.
 
-The rating card is the App Store's own, and Apple decides whether it appears.
+The app skips its own rating question and asks for the App Store's rating card right away; Apple decides whether it appears.
 
 ### Who else receives it
 
-The app has no server of its own. What it sends goes to Google:
+The app has no server of its own. What it sends goes to Google and Superwall:
 
 - **Google AdMob** receives what it needs to show ads and to record your consent choice, as described above.
-- **Google Play** processes the Premium payment and tells the app whether you own Premium. On the 3rd, 5th and 10th time you open the app, it may also ask Google Play to show its rating sheet; whether you rate and what you write stay with Google Play, and the app never sees them.
+- **Google Play** processes the Premium payment and tells the app whether you own Premium.
 - **Google Analytics for Firebase** and **Firebase Crashlytics** receive the statistics and crash reports.
+- **Superwall** delivers the Premium offer screen and receives the statistics, as described above.
 
-Their terms: [Firebase privacy](https://firebase.google.com/support/privacy), [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Play terms](https://play.google.com/about/play-terms/) and [Google Privacy Policy](https://policies.google.com/privacy).
+Their terms: [Superwall privacy policy](https://superwall.com/privacy), [Firebase privacy](https://firebase.google.com/support/privacy), [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Play terms](https://play.google.com/about/play-terms/) and [Google Privacy Policy](https://policies.google.com/privacy).
 
 I do not sell your data or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
@@ -63,11 +74,11 @@ The ads and Premium pay for the app. The ads rely on your consent where the law 
 
 ### Where it is stored
 
-Google stores this data on its servers, which may be outside Brazil, including in the United States. Google applies the safeguards described in its data processing terms to those transfers.
+Google and Superwall store this data on their servers, which may be outside Brazil, including in the United States. Google applies the safeguards described in its data processing terms to those transfers.
 
 ### How long it is kept
 
-Analytics statistics and crash reports are kept for the retention period configured in Firebase, then Google deletes them. AdMob and Google Play keep their data under Google's own policies.
+Analytics statistics and crash reports are kept for the retention period configured in Firebase, then Google deletes them. AdMob and Google Play keep their data under Google's own policies, and Superwall under its own.
 
 ### Your rights
 
@@ -75,7 +86,7 @@ Because there is no account, nothing on my side links data to you by name. You c
 
 ### Security
 
-Traffic to Google's services is encrypted. No system is completely secure, but your runs are never on a server to begin with.
+Traffic to Google and Superwall is encrypted. No system is completely secure, but your runs are never on a server to begin with.
 
 ### Children
 
