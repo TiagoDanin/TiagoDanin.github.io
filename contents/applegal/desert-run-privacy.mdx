@@ -4,22 +4,35 @@ slug: "desert-run-privacy"
 app: "desert-run"
 appName: "Desert Run"
 kind: "privacy"
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-28"
 lang: "en"
-description: "Desert Run has no account and keeps your progress on your phone. It shows full-screen ads and optional reward videos, sells gems and \"No ads + 50 gems\" through Google Play and sends nothing else of its own. This is what reaches whom, and how to limit it."
+description: "Desert Run has no account and keeps your progress on your phone. It shows full-screen ads and optional reward videos, sells gems and \"No ads + 50 gems\" through Google Play and sends game statistics to Google and Superwall. This is what reaches whom, and how to limit it."
 ---
 
-Desert Run is a drag racing game: you race side by side through a roguelike map, upgrade your car in the garage and take on four desert bosses. Your progress and your settings stay on your phone. What leaves it is what Google's ad network needs to show ads and, if you buy gems or "No ads + 50 gems", what Google Play needs to process the payment. This page says what each of those is.
+Desert Run is a drag racing game: you race side by side through a roguelike map, upgrade your car in the garage and take on four desert bosses. Your progress and your settings stay on your phone. What leaves it is game statistics, what Google's ad network needs to show ads and, if you buy gems or "No ads + 50 gems", what Google Play needs to process the payment. This page says what each of those is.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
 ### What the app keeps on your phone
 
-Your current run (map, chapter, power-ups and coins), your garage upgrades, cash, gems and unlocked cars, your race statistics, the daily bonus and video counters, your sound, music, vibration and language settings, and whether you own "No ads + 50 gems". They are kept in the app's own storage. None of it is uploaded to me or to any server, and uninstalling the app removes all of it.
+Your current run (map, chapter, power-ups and coins), your garage upgrades, cash, gems and unlocked cars, your race statistics, the daily bonus and video counters, your sound, music, vibration and language settings, and whether you own "No ads + 50 gems". The app also keeps a random ID it creates for this installation, the day it was installed and the day it was last opened. All of it stays in the app's own storage and uninstalling the app removes it. Your saved progress is never uploaded; what is sent about how you play is described in "Game statistics" below.
 
 The app has no account, no sign-in, no chat and no way to share anything. It never asks you to grant a permission: the ones it declares are internet access, Google Play billing and the advertising ID the ad network reads.
 
 ### What leaves your phone
+
+#### Game statistics
+
+After a notice the app shows on the map, it records events about how the game is played: which land and map stop a race was in, whether it was won and by how much, how the shifts, the nitro and the items were used, which power-ups you carried, which route you picked, when a run ends, what gems, coins and cash are earned and spent on, garage visits, cars unlocked, settings switched on or off, info screens opened, how an offer, a purchase or a video ended and, when you come back, the days since your last visit and since the app was installed, in ranges. Each installation is also tagged with the game language, the highest chapter cleared, how many cars you own, a range for your level and for your finished runs, the month of installation and whether you own "No ads + 50 gems".
+
+None of it carries your name, your email or anything you typed. The same events go to two companies:
+
+- **Google Analytics for Firebase**, which links them to a random ID of the installation and also sees your device model, system and app version, approximate location and, when allowed, the advertising ID.
+- **Superwall**, described next.
+
+#### The "No ads" screen (Superwall)
+
+The screen that offers "No ads + 50 gems" is delivered by Superwall, a service run by another company. The app identifies the installation to it with the random ID it creates itself, not derived from anything on your device and erased when you uninstall the app. Superwall's library also sends the Android ID, a code Android gives this app on your device, which stays the same if you reinstall and changes with a factory reset. Superwall receives those IDs, the events and tags described above, technical data such as device model, system and app version, language, IP address and country, what you did on the screen and, from the store, the purchase and refund events. [Superwall privacy policy](https://superwall.com/privacy).
 
 #### Ads
 
@@ -31,41 +44,42 @@ Where the law asks for consent, such as in the EU and the UK, the app shows Goog
 
 Gem packs and "No ads + 50 gems" are bought through Google Play. Google Play handles the payment: I never see your card or your payment details. When the app opens, it asks Google Play whether your Google account owns "No ads + 50 gems", so a purchase made on another phone, or before reinstalling, is picked up by itself. Google shares with me, through the Play Console, the order information it gives every developer, such as the order number, date, country and amount.
 
-Purchases go through Unity IAP, a library inside the app made by Unity Technologies. It talks to Google Play on your phone, and it may send Unity technical information about the library itself, such as the device model, the Android version, the app version and errors, so that Unity can keep it working. It is not used for ads.
+Gem packs go through Unity IAP, a library inside the app made by Unity Technologies, which also checks whether you own "No ads + 50 gems"; that one is sold on the Superwall screen. Unity IAP talks to Google Play on your phone, and it may send Unity technical information about the library itself, such as the device model, the Android version, the app version and errors, so that Unity can keep it working. It is not used for ads.
 
 #### What is not collected
 
-Desert Run has no analytics of its own, no crash reporting and no server. I do not receive your progress, your settings or any identifier from the app.
+Desert Run has no crash reporting and no server of its own. Apart from the game statistics above, I do not receive your progress or your settings.
 
 ### Who receives it
 
 - **Google AdMob** receives what it needs to show ads and to record your consent choice, as described above.
 - **Google Play** processes payments and tells the app what you own.
+- **Google Analytics for Firebase** and **Superwall** receive the game statistics, and Superwall also what happens on the "No ads" screen, as described above.
 - **Unity Technologies** may receive the technical information of its purchase library, as described above.
 
-Their terms: [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Privacy Policy](https://policies.google.com/privacy), [Google Play terms](https://play.google.com/about/play-terms/) and [Unity Privacy Policy](https://unity.com/legal/privacy-policy).
+Their terms: [Superwall privacy policy](https://superwall.com/privacy), [Firebase privacy](https://firebase.google.com/support/privacy), [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Privacy Policy](https://policies.google.com/privacy), [Google Play terms](https://play.google.com/about/play-terms/) and [Unity Privacy Policy](https://unity.com/legal/privacy-policy).
 
 I do not sell your data or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
 ### Why it is used
 
-The ads and the purchases pay for the game. The ads rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings. Purchase data is used to deliver what you paid for, which is the performance of that contract.
+The ads and the purchases pay for the game. The ads rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings. Purchase data is used to deliver what you paid for, which is the performance of that contract. The game statistics are used to tune the difficulty, the game's economy and the "No ads" screen, on the basis of my legitimate interest in improving the game.
 
 ### Where it is stored
 
-Google and Unity store this data on their servers, which may be outside Brazil, including in the United States. They apply the safeguards described in their data processing terms to those transfers.
+Google, Superwall and Unity store this data on their servers, which may be outside Brazil, including in the United States. They apply the safeguards described in their data processing terms to those transfers.
 
 ### How long it is kept
 
-Nothing is kept on my side. AdMob, Google Play and Unity keep their data under their own policies.
+I have no server where data is kept. Analytics statistics are kept for the retention period configured in Firebase, then Google deletes them. AdMob, Google Play, Superwall and Unity keep their data under their own policies.
 
 ### Your rights
 
-Because there is no account, nothing on my side links data to you by name. You can still ask me what exists, ask for deletion, or object to processing at TiagoDanin@outlook.com, and I answer within 15 days, the period the LGPD sets. Resetting the advertising ID and uninstalling the app cut the link between new data and your device. You may also complain to the ANPD, Brazil's data protection authority.
+Because there is no account, nothing on my side links data to you by name. You can still ask me what exists, ask for deletion, or object to processing at TiagoDanin@outlook.com, and I answer within 15 days, the period the LGPD sets. Resetting the advertising ID and uninstalling the app stop new data from being linked to those IDs; the Android ID that Superwall receives only changes with a factory reset. You may also complain to the ANPD, Brazil's data protection authority.
 
 ### Security
 
-Traffic to Google's and Unity's services is encrypted. No system is completely secure, but your progress is never on a server to begin with.
+Traffic to Google's, Superwall's and Unity's services is encrypted. No system is completely secure, but your saved progress is never on a server to begin with.
 
 ### Children
 

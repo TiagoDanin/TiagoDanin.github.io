@@ -4,22 +4,36 @@ slug: "stone-world-privacy"
 app: "stone-world"
 appName: "Stone World"
 kind: "privacy"
-updatedAt: "2026-10-08"
+updatedAt: "2026-12-28"
 lang: "pt"
-description: "O Stone World não tem conta e guarda seu progresso no seu celular. Ele mostra um anúncio de tela cheia a cada cinco câmaras, vende \"Todas as câmaras + sem anúncios\" pelo Google Play e não envia mais nada por conta própria. Isto é o que vai para quem, e como limitar."
+description: "O Stone World não tem conta. Ele mostra um anúncio de tela cheia a cada cinco câmaras, vende \"Todas as câmaras + sem anúncios\" pelo Google Play numa tela entregue pelo Superwall e envia estatísticas de jogo ao Google Analytics para Firebase e ao Superwall. Isto é o que vai para quem, e como limitar."
 ---
 
-O Stone World é um jogo de quebra-cabeça: você empurra pedras rúnicas até um altar, encontra chaves e abre portões ao longo de vinte câmaras. Seu progresso e suas configurações ficam no seu celular. O que sai dele é o que a rede de anúncios do Google precisa para mostrar o anúncio entre as câmaras e, se você comprar "Todas as câmaras + sem anúncios", o que o Google Play precisa para processar o pagamento. Esta página explica cada um.
+O Stone World é um jogo de quebra-cabeça: você empurra pedras rúnicas até um altar, encontra chaves e abre portões ao longo de vinte câmaras. O que sai do seu celular são estatísticas de jogo, o que a rede de anúncios do Google precisa para mostrar o anúncio entre as câmaras e, se você abrir a tela de compra ou comprar "Todas as câmaras + sem anúncios", o que o Superwall e o Google Play precisam para mostrá-la e processar o pagamento. Esta página explica cada um.
 
 Eu, Tiago Danin, sou o desenvolvedor e o controlador desses dados, nos termos da LGPD (Lei 13.709/2018). Se você está na União Europeia, o GDPR te dá os mesmos direitos e eu respondo do mesmo jeito. Escreva para TiagoDanin@outlook.com sobre qualquer coisa disso.
 
 ### O que o app guarda no seu celular
 
-Quais câmaras você resolveu, suas configurações de volume, som e música, quantas câmaras você concluiu desde o último anúncio e se você tem "Todas as câmaras + sem anúncios". Isso fica no armazenamento do próprio app. Nada disso é enviado para mim nem para nenhum servidor, e desinstalar o app apaga tudo.
+Quais câmaras você resolveu, suas configurações de volume, som e música, quantas câmaras você concluiu desde o último anúncio, se você tem "Todas as câmaras + sem anúncios", se você viu o aviso sobre as estatísticas, o dia em que abriu o app pela última vez e um ID aleatório que o app cria para esta instalação. Isso fica no armazenamento do próprio app, e desinstalar o app apaga tudo. Seu jogo salvo não é enviado; as estatísticas descritas abaixo vão separadas.
 
-O app não tem conta, login, chat nem forma de compartilhar nada. Ele nunca pede que você conceda uma permissão: as que ele declara são acesso à internet, a cobrança do Google Play e o ID de publicidade que a rede de anúncios lê.
+O app não tem conta, login, chat nem forma de compartilhar nada. Ele nunca pede que você conceda uma permissão: as que ele declara são acesso à internet e à rede, a cobrança do Google Play, o ID de publicidade e notificações. Esta última vem com a biblioteca da tela de compra; o app não envia notificações.
 
 ### O que sai do seu celular
+
+#### Estatísticas de jogo
+
+O app registra o que acontece no jogo: começar, reiniciar, deixar e resolver uma câmara, com o número dela, uma faixa de tempo e quantos empurrões e reinícios foram precisos; colocar uma runa, abrir um baú ou um portão, encontrar um portão fechado; abrir e fechar a pausa; os passos do guia nas primeiras câmaras; fechar um diálogo; como você usou o controle na tela; as telas que você abre; uma mudança nas configurações; um toque numa câmara trancada; os dias desde a última visita e desde a instalação, em faixas; um carregamento lento; se um anúncio carregou ou foi mostrado e o resultado da etapa de consentimento; e abrir a tela de compra, iniciar, concluir, cancelar ou restaurar a compra. Também registra algumas marcações sobre esta instalação: quantas câmaras você resolveu, se tem "Todas as câmaras + sem anúncios", se som e música estão ligados, se o seu celular pede menos animação, a versão do conjunto de câmaras e o mês em que você instalou o app.
+
+Essas estatísticas vão para dois serviços, o Google Analytics para Firebase e o Superwall. Elas nunca levam seu nome, seu e-mail, um preço nem nada que você digitou.
+
+O Google Analytics as liga a um ID que ele cria para esta instalação e soma o que vê sozinho: modelo do aparelho, versão do Android, versão do app, localização aproximada pelo endereço IP, o ID de publicidade e as compras feitas pelo Google Play.
+
+Nada é enviado a nenhum dos dois até você tocar em OK no aviso que o app mostra sobre o menu principal. Se você já tinha aceitado o primeiro aviso, que citava só o Google, o Superwall não recebe nada até você aceitar o novo.
+
+#### A tela de compra (Superwall)
+
+A tela que oferece "Todas as câmaras + sem anúncios" é entregue pelo Superwall, um serviço de outra empresa. O app identifica a instalação para ele com o ID aleatório descrito acima. O Superwall também recebe as estatísticas e marcações acima, o ID que o Android dá a este app no seu aparelho (Android ID), dados técnicos como modelo do aparelho, versão do sistema e do app, idioma, endereço IP e a localização aproximada que ele indica (país, estado e cidade), o que você fez na tela e a compra que você fez nela. Com isso o Superwall estima a chance de uma instalação comprar. O Android ID não muda quando você reinstala o app; muda se você restaurar o celular.
 
 #### Anúncios
 
@@ -31,41 +45,43 @@ Onde a lei exige consentimento, como na União Europeia e no Reino Unido, o app 
 
 É uma compra única feita pelo Google Play. O Google Play cuida do pagamento: eu nunca vejo seu cartão nem seus dados de pagamento. Quando o app abre, ele pergunta ao Google Play se a sua conta Google tem a compra, para reconhecer sozinho uma compra feita em outro celular ou antes de reinstalar. O Google compartilha comigo, pelo Play Console, as informações de pedido que ele dá a todo desenvolvedor, como número do pedido, data, país e valor.
 
-A compra passa pelo Unity IAP, uma biblioteca dentro do app feita pela Unity Technologies. Ela conversa com o Google Play no seu celular e pode enviar à Unity informações técnicas sobre a própria biblioteca, como o modelo do aparelho, a versão do Android, a versão do app e erros, para que a Unity a mantenha funcionando. Isso não é usado para anúncios.
+Essa consulta passa pelo Unity IAP, uma biblioteca dentro do app feita pela Unity Technologies. Ela conversa com o Google Play no seu celular e pode enviar à Unity informações técnicas sobre a própria biblioteca, como o modelo do aparelho, a versão do Android, a versão do app e erros, para que a Unity a mantenha funcionando. Isso não é usado para anúncios.
 
 #### O que não é coletado
 
-O Stone World não tem estatísticas de uso próprias, relatórios de falha nem servidor. Eu não recebo seu progresso, suas configurações nem nenhum identificador vindo do app.
+O Stone World não tem relatórios de falha nem servidor próprio. Ele nunca coleta seu nome, e-mail, conta, texto digitado nem sua localização precisa.
 
 ### Quem recebe
 
-- **Google AdMob** recebe o que precisa para mostrar o anúncio entre as câmaras e para registrar sua escolha de consentimento, como descrito acima.
+- **Google Analytics para Firebase** recebe as estatísticas de jogo.
+- **Superwall** recebe as estatísticas de jogo e o que precisa para mostrar a tela de compra, como descrito acima.
+- **Google AdMob** recebe o que precisa para mostrar o anúncio entre as câmaras e para registrar sua escolha de consentimento.
 - **Google Play** processa o pagamento e informa ao app se você tem a compra.
-- **Unity Technologies** pode receber as informações técnicas da biblioteca de compras, como descrito acima.
+- **Unity Technologies** pode receber as informações técnicas da biblioteca de compras.
 
-Os termos deles: [Como o Google usa informações de apps que usam seus serviços](https://policies.google.com/technologies/partner-sites?hl=pt-BR), [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR), [Termos do Google Play](https://play.google.com/about/play-terms/) e [Política de Privacidade da Unity](https://unity.com/legal/privacy-policy).
+Os termos deles: [Privacidade no Firebase](https://firebase.google.com/support/privacy?hl=pt-BR), [Política de Privacidade do Superwall](https://superwall.com/privacy), [Como o Google usa informações de apps que usam seus serviços](https://policies.google.com/technologies/partner-sites?hl=pt-BR), [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR), [Termos do Google Play](https://play.google.com/about/play-terms/) e [Política de Privacidade da Unity](https://unity.com/legal/privacy-policy).
 
 Eu não vendo seus dados nem os repasso a corretores de dados. Só os divulgaria se um tribunal ou autoridade brasileira exigisse legalmente.
 
 ### Para que é usado
 
-Os anúncios e a compra pagam o jogo. Os anúncios se baseiam no seu consentimento onde a lei exige e, nos demais casos, no meu interesse legítimo e nas escolhas que você faz nas configurações de anúncios do Android. Os dados da compra servem para entregar o que você pagou, que é a execução desse contrato.
+Os anúncios e a compra pagam o jogo. Os anúncios se baseiam no seu consentimento onde a lei exige e, nos demais casos, no meu interesse legítimo e nas escolhas que você faz nas configurações de anúncios do Android. Os dados da compra servem para entregar o que você pagou, que é a execução desse contrato. As estatísticas mostram quais câmaras estão difíceis ou fáceis demais e como a tela de compra se sai, com base no meu interesse legítimo em melhorar o jogo.
 
 ### Onde fica guardado
 
-O Google e a Unity guardam esses dados nos servidores deles, que podem ficar fora do Brasil, inclusive nos Estados Unidos. Eles aplicam a essas transferências as salvaguardas descritas nos termos de tratamento de dados deles.
+O Google, o Superwall e a Unity guardam esses dados nos servidores deles, que podem ficar fora do Brasil, inclusive nos Estados Unidos. Eles aplicam a essas transferências as salvaguardas descritas nos termos de tratamento de dados deles.
 
 ### Por quanto tempo
 
-Nada fica guardado do meu lado. O AdMob, o Google Play e a Unity mantêm os dados deles conforme as próprias políticas.
+As estatísticas no Google Analytics ficam pelo período de retenção configurado no Firebase, e depois o Google as apaga. O Superwall, o AdMob, o Google Play e a Unity mantêm os dados deles conforme as próprias políticas.
 
 ### Seus direitos
 
-Como não há conta, nada do meu lado liga os dados ao seu nome. Mesmo assim você pode me perguntar o que existe, pedir a exclusão ou se opor ao tratamento pelo TiagoDanin@outlook.com, e eu respondo em até 15 dias, o prazo da LGPD. Redefinir o ID de publicidade e desinstalar o app cortam a ligação entre dados novos e o seu aparelho. Você também pode reclamar à ANPD, a autoridade brasileira de proteção de dados.
+Como não há conta, nada do meu lado liga os dados ao seu nome: as estatísticas ficam ligadas aos IDs descritos acima. Mesmo assim você pode me perguntar o que existe, pedir a exclusão ou se opor ao tratamento pelo TiagoDanin@outlook.com, e eu respondo em até 15 dias, o prazo da LGPD. Redefinir o ID de publicidade e desinstalar o app param o envio de dados novos. Você também pode reclamar à ANPD, a autoridade brasileira de proteção de dados.
 
 ### Segurança
 
-O tráfego para os serviços do Google e da Unity é criptografado. Nenhum sistema é totalmente seguro, mas seu progresso nunca chega a estar num servidor.
+O tráfego para os serviços do Google, do Superwall e da Unity é criptografado. Nenhum sistema é totalmente seguro, mas seu jogo salvo nunca chega a estar num servidor.
 
 ### Crianças
 

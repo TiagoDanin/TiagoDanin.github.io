@@ -4,22 +4,36 @@ slug: "stone-world-privacy"
 app: "stone-world"
 appName: "Stone World"
 kind: "privacy"
-updatedAt: "2026-10-08"
+updatedAt: "2026-12-28"
 lang: "en"
-description: "Stone World has no account and keeps your progress on your phone. It shows a full-screen ad after every fifth chamber, sells \"All chambers + no ads\" through Google Play and sends nothing else of its own. This is what reaches whom, and how to limit it."
+description: "Stone World has no account. It shows a full-screen ad after every fifth chamber, sells \"All chambers + no ads\" through Google Play on a screen delivered by Superwall, and sends gameplay statistics to Google Analytics for Firebase and to Superwall. This is what reaches whom, and how to limit it."
 ---
 
-Stone World is a puzzle game: you push rune stones onto an altar, find keys and open gates across twenty chambers. Your progress and your settings stay on your phone. What leaves it is what Google's ad network needs to show the ad between chambers and, if you buy "All chambers + no ads", what Google Play needs to process the payment. This page says what each of those is.
+Stone World is a puzzle game: you push rune stones onto an altar, find keys and open gates across twenty chambers. What leaves your phone is gameplay statistics, what Google's ad network needs to show the ad between chambers and, if you open the purchase screen or buy "All chambers + no ads", what Superwall and Google Play need to show it and process the payment. This page says what each of those is.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
 ### What the app keeps on your phone
 
-Which chambers you solved, your volume, sound and music settings, how many chambers you finished since the last ad, and whether you own "All chambers + no ads". They are kept in the app's own storage. None of it is uploaded to me or to any server, and uninstalling the app removes all of it.
+Which chambers you solved, your volume, sound and music settings, how many chambers you finished since the last ad, whether you own "All chambers + no ads", whether you saw the notice about statistics, the day you last opened the app and a random ID the app creates for this installation. They are kept in the app's own storage, and uninstalling the app removes all of it. Your saved game is not uploaded; the statistics described below are sent separately.
 
-The app has no account, no sign-in, no chat and no way to share anything. It never asks you to grant a permission: the ones it declares are internet access, Google Play billing and the advertising ID the ad network reads.
+The app has no account, no sign-in, no chat and no way to share anything. It never asks you to grant a permission: the ones it declares are internet and network access, Google Play billing, the advertising ID and notifications. The last one comes with the purchase screen's library; the app sends no notifications.
 
 ### What leaves your phone
+
+#### Gameplay statistics
+
+The app records what happens in the game: starting, restarting, leaving and solving a chamber, with the chamber number, a range of time and how many pushes and restarts it took; placing a rune, opening a chest or a gate, finding a gate closed; opening and closing the pause; the steps of the guide in the first chambers; closing a dialogue; how you used the on-screen control; the screens you open; a change in the settings; a tap on a locked chamber; days since your last visit and since you installed the app, as ranges; a slow loading screen; whether an ad loaded or was shown and the result of the consent step; and opening the purchase screen, starting, finishing, cancelling or restoring the purchase. It also records a few tags about this installation: how many chambers you solved, whether you own "All chambers + no ads", whether sound and music are on, whether your phone asks for less animation, the version of the chamber set and the month you installed the app.
+
+These statistics go to two services, Google Analytics for Firebase and Superwall. They never carry your name, your email, a price or anything you typed.
+
+Google Analytics links them to an ID it creates for this installation and adds what it sees by itself: device model, Android version, app version, approximate location from the IP address, the advertising ID and purchases made through Google Play.
+
+Nothing is sent to either service until you tap OK on the notice the app shows over the main menu. If you had already accepted the first notice, which named Google only, Superwall receives nothing until you accept the new one.
+
+#### The purchase screen (Superwall)
+
+The screen that offers "All chambers + no ads" is delivered by Superwall, a service run by another company. The app identifies the installation to it with the random ID described above. Superwall also receives the statistics and tags above, the ID that Android gives this app on your device (Android ID), technical data such as device model, system and app version, language, IP address and the approximate location it points to (country, state and city), what you did on the screen and the purchase you made there. From this Superwall estimates how likely an installation is to buy. The Android ID does not change when you reinstall the app; it changes if you reset the phone.
 
 #### Ads
 
@@ -31,41 +45,43 @@ Where the law asks for consent, such as in the EU and the UK, the app shows Goog
 
 It is a one-time purchase made through Google Play. Google Play handles the payment: I never see your card or your payment details. When the app opens, it asks Google Play whether your Google account owns the purchase, so a purchase made on another phone, or before reinstalling, is picked up by itself. Google shares with me, through the Play Console, the order information it gives every developer, such as the order number, date, country and amount.
 
-The purchase goes through Unity IAP, a library inside the app made by Unity Technologies. It talks to Google Play on your phone, and it may send Unity technical information about the library itself, such as the device model, the Android version, the app version and errors, so that Unity can keep it working. It is not used for ads.
+That check goes through Unity IAP, a library inside the app made by Unity Technologies. It talks to Google Play on your phone, and it may send Unity technical information about the library itself, such as the device model, the Android version, the app version and errors, so that Unity can keep it working. It is not used for ads.
 
 #### What is not collected
 
-Stone World has no analytics of its own, no crash reporting and no server. I do not receive your progress, your settings or any identifier from the app.
+Stone World has no crash reporting and no server of its own. It never collects your name, an email, an account, text you type or your precise location.
 
 ### Who receives it
 
-- **Google AdMob** receives what it needs to show the ad between chambers and to record your consent choice, as described above.
+- **Google Analytics for Firebase** receives the gameplay statistics.
+- **Superwall** receives the gameplay statistics and what it needs to show the purchase screen, as described above.
+- **Google AdMob** receives what it needs to show the ad between chambers and to record your consent choice.
 - **Google Play** processes the payment and tells the app whether you own the purchase.
-- **Unity Technologies** may receive the technical information of its purchase library, as described above.
+- **Unity Technologies** may receive the technical information of its purchase library.
 
-Their terms: [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Privacy Policy](https://policies.google.com/privacy), [Google Play terms](https://play.google.com/about/play-terms/) and [Unity Privacy Policy](https://unity.com/legal/privacy-policy).
+Their terms: [Firebase privacy](https://firebase.google.com/support/privacy), [Superwall Privacy Policy](https://superwall.com/privacy), [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites), [Google Privacy Policy](https://policies.google.com/privacy), [Google Play terms](https://play.google.com/about/play-terms/) and [Unity Privacy Policy](https://unity.com/legal/privacy-policy).
 
 I do not sell your data or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
 ### Why it is used
 
-The ads and the purchase pay for the game. The ads rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings. Purchase data is used to deliver what you paid for, which is the performance of that contract.
+The ads and the purchase pay for the game. The ads rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings. Purchase data is used to deliver what you paid for, which is the performance of that contract. The statistics show which chambers are too hard or too easy and how the purchase screen does, on the basis of my legitimate interest in improving the game.
 
 ### Where it is stored
 
-Google and Unity store this data on their servers, which may be outside Brazil, including in the United States. They apply the safeguards described in their data processing terms to those transfers.
+Google, Superwall and Unity store this data on their servers, which may be outside Brazil, including in the United States. They apply the safeguards described in their data processing terms to those transfers.
 
 ### How long it is kept
 
-Nothing is kept on my side. AdMob, Google Play and Unity keep their data under their own policies.
+Statistics in Google Analytics are kept for the retention period configured in Firebase, then Google deletes them. Superwall, AdMob, Google Play and Unity keep their data under their own policies.
 
 ### Your rights
 
-Because there is no account, nothing on my side links data to you by name. You can still ask me what exists, ask for deletion, or object to processing at TiagoDanin@outlook.com, and I answer within 15 days, the period the LGPD sets. Resetting the advertising ID and uninstalling the app cut the link between new data and your device. You may also complain to the ANPD, Brazil's data protection authority.
+Because there is no account, nothing on my side links data to you by name: the statistics are tied to the IDs described above. You can still ask me what exists, ask for deletion, or object to processing at TiagoDanin@outlook.com, and I answer within 15 days, the period the LGPD sets. Resetting the advertising ID and uninstalling the app stop new data from being sent. You may also complain to the ANPD, Brazil's data protection authority.
 
 ### Security
 
-Traffic to Google's and Unity's services is encrypted. No system is completely secure, but your progress is never on a server to begin with.
+Traffic to Google's, Superwall's and Unity's services is encrypted. No system is completely secure, but your saved game is never on a server to begin with.
 
 ### Children
 

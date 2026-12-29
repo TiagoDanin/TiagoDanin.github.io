@@ -4,7 +4,7 @@ slug: "direcao-facil-privacy"
 app: "direcao-facil"
 appName: "Direção Fácil"
 kind: "privacy"
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-28"
 lang: "pt"
 description: "O Direção Fácil guarda seu progresso na sua conta, mostra anúncios opcionais com recompensa e vende o Premium pela loja do celular, em compra única ou assinatura. Isto é o que ele guarda e como apagar."
 ---
@@ -31,7 +31,7 @@ Seu perfil guarda XP e nível, sequência e dias em que você estudou, conquista
 
 #### Estatísticas de uso
 
-O Google Analytics para Firebase registra as telas que você abre e eventos como começar e terminar um quiz, responder uma questão, sair de um quiz, concluir uma lição, manter ou perder a sequência de dias, ficar sem vidas, entrar ou sair da conta, concluir ou pular a apresentação inicial, assistir a um anúncio, comprar ou restaurar o Premium e excluir a conta. Ele também registra uma entrada na conta que não terminou (com o código do erro), uma missão diária concluída, conteúdo que não carregou, um anúncio que não pôde ser mostrado e o motivo, a oferta do Premium aberta e fechada (de qual tela e como terminou) e quando um cartão de avaliação foi pedido. Quando você abre o app já com a conta conectada, ele registra o tempo desde o seu último dia de estudo e desde a criação da conta, em faixas de dias, com a sua sequência, as suas vidas, se você tem o Premium e quantas lições concluiu. Cada estatística leva junto as suas respostas da apresentação inicial (como posição da opção), se você está com a conta conectada, o mês em que a conta foi criada, faixas de lições concluídas e de vidas, se você tem o Premium, se o formulário de consentimento permite anúncios, a versão do banco de questões e, depois que você muda, as suas preferências de som e vibração. O app não envia o ID da sua conta, o seu nome nem o seu e-mail ao Analytics. O Analytics também vê modelo do aparelho, sistema operacional, versão do app e localização aproximada, e pode ler o ID de publicidade do aparelho (no iPhone, só se você permitir o rastreamento).
+O Google Analytics para Firebase registra as telas que você abre e eventos como começar e terminar um quiz, responder uma questão, sair de um quiz, concluir uma lição, manter ou perder a sequência de dias, ficar sem vidas, entrar ou sair da conta, concluir ou pular a apresentação inicial, assistir a um anúncio, comprar ou restaurar o Premium e excluir a conta. Ele também registra uma entrada na conta que não terminou (com o código do erro), uma missão diária concluída, conteúdo que não carregou, um anúncio que não pôde ser mostrado e o motivo, a oferta do Premium aberta e fechada (de qual tela e como terminou), quando um cartão de avaliação foi pedido, as respostas do treino de cruzamentos, a abertura do seu preparo para a prova e, quando você marca o dia da prova, quanto falta para ela, em faixas de dias. A data em si não é enviada. Quando você abre o app já com a conta conectada, ele registra o tempo desde o seu último dia de estudo e desde a criação da conta, em faixas de dias, com a sua sequência, as suas vidas, se você tem o Premium e quantas lições concluiu. Cada estatística leva junto as suas respostas da apresentação inicial (como posição da opção), se você está com a conta conectada, o mês em que a conta foi criada, faixas de lições concluídas e de vidas, se você tem o Premium, se o formulário de consentimento permite anúncios, a versão do banco de questões e, depois que você muda, as suas preferências de som e vibração. O app não envia o ID da sua conta, o seu nome nem o seu e-mail ao Analytics. O Analytics também vê modelo do aparelho, sistema operacional, versão do app e localização aproximada, e pode ler o ID de publicidade do aparelho (no iPhone, só se você permitir o rastreamento).
 
 Os mesmos eventos, telas e marcações também vão para o Superwall, o serviço que mostra a tela do Premium. O app identifica a instalação para o Superwall com um ID aleatório que ele mesmo cria, apagado quando você limpa os dados do app, o desinstala ou exclui a conta. O Superwall recebe ainda o nome do pacote, a versão do app e o idioma do aparelho, e coleta informações do aparelho (modelo, sistema, região, moeda, fuso, tipo de rede, data de instalação) e a localização aproximada obtida do endereço IP. O seu nome, o seu e-mail e o ID da sua conta não vão para ele.
 
@@ -41,7 +41,7 @@ O Firebase Crashlytics recebe um relatório quando o app trava: o erro, o modelo
 
 #### Notificações
 
-Se você ligar o lembrete diário, o app pede permissão para notificar e agenda o aviso no próprio celular, na hora escolhida. O Firebase Cloud Messaging registra um token para o seu aparelho; hoje o Direção Fácil não envia mensagens push.
+Se você ligar o lembrete diário, o app pede permissão para notificar e agenda o aviso no próprio celular, na hora escolhida. Se você marcar o dia da prova, ele agenda do mesmo jeito avisos 7, 3 e 1 dia antes. O Firebase Cloud Messaging registra um token para o seu aparelho; hoje o Direção Fácil não envia mensagens push.
 
 #### Widget
 
@@ -63,7 +63,7 @@ Na 3ª, na 5ª e na 10ª vez que você abre o app, ou depois de uma lição sem 
 
 ### O que fica no seu celular
 
-Seu nome, e-mail e endereço da foto de perfil em cache, suas preferências de som e vibração, se você comprou o Premium ou tem a assinatura ativa, suas vidas e os cronômetros delas, o último dia em que as missões foram geradas, as respostas da apresentação inicial e se ela já foi feita, o estado da prova, a hora do lembrete, quantos simulados grátis você usou, quantas vezes você abriu o app (para o pedido de avaliação e para saber quando oferecer a assinatura) e o ID aleatório de instalação usado pelo Superwall. Desinstalar o app apaga tudo isso.
+Seu nome, e-mail e endereço da foto de perfil em cache, suas preferências de som e vibração, se você comprou o Premium ou tem a assinatura ativa, suas vidas e os cronômetros delas, o último dia em que as missões foram geradas, as respostas da apresentação inicial e se ela já foi feita, o estado e o dia da prova, a hora do lembrete, os acertos dos seus últimos simulados, quantos simulados grátis você usou, quantas vezes você abriu o app (para o pedido de avaliação e para saber quando oferecer a assinatura) e o ID aleatório de instalação usado pelo Superwall. Desinstalar o app apaga tudo isso.
 
 ### Quem mais recebe
 
