@@ -6,7 +6,7 @@ appName: "Tomely"
 kind: "privacy"
 updatedAt: "2026-12-28"
 lang: "en"
-description: "Tomely keeps your medications and doses in your own account, sends no ads, and never ties your health data to analytics. This is what it stores, where, and how to delete it."
+description: "Tomely keeps your medications and doses with or without an account of yours, sends no ads, and never ties your health data to analytics. This is what it stores, where, and how to delete it."
 ---
 
 Tomely is a medication reminder for Android and iPhone. To remind you of a dose it has to know what you take and when, and that is health data. This page says what the app stores, who else touches it and how you erase all of it.
@@ -17,19 +17,19 @@ I, Tiago Danin, am the developer and the controller of this data under the LGPD 
 
 #### Your account
 
-Tomely asks you to sign in, with an email and password or with Google. The account holds your name, your email and, if you use Google, your profile photo. It exists so your medications survive a new phone.
+On Android you can use Tomely without an account. In that case your medications and doses are kept in Firebase under a code created for this install, with no email or password, next to the name you choose, and are lost if you uninstall the app. To get everything back on another phone, create an account with an email and password or with Google: what you already had goes with it. The account holds your name, your email and, if you use Google, your profile photo.
 
 #### Your medications and doses
 
 Each medication you add stores its name, colour, icon, type, schedule, dose and unit, instructions, start date, stock count and when to warn you about stock. Each dose you confirm, skip or postpone stores the time it was due, the time you acted and what you chose. Your streak and your notification, sound and vibration preferences are stored with your profile.
 
-Medication and dose records count as sensitive personal data under the LGPD. They are processed with your consent, which you give when you create the account and add a medication, and which you withdraw by deleting the account.
+Medication and dose records count as sensitive personal data under the LGPD. They are processed with your consent, which you give when you add a medication, and which you withdraw by deleting the account or, without one, your data.
 
 ### What the app collects on its own
 
 #### Usage statistics
 
-Google Analytics for Firebase records which screens you open and a few events: signing in or out, a failed sign-in (with the error code), deleting the account, starting, finishing or skipping the tutorial, adding, editing or deleting a medication, a form left unfinished or stopped by a missing field, marking a dose (taken, missed or postponed, and whether early, on time or late), tapping a reminder button, allowing or refusing notifications, a streak growing or ending, a day closed, the day's doses all taken, a stock alert shown, a stock update, a screen that failed to load, a change that the server refused, a settings change and when a rating card was requested. Each time the Today screen loads, it also records a return visit with the days since your last visit and since you created the account, in ranges, the number of medications, the doses due and taken that day, and how long the screen took to load. Those events carry only categories and counts, such as the kind of medication, the number of schedules, the stock level or the streak length. Each statistic is also tagged with a range of how many medications you have, whether you use stock, whether notifications and exact alarms are allowed, whether reminders are on, how you sign in, the app language and the month you created the account. They never carry a medication name, a dose, anything you typed or the times you take your medications, and the app deliberately does not send your account ID to Analytics, so these statistics are not linked to your account. Analytics also sees your device model, operating system, app version and approximate location. Tomely shows no ads and turns off the advertising ID, so the SDK neither reads nor sends it.
+Google Analytics for Firebase records which screens you open and a few events: signing in or out, a failed sign-in (with the error code), deleting the account, starting, finishing or skipping the tutorial, adding, editing or deleting a medication, a form left unfinished or stopped by a missing field, marking a dose (taken, missed or postponed, and whether early, on time or late), tapping a reminder button, allowing or refusing notifications, a streak growing or ending, a day closed, the day's doses all taken, a stock alert shown, a stock update, a screen that failed to load, a change that the server refused, a settings change, the steps of the first setup (without the answers), the alarm test, opening the month review, sharing the report (only the 30, 90 or 180-day period), reaching a feature of the paid plan and when a rating card was requested. Each time the Today screen loads, it also records a return visit with the days since your last visit and since you created the account, in ranges, the number of medications, the doses due and taken that day, and how long the screen took to load. Those events carry only categories and counts, such as the kind of medication, the number of schedules, the stock level or the streak length. Each statistic is also tagged with a range of how many medications you have, whether you use stock, whether notifications and exact alarms are allowed, whether reminders are on, how you sign in, the app language and the month you created the account. They never carry a medication name, a dose, anything you typed or the times you take your medications, and the app deliberately does not send your account ID to Analytics, so these statistics are not linked to your account. Analytics also sees your device model, operating system, app version and approximate location. Tomely shows no ads and turns off the advertising ID, so the SDK neither reads nor sends it.
 
 #### Crash reports
 
@@ -37,9 +37,9 @@ Firebase Crashlytics receives a report when the app crashes or hits an error: th
 
 ### What stays on your phone
 
-Reminders are scheduled on the device, so they ring even without a connection. The app keeps your preferences, your language, a draft of a medication you have not finished adding and any dose actions waiting to sync, including a "Taken" tapped on a notification while the app was closed. For the statistics and the rating request it also keeps how many times you have opened the app (it stops counting at 11), the last day the Today screen loaded and a count of reminder buttons tapped while the app was closed, which is sent as events on the next open and then cleared. These numbers stay on the phone; only ranges or counts made from them go into the statistics. Firestore also keeps a local copy of your data so the app works offline. Android's automatic backup is turned off for Tomely.
+Reminders are scheduled on the device, so they ring even without a connection. The app keeps your preferences, your language, a draft of a medication you have not finished adding and any dose actions waiting to sync, including a "Taken" tapped on a notification while the app was closed. For the statistics and the rating request it also keeps how many times you have opened the app (it stops counting at 11), the last day the Today screen loaded and a count of reminder buttons tapped while the app was closed, which is sent as events on the next open and then cleared. These numbers stay on the phone; only ranges or counts made from them go into the statistics. The name and the time of day you enter in the first setup also stay on the phone, and so does whether you have the paid plan. The PDF report is made on the phone and only leaves it if you share it. Firestore also keeps a local copy of your data so the app works offline. Android's automatic backup is turned off for Tomely.
 
-Reminder notifications show the medication name, including on the lock screen. If other people handle your phone, you can hide notification content in Android's settings.
+Reminder notifications and the alarm screen show the medication name, including while the phone is locked. If other people handle your phone, you can hide notification content in Android's settings.
 
 On the 3rd, 5th and 10th time you open the app, it may ask Google Play to show its rating card. Google Play decides whether the card appears. Your stars and any review go to Google Play under its own terms, and the app never learns whether you rated it or what you wrote.
 
@@ -56,14 +56,16 @@ What Apple does with your sign-in is described in [Apple's Privacy Policy](https
 
 ### Who else receives it
 
-Tomely has no server of its own. Everything above goes to Google, which processes it on my behalf:
+Tomely has no server of its own. What is above goes to Google, which processes it on my behalf:
 
 - **Firebase Authentication and Cloud Firestore** hold your account, medications and doses. Security rules let only your signed-in account read or write your records.
 - **Google Analytics for Firebase** and **Firebase Crashlytics** receive the statistics and crash reports described above.
 - **Google Sign-In**, if you choose it, confirms your identity with your Google account.
 - **Firebase Cloud Messaging** is part of the app and may register a token for your device. Tomely sends no push messages today.
 
-Their terms: [Firebase privacy](https://firebase.google.com/support/privacy) and [Google Privacy Policy](https://policies.google.com/privacy).
+On Android, **Superwall, in the United States**, shows the screens of the paid plan and confirms the subscription with the store. It receives a random code for the install, the offer you saw, the purchase, the language, the phone model, the system and app versions, the IP address and the country. It does not receive your name, your email, your medications or your doses. Google Play takes the payment, and I never see your card details.
+
+Their terms: [Superwall privacy](https://superwall.com/privacy), [Firebase privacy](https://firebase.google.com/support/privacy) and [Google Privacy Policy](https://policies.google.com/privacy).
 
 I do not sell your data, rent it, share it with advertisers, or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
@@ -81,7 +83,7 @@ Your account, medications and dose history exist for as long as the account does
 
 ### Deleting your data and your other rights
 
-Inside the app: Profile, Account, Delete account. You confirm by typing DELETE, and everything listed above is removed from Firestore and from Firebase Authentication. The app also cancels your reminders and clears its local data.
+Inside the app: Profile, Account, Delete account or, if you use it without one, Erase my data. You confirm by typing DELETE, and everything listed above is removed from Firestore and from Firebase Authentication. The app also cancels your reminders and clears its local data.
 
 If you can no longer open the app, write to TiagoDanin@outlook.com from the email on the account and I delete it for you. You can also ask me what data exists about you, to correct it, to receive a copy, or to withdraw consent. I answer within 15 days, the period the LGPD sets. You may also complain to the ANPD, Brazil's data protection authority.
 

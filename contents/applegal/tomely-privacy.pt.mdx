@@ -6,7 +6,7 @@ appName: "Tomely"
 kind: "privacy"
 updatedAt: "2026-12-28"
 lang: "pt"
-description: "O Tomely guarda seus remédios e doses na sua própria conta, não mostra anúncio e nunca liga seus dados de saúde às estatísticas. Isto é o que ele guarda, onde, e como apagar."
+description: "O Tomely guarda seus remédios e doses com ou sem uma conta sua, não mostra anúncio e nunca liga seus dados de saúde às estatísticas. Isto é o que ele guarda, onde, e como apagar."
 ---
 
 O Tomely é um lembrete de remédios para Android e iPhone. Para lembrar de uma dose, ele precisa saber o que você toma e quando, e isso é dado de saúde. Esta página diz o que o app guarda, quem mais tem acesso e como apagar tudo.
@@ -17,19 +17,19 @@ Eu, Tiago Danin, sou o desenvolvedor e o controlador desses dados, nos termos da
 
 #### Sua conta
 
-O Tomely pede login, com e-mail e senha ou com Google. A conta guarda seu nome, seu e-mail e, se você usar Google, sua foto de perfil. Ela existe para seus remédios sobreviverem a uma troca de celular.
+No Android, você pode usar o Tomely sem conta. Nesse caso, seus remédios e doses ficam no Firebase sob um código criado para esta instalação, sem e-mail nem senha, junto do nome que você escolher, e se perdem se você desinstalar o app. Para recuperar tudo em outro celular, crie uma conta com e-mail e senha ou com Google: o que você já tinha vai junto. A conta guarda seu nome, seu e-mail e, se você usar Google, sua foto de perfil.
 
 #### Seus remédios e doses
 
 Cada remédio cadastrado guarda nome, cor, ícone, tipo, horários, dose e unidade, instruções, data de início, quantidade em estoque e quando avisar sobre o estoque. Cada dose que você confirma, pula ou adia guarda o horário previsto, o horário em que você agiu e o que escolheu. Sua sequência de dias e suas preferências de notificação, som e vibração ficam junto do perfil.
 
-Registros de remédios e doses são dados pessoais sensíveis pela LGPD. Eles são tratados com o seu consentimento, que você dá ao criar a conta e cadastrar um remédio, e que você retira apagando a conta.
+Registros de remédios e doses são dados pessoais sensíveis pela LGPD. Eles são tratados com o seu consentimento, que você dá ao cadastrar um remédio, e que você retira apagando a conta ou, sem conta, os seus dados.
 
 ### O que o app coleta sozinho
 
 #### Estatísticas de uso
 
-O Google Analytics para Firebase registra as telas que você abre e alguns eventos: entrar ou sair da conta, uma falha ao entrar (com o código do erro), excluir a conta, começar, concluir ou pular o tutorial, adicionar, editar ou excluir um remédio, um formulário deixado pela metade ou barrado por um campo faltando, marcar uma dose (tomada, perdida ou adiada, e se foi antes, na hora ou atrasada), tocar em um botão do lembrete, permitir ou recusar notificações, a sequência de dias crescer ou acabar, um dia fechado, todas as doses do dia tomadas, um alerta de estoque exibido, uma atualização de estoque, uma tela que não carregou, uma alteração recusada pelo servidor, uma mudança nas configurações e quando um cartão de avaliação foi pedido. Cada vez que a tela Hoje carrega, ele também registra uma volta ao app com os dias desde a última visita e desde a criação da conta, em faixas, o número de remédios, as doses previstas e tomadas no dia e quanto tempo a tela levou para carregar. Esses eventos levam só categorias e contagens, como o tipo de remédio, o número de horários, o nível do estoque ou o tamanho da sequência. Cada estatística leva junto uma faixa de quantos remédios você tem, se você usa o estoque, se as notificações e os alarmes exatos estão permitidos, se os lembretes estão ligados, como você entra na conta, o idioma do app e o mês em que a conta foi criada. Nunca levam o nome do remédio, a dose, nada que você digitou nem os horários em que você toma seus remédios, e o app deliberadamente não envia o ID da sua conta ao Analytics, então essas estatísticas não ficam ligadas à sua conta. O Analytics também vê modelo do aparelho, sistema operacional, versão do app e localização aproximada. O Tomely não mostra anúncio e desliga o ID de publicidade, então o SDK não lê nem envia esse ID.
+O Google Analytics para Firebase registra as telas que você abre e alguns eventos: entrar ou sair da conta, uma falha ao entrar (com o código do erro), excluir a conta, começar, concluir ou pular o tutorial, adicionar, editar ou excluir um remédio, um formulário deixado pela metade ou barrado por um campo faltando, marcar uma dose (tomada, perdida ou adiada, e se foi antes, na hora ou atrasada), tocar em um botão do lembrete, permitir ou recusar notificações, a sequência de dias crescer ou acabar, um dia fechado, todas as doses do dia tomadas, um alerta de estoque exibido, uma atualização de estoque, uma tela que não carregou, uma alteração recusada pelo servidor, uma mudança nas configurações, os passos da primeira configuração (sem as respostas), o teste do alarme, abrir a análise do mês, compartilhar o relatório (só o período de 30, 90 ou 180 dias), chegar a uma função do plano pago e quando um cartão de avaliação foi pedido. Cada vez que a tela Hoje carrega, ele também registra uma volta ao app com os dias desde a última visita e desde a criação da conta, em faixas, o número de remédios, as doses previstas e tomadas no dia e quanto tempo a tela levou para carregar. Esses eventos levam só categorias e contagens, como o tipo de remédio, o número de horários, o nível do estoque ou o tamanho da sequência. Cada estatística leva junto uma faixa de quantos remédios você tem, se você usa o estoque, se as notificações e os alarmes exatos estão permitidos, se os lembretes estão ligados, como você entra na conta, o idioma do app e o mês em que a conta foi criada. Nunca levam o nome do remédio, a dose, nada que você digitou nem os horários em que você toma seus remédios, e o app deliberadamente não envia o ID da sua conta ao Analytics, então essas estatísticas não ficam ligadas à sua conta. O Analytics também vê modelo do aparelho, sistema operacional, versão do app e localização aproximada. O Tomely não mostra anúncio e desliga o ID de publicidade, então o SDK não lê nem envia esse ID.
 
 #### Relatórios de falha
 
@@ -37,9 +37,9 @@ O Firebase Crashlytics recebe um relatório quando o app trava ou dá erro: o er
 
 ### O que fica no seu celular
 
-Os lembretes são agendados no próprio aparelho, então tocam mesmo sem internet. O app guarda suas preferências, seu idioma, o rascunho de um remédio que você não terminou de cadastrar e as ações de dose esperando sincronizar, inclusive um "Tomei" tocado na notificação com o app fechado. Para as estatísticas e o pedido de avaliação, ele também guarda quantas vezes você abriu o app (para de contar em 11), o último dia em que a tela Hoje carregou e uma contagem dos botões de lembrete tocados com o app fechado, que vai como eventos na abertura seguinte e depois é apagada. Esses números ficam no celular; só faixas ou contagens feitas a partir deles entram nas estatísticas. O Firestore também mantém uma cópia local dos seus dados para o app funcionar offline. O backup automático do Android está desligado para o Tomely.
+Os lembretes são agendados no próprio aparelho, então tocam mesmo sem internet. O app guarda suas preferências, seu idioma, o rascunho de um remédio que você não terminou de cadastrar e as ações de dose esperando sincronizar, inclusive um "Tomei" tocado na notificação com o app fechado. Para as estatísticas e o pedido de avaliação, ele também guarda quantas vezes você abriu o app (para de contar em 11), o último dia em que a tela Hoje carregou e uma contagem dos botões de lembrete tocados com o app fechado, que vai como eventos na abertura seguinte e depois é apagada. Esses números ficam no celular; só faixas ou contagens feitas a partir deles entram nas estatísticas. O nome e o período do dia que você informa na primeira configuração também ficam no celular, assim como se você tem o plano pago. O relatório em PDF é feito no celular e só sai dele se você compartilhar. O Firestore também mantém uma cópia local dos seus dados para o app funcionar offline. O backup automático do Android está desligado para o Tomely.
 
-As notificações de lembrete mostram o nome do remédio, inclusive na tela de bloqueio. Se outras pessoas mexem no seu celular, dá para esconder o conteúdo das notificações nas configurações do Android.
+As notificações de lembrete e a tela do alarme mostram o nome do remédio, inclusive com o celular bloqueado. Se outras pessoas mexem no seu celular, dá para esconder o conteúdo das notificações nas configurações do Android.
 
 Na 3ª, na 5ª e na 10ª vez que você abre o app, ele pode pedir ao Google Play que mostre o cartão de avaliação. É o Google Play que decide se o cartão aparece. Suas estrelas e o comentário, se houver, vão para o Google Play, sob os termos dele, e o app nunca fica sabendo se você avaliou nem o que escreveu.
 
@@ -56,14 +56,16 @@ O que a Apple faz com o seu login está na [Política de Privacidade da Apple](h
 
 ### Quem mais recebe
 
-O Tomely não tem servidor próprio. Tudo o que está acima vai para o Google, que trata os dados em meu nome:
+O Tomely não tem servidor próprio. O que está acima vai para o Google, que trata os dados em meu nome:
 
 - **Firebase Authentication e Cloud Firestore** guardam sua conta, seus remédios e suas doses. As regras de segurança deixam só a sua conta, logada, ler ou gravar os seus registros.
 - **Google Analytics para Firebase** e **Firebase Crashlytics** recebem as estatísticas e os relatórios de falha descritos acima.
 - **Login com Google**, se você escolher, confirma sua identidade com a sua conta Google.
 - **Firebase Cloud Messaging** faz parte do app e pode registrar um token para o seu aparelho. Hoje o Tomely não envia mensagens push.
 
-Os termos deles: [privacidade do Firebase](https://firebase.google.com/support/privacy) e [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR).
+No Android, a **Superwall, dos Estados Unidos**, mostra as telas do plano pago e confirma a assinatura com a loja. Ela recebe um código aleatório da instalação, a oferta que você viu, a compra, o idioma, o modelo do aparelho, a versão do sistema e do app, o endereço IP e o país. Não recebe seu nome, seu e-mail, seus remédios nem suas doses. O pagamento é feito pelo Google Play, e eu não vejo os dados do seu cartão.
+
+Os termos deles: [privacidade da Superwall](https://superwall.com/privacy), [privacidade do Firebase](https://firebase.google.com/support/privacy) e [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR).
 
 Não vendo seus dados, não alugo, não compartilho com anunciante nem repasso para corretor de dados. Só os revelaria se um juiz ou uma autoridade brasileira exigisse, na forma da lei.
 
@@ -81,7 +83,7 @@ Sua conta, seus remédios e seu histórico de doses existem enquanto a conta exi
 
 ### Apagar seus dados e seus outros direitos
 
-Dentro do app: Perfil, Conta, Excluir conta. Você confirma digitando DELETE, e tudo o que está listado acima sai do Firestore e do Firebase Authentication. O app também cancela seus lembretes e limpa os dados locais.
+Dentro do app: Perfil, Conta, Excluir conta ou, se você usa sem conta, Apagar meus dados. Você confirma digitando EXCLUIR, e tudo o que está listado acima sai do Firestore e do Firebase Authentication. O app também cancela seus lembretes e limpa os dados locais.
 
 Se você não consegue mais abrir o app, escreva para TiagoDanin@outlook.com a partir do e-mail da conta e eu apago por você. Você também pode me pedir para saber quais dados existem sobre você, corrigir, receber uma cópia ou retirar o consentimento. Respondo em até 15 dias, o prazo que a LGPD dá. Você também pode reclamar na ANPD, a autoridade nacional de proteção de dados.
 
