@@ -4,52 +4,60 @@ slug: "the-slime-dungeon-privacy"
 app: "the-slime-dungeon"
 appName: "The Slime Dungeon"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-28"
 lang: "en"
-description: "The Slime Dungeon has no account of its own. Play Games sign-in is optional, for the leaderboard. Google AdMob shows a banner and an optional ad for an extra life, after asking for consent where the law requires it. Firebase receives anonymous game statistics and crash reports."
+description: "The Slime Dungeon has no account of its own. Play Games sign-in is optional, for the leaderboard. Google AdMob shows a banner and an optional ad for an extra life, after asking for consent where the law requires it. It sells a one-time Premium through Google Play on a screen delivered by Superwall. Game statistics go to Google and Superwall, and crash reports to Google."
 ---
 
-The Slime Dungeon is an action game for Android. It has no account and no server of its own. Your high score is kept on the phone, and what leaves it goes to Google: the leaderboard, if you sign in to Play Games, the ads, and a set of game statistics and crash reports.
+The Slime Dungeon is an action game for Android. It has no account and no server of its own. Your high score is kept on the phone, and what leaves it goes to two companies. Google receives what the leaderboard needs, if you sign in to Play Games, the ads, the game statistics, the crash reports and, if you buy Premium, the purchase. Superwall receives the same statistics and what it needs to show the Premium offer.
 
 I, Tiago Danin, am the developer and the controller of this data under the LGPD (Lei 13.709/2018). If you are in the EU, the GDPR gives you the same rights and I answer them the same way. Write to TiagoDanin@outlook.com about any of it.
 
 ### What stays on your phone
 
-Your best score, whether the tutorial was shown, whether Play Games is turned on, whether music and sound effects are on, how many runs you have played, the day you first opened the game, the day you last opened it, and how many times you have opened it (it stops counting at 11). Those numbers never leave the phone as they are; the statistics below only carry rough ranges made from them, such as "4 to 7 days since the last visit". The ads SDK also keeps your consent choice on the phone. Uninstalling the game or clearing its data erases them.
+Your best score, whether the tutorial was shown, whether Play Games is turned on, whether music and sound effects are on, the screen orientation you chose, whether you have Premium, how many runs you have played and finished, how many times the game asked for a rating, the day you first opened the game, the day you last opened it, and the random identifier sent to Superwall. Those numbers never leave the phone as they are; the statistics below only carry rough ranges made from them, such as "4 to 7 days since the last visit". The ads SDK also keeps your consent choice on the phone. Uninstalling the game or clearing its data erases them.
 
 ### Google Play Games and the leaderboard
 
-After the tutorial, the game offers to sign you in to Google Play Games so you can join the ranking. You can skip it, and you can switch it off later in Settings. While it is on, the game signs in by itself when it opens and sends your score to the leaderboard when your knight dies. Your Play Games name and avatar appear next to your score, and anyone who opens the leaderboard can see them. Google runs Play Games and handles that profile under its own terms; I only see what the leaderboard shows everyone.
+The ranking uses Google Play Games. You can switch it off in Settings. While it is on, the game signs in by itself when the menu opens and sends your score to the leaderboard when your knight dies. Your Play Games name and avatar appear next to your score, and anyone who opens the leaderboard can see them. Google runs Play Games and handles that profile under its own terms; I only see what the leaderboard shows everyone.
 
 ### Ads
 
-When your knight dies, the game over screen shows a banner, and it can offer an extra life: if you choose to watch an ad to the end, the knight gets up where he fell. That offer appears once per run. No ad is shown while you play. Google AdMob serves the ads. To pick and measure them, AdMob uses the advertising ID, your IP address, the device model, the Android version and how you interact with the ads, and it may show ads based on your interests.
+When your knight dies, the game over screen shows a banner, and it can offer an extra life: if you choose to watch an ad to the end, the knight gets up where he fell. That offer appears once per run. No ad is shown while you play, and none at all with Premium. Google AdMob serves the ads. To pick and measure them, AdMob uses the advertising ID, your IP address, the device model, the Android version and how you interact with the ads, and it may show ads based on your interests.
 
 Where the law asks for consent, such as in the EU and the UK, the game shows Google's consent form before any ad loads, and you can change your answer later in Settings, "Ad privacy choices". You can also reset or delete the advertising ID in Android's settings, under Privacy, Ads (on some phones, Google, Ads). Deleting it stops personalised ads on the whole device.
 
 ### Game statistics
 
-Google Analytics for Firebase records how the game is played: which menu option you tap, the tutorial opened and finished, each run started and ended (score, enemies defeated, how long it lasted and how it ended), when the dungeon gets harder, chests opened, potions picked up, deaths, extra lives used, scores sent to the leaderboard, the Play Games sign-in result, the review prompt and the sound switch. It also records return visits, with the days since the last visit and since the first launch in ranges, the tutorial pages seen or skipped, how long the dungeon took to load, the first fireball and the first kill of a run, moments of low life, run totals such as fireballs, attacks, kills and damage taken, new high scores, leaving the game in the middle of a run, the extra life offer and what you did with it, ads that failed to load, and your answers to the ad consent form. Each statistic is tagged with a range of runs played and of your best score, the month of your first launch, how the tutorial went, the Play Games state, the sound switch, whether ads are allowed and the game's language. Like any app using the SDK, it also records automatic events such as the first open and each session, together with an ID for this installation, the device model, Android version, app version and approximate location. The SDK may read the install referrer (how you got to the game on Google Play). Because the game shows ads, the advertising ID is available on the phone and the SDK can read it as well. The game sends no user ID and no Play Games name, and I do not use these statistics for advertising.
+Google Analytics for Firebase records how the game is played: which menu option you tap, the tutorial opened and finished, each run started and ended (score, enemies defeated, how long it lasted and how it ended), when the dungeon gets harder, chests opened, potions picked up, deaths, extra lives used, scores sent to the leaderboard, the Play Games sign-in result, the review prompt, the sound switch and the screen orientation, the upgrades you pick, and opening the Premium offer, starting, finishing, cancelling or restoring the purchase and whether the store answered. It also records return visits, with the days since the last visit and since the first launch in ranges, the tutorial pages seen or skipped, how long the dungeon took to load, the first fireball and the first kill of a run, moments of low life, run totals such as fireballs, attacks, kills and damage taken, new high scores, leaving the game in the middle of a run, the extra life offer and what you did with it, ads that failed to load, and your answers to the ad consent form. Each statistic is tagged with a range of runs played and of your best score, the month of your first launch, how the tutorial went, the Play Games state, the sound switch, the screen orientation, whether ads are allowed, whether you have Premium and the game's language. Superwall receives these same statistics and tags, as described below. Like any app using the SDK, it also records automatic events such as the first open and each session, together with an ID for this installation, the device model, Android version, app version and approximate location. The SDK may read the install referrer (how you got to the game on Google Play). Because the game shows ads, the advertising ID is available on the phone and the SDK can read it as well. The game sends Google no user ID and no Play Games name, and I do not use these statistics for advertising.
 
-When the game crashes, or when an error happens while it asks for a rating, Firebase Crashlytics sends a crash report: the technical trace of the error, the device model, Android version, app version and an ID that Crashlytics creates for this installation. The report carries no user ID and no Play Games name. Development builds of the game send none.
+When the game crashes, or when an error happens while it asks for a rating or talks to the store or to Superwall, Firebase Crashlytics sends a crash report: the technical trace of the error, the device model, Android version, app version and an ID that Crashlytics creates for this installation. The report carries no user ID and no Play Games name. Development builds of the game send none.
+
+### The Premium offer (Superwall)
+
+The screen that offers Premium is delivered by Superwall, a service run by another company. To download and show it, Superwall receives a random identifier the game creates for this installation, the ID that Android gives this game on your device (Android ID), technical data such as device model, Android and app version, language, IP address and the country it points to, and the statistics described above. It also records what you did on the offer screen and the purchase made through it. This starts when the game opens, whether or not you open the offer. None of it carries your name or your email. The Android ID does not change when you reinstall the game; it changes if you reset the phone.
+
+### The Premium purchase
+
+Premium is a one-time purchase made through Google Play. Google Play handles the payment: I never see your card or your payment details. The game and Superwall ask Google Play whether your Google account has bought Premium when you buy, when you tap "Restore purchase" and quietly when the game starts, so a purchase made on another phone is picked up. Google shares with me, through the Play Console, the order information it gives every developer, such as the order number, date, country and amount.
 
 ### Reviews and links
 
-On the 3rd, 5th and 10th time you open the game, it may ask Google Play to show its rating card on the menu. Google Play decides whether the card appears. Your stars and any review go to Google Play under its own terms, and the game never learns whether you rated it or what you wrote.
+After you finish a run that beats your best score, from the third finished run on and at most three times, the game may ask Google Play to show its rating card on the menu. Google Play decides whether the card appears. Your stars and any review go to Google Play under its own terms, and the game never learns whether you rated it or what you wrote.
 
 The About screen loads my avatar from GitHub and links to my site, my Twitter, the itch.io pages of the artists whose assets the game uses, and the Flame and Bonfire engines. Opening any of them takes you to a site with its own privacy policy.
 
 ### Who else receives it
 
-Only Google, through Play Games, Google Play, Firebase and the Mobile Ads SDK, on servers that may be outside Brazil, including in the United States, and GitHub when the About screen loads the avatar. Their terms: [Google Privacy Policy](https://policies.google.com/privacy), [Firebase privacy](https://firebase.google.com/support/privacy), [how Google uses data from apps](https://policies.google.com/technologies/partner-sites) and [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
+Google, through Play Games, Google Play, Firebase and the Mobile Ads SDK, and Superwall, which delivers the Premium offer and receives the statistics. Both use servers that may be outside Brazil, including in the United States. GitHub receives a request when the About screen loads the avatar. Their terms: [Google Privacy Policy](https://policies.google.com/privacy), [Superwall privacy policy](https://superwall.com/privacy), [Firebase privacy](https://firebase.google.com/support/privacy), [how Google uses data from apps](https://policies.google.com/technologies/partner-sites) and [GitHub privacy statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
 
 I do not sell your data or hand it to a data broker. I would only disclose it if a Brazilian court or authority legally required it.
 
-The statistics and crash reports are used to find bugs and to balance the game, on the basis of my legitimate interest in keeping it working. The ads pay for the game. They rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings.
+The statistics and crash reports are used to find bugs and to balance the game, on the basis of my legitimate interest in keeping it working. The ads and Premium pay for the game. The ads rely on your consent where the law requires it, and otherwise on my legitimate interest and on the choices you make in Android's ad settings. Purchase data is used to deliver the Premium you paid for, which is the performance of that contract.
 
 ### Your rights
 
-The game keeps nothing about you on a server of mine, so there is nothing for me to hand over or delete beyond what is on your phone. To remove your score and profile from the leaderboard, use your Google account's Play Games settings. The statistics and crash reports carry no name or account, so I usually cannot tell which ones are yours; you can still ask me to delete them or object to them. They are kept for the retention period configured in Firebase, after which Google deletes them. You can still ask me anything about this at TiagoDanin@outlook.com, and you may complain to the ANPD, Brazil's data protection authority.
+The game keeps nothing about you on a server of mine, so there is nothing for me to hand over or delete beyond what is on your phone. To remove your score and profile from the leaderboard, use your Google account's Play Games settings. The statistics and crash reports carry no name or account, so I usually cannot tell which ones are yours; you can still ask me to delete them or object to them. They are kept for the retention period configured in Firebase, after which Google deletes them; Superwall keeps its data under its own policy. You can still ask me anything about this at TiagoDanin@outlook.com, and you may complain to the ANPD, Brazil's data protection authority.
 
 ### Children
 
@@ -57,7 +65,7 @@ The game is rated for everyone but is not directed at children. I do not knowing
 
 ### Changes
 
-If this policy changes, the date at the top changes with it. If the game starts selling anything, this page is updated before that version is released.
+If this policy changes, the date at the top changes with it. If the game starts sending data to anyone else, this page is updated before that version is released.
 
 ### Contact
 
