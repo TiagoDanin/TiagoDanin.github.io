@@ -1,5 +1,242 @@
 [
 	{
+		"name": "Skinda",
+		"slug": "skinda",
+		"tagline": "Sua rotina de skincare, na ordem certa.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.skinda&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852954184?pt=130089374&ct=site&mt=8",
+		"description": "Rotina de skincare de manhã e de noite para o seu tipo de pele, aviso quando dois produtos brigam, score da pele por selfie e scanner de cosméticos.",
+		"storeDescription": "O Skinda monta uma rotina de skincare de manhã e de noite para o seu tipo de pele e diz o que passar primeiro. Algumas perguntas bastam para começar, e uma selfie acrescenta a análise de pele, se você quiser. Ele avisa quando dois produtos brigam, como retinol e ácido na mesma noite, e separa os dois. De graça, você usa um produto da rotina, vê o score da pele e recebe os avisos. A rotina completa, o coach com IA, o rosto em 3D, a comparação de fotos e o scanner de produtos fazem parte da assinatura mensal ou anual. Para quem tem 14 anos ou mais. O Skinda dá orientações cosméticas: não é um dispositivo médico e não diagnostica nem trata nenhuma condição.",
+		"category": "Beleza",
+		"icon": "💧",
+		"accentColor": "#7C3AED",
+		"features": [
+			{
+				"icon": "🧴",
+				"title": "Uma rotina em ordem",
+				"description": "Passos para pele oleosa, mista, normal ou seca, um por tela, com o tempo de secar entre um produto e outro. Retinol e ácidos entram um por vez."
+			},
+			{
+				"icon": "⚠️",
+				"title": "Conferência de ingredientes",
+				"description": "Avisa quando dois produtos brigam ou quando falta alguma coisa, como o protetor solar, e explica mais de 100 ingredientes em poucas frases."
+			},
+			{
+				"icon": "🤳",
+				"title": "Análise de pele por selfie",
+				"description": "Um score do que aparece na foto, como manchas, vermelhidão, poros e brilho, com mapa de calor na foto e no seu rosto em 3D."
+			},
+			{
+				"icon": "🔎",
+				"title": "Scanner de cosméticos",
+				"description": "Leia o código de barras ou fotografe a lista de ingredientes para saber se o cosmético combina com a sua pele e por quê."
+			},
+			{
+				"icon": "📔",
+				"title": "No dia a dia",
+				"description": "Um coach com IA que conhece a sua rotina, um diário da pele, o índice UV da sua cidade e lembrete só no dia em que a rotina ainda não foi feita."
+			}
+		],
+		"buildStory": {
+			"problem": "Muita gente tem os produtos no banheiro e não sabe a ordem, a frequência nem o que não combina. E tem quem queira começar sem gastar muito, ou sem tirar selfie.",
+			"solution": "Um app Flutter para Android e iPhone em que a rotina pode sair só das perguntas. A leitura da pele foi escrita duas vezes, em Kotlin e em Swift, e os números das duas têm que bater. Cada regra sobre pele vem de um arquivo de pesquisa com a fonte, e as regras de segurança têm teste.",
+			"learned": "Duas selfies da mesma pele nunca dão os mesmos números. O app só diz que algo mudou quando a diferença é maior do que as fotos daquela pessoa já variam sozinhas."
+		},
+		"tags": [
+			"flutter",
+			"skincare",
+			"beauty",
+			"mediapipe",
+			"ios"
+		],
+		"iconImage": "/images/apps/skinda/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/skinda/br/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-6.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-7.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/br/screenshot-8.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Bingo 3D",
+		"slug": "bingo-3d",
+		"tagline": "Um globo de bingo de verdade no celular, e na TV.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.bingo3d&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6853910108?pt=130089374&ct=site&mt=8",
+		"description": "Sorteador de bingo com globo em 3D: gire, uma bola cai e o app fala o número. Sorteie 65, 75 ou 90 bolas e mostre o tabuleiro na TV.",
+		"storeDescription": "O Bingo 3D é um sorteador de bingo com um globo em 3D. Gire o globo, uma bola cai e o app fala o número em voz alta, para você jogar em casa com as cartelas de papel que já tem. O globo e o tabuleiro podem ir para a TV, pelo Google Cast, pelo espelhamento de tela ou pelo navegador da própria TV, e a primeira rodada na TV é grátis. A rodada é salva a cada bola, o sorteio funciona sem internet, e não há anúncios nem cadastro. Um pagamento único e opcional libera a TV em todas as rodadas, qualquer quantidade de 5 a 120 bolas e uma foto sua atrás do globo. Ele só sorteia números: não tem aposta, dinheiro nem prêmio.",
+		"category": "Entretenimento",
+		"icon": "🎱",
+		"accentColor": "#D93A2B",
+		"features": [
+			{
+				"icon": "🎱",
+				"title": "Um globo que parece real",
+				"description": "Puxe o globo ou balance o celular para girar. As bolas rolam, batem e fazem barulho, com vibração em cada batida."
+			},
+			{
+				"icon": "📺",
+				"title": "Bingo na TV",
+				"description": "O globo e o tabuleiro na tela grande, com números que a sala inteira consegue ler, no mesmo Wi-Fi."
+			},
+			{
+				"icon": "👵",
+				"title": "Fácil para os avós",
+				"description": "Letras grandes, botões grandes, cores fortes e uma voz calma que canta cada número."
+			},
+			{
+				"icon": "💾",
+				"title": "Nenhuma rodada perdida",
+				"description": "Cada bola é salva antes de cair. Feche o app e continue depois, com todos os números que já saíram na mesa."
+			},
+			{
+				"icon": "🎲",
+				"title": "Sorteio justo",
+				"description": "Cada número é escolhido ao acaso, com a mesma chance para toda bola que ainda está no globo. A cena em 3D só mostra o resultado."
+			}
+		],
+		"buildStory": {
+			"problem": "Os sorteadores de bingo que estudei eram telas comuns, ou um vídeo gravado de um globo que não responde ao dedo. As avaliações reclamam de rodada perdida quando o app fecha e de número cantado sem a letra.",
+			"solution": "Um app Flutter com 3D nativo pelo flutter_scene e física própria, esferas dentro de uma esfera, porque o som e a vibração precisam da força e do lado de cada batida. O número sai de um gerador aleatório seguro e é salvo antes de a animação começar. Para a TV, o celular serve uma página em three.js pelo Wi-Fi.",
+			"learned": "Vidro em cima de uma cena 3D custa caro. Quatro desfoques separados derrubaram o emulador para 42 quadros por segundo, e agrupar todos trouxe de volta os 60. O build de release também fechava ao abrir, porque o redutor de código apagava um construtor, e nem o debug nem o profile mostravam isso."
+		},
+		"tags": [
+			"flutter",
+			"bingo",
+			"3d",
+			"family",
+			"tv"
+		],
+		"iconImage": "/images/apps/bingo-3d/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/bingo-3d/br/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/br/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/br/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/br/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/br/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/br/screenshot-6.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Idle Airport Tycoon",
+		"slug": "idle-airport-tycoon",
+		"tagline": "Ache onde a fila trava e lote cada avião.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_airport_tycoon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883140?pt=130089374&ct=site&mt=8",
+		"description": "Simulador de aeroporto idle: melhore o check-in e o raio-X, construa café e sala VIP, abra portões e veja os aviões decolarem lotados.",
+		"storeDescription": "Idle Airport Tycoon, o Simulador de Aeroporto Idle, é um jogo sobre um aeroporto pequeno que cresce. Os passageiros chegam de táxi e de van, fazem check-in, passam pelo raio-X, param no café ou nas lojas e seguem para o portão, e o avião cheio corre na pista e decola. Cada estação paga moedas, e quem espera demais paga menos, então o seu trabalho é achar onde a fila trava e resolver. O aeroporto continua ganhando por até 8 horas com o jogo fechado, e dá para jogar sem internet e sem conta. Os vídeos com recompensa são opcionais, e a loja vende pacotes de diamantes e uma compra única que entrega os prêmios dos vídeos sem precisar assistir.",
+		"category": "Jogos",
+		"icon": "✈️",
+		"accentColor": "#1D6FE0",
+		"features": [
+			{
+				"icon": "🛂",
+				"title": "Estações para melhorar",
+				"description": "Três melhorias em cada uma, como balcões, esteiras, assentos e preço, além de lotes para café, banheiro, lojas e sala VIP."
+			},
+			{
+				"icon": "🌎",
+				"title": "Doze destinos",
+				"description": "Escolha um em cada portão, de Salvador a Tóquio. Voo longo leva mais gente e paga mais, mas demora para voltar."
+			},
+			{
+				"icon": "⏱️",
+				"title": "Hora do rush e voo fretado",
+				"description": "Um minuto de aeroporto cheio, ou um avião para lotar tocando no pátio antes da partida."
+			},
+			{
+				"icon": "🧹",
+				"title": "Uma equipe para posicionar",
+				"description": "Arraste atendentes, guias e faxina até onde ajudam mais, e veja nas estrelas de satisfação o que está faltando."
+			},
+			{
+				"icon": "🏙️",
+				"title": "Outras cidades",
+				"description": "Com as alas prontas, mude para outra cidade com um bônus de moedas que vale para sempre, e leve os diamantes junto."
+			}
+		],
+		"buildStory": {
+			"problem": "Um jogo idle sobre filas só funciona se dá para ver, de relance, qual estação está segurando todo mundo. O jogo foi refeito do zero em cima de uma arte de referência nova, depois de uma primeira versão que nunca chegou à loja.",
+			"solution": "Um app Flutter em que o Flame desenha o aeroporto e a simulação é Dart puro, sem saber da tela. A arte é SVG escrito por um script e compilado em vetor, desenhado uma vez e guardado em cache no celular, e um jogador simulado conferiu o ritmo dos preços.",
+			"learned": "O primeiro cache, uma imagem por peça, levava 0,9 s para ler, mais lento que redesenhar parte do mundo. O custo era por imagem e não por byte: com tudo empacotado em poucas páginas, a leitura caiu para 0,15 a 0,25 s."
+		},
+		"tags": [
+			"flutter",
+			"game",
+			"idle",
+			"tycoon",
+			"flame"
+		],
+		"iconImage": "/images/apps/idle-airport-tycoon/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-6.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/br/screenshot-7.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Paint Plumber",
+		"slug": "paint-plumber",
+		"tagline": "Ligue os canos, misture a tinta, acerte a cor.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.paint_plumber&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883572?pt=130089374&ct=site&mt=8",
+		"description": "Tinta Maluca é um quebra-cabeça de misturar cores: ligue os tubos pelos misturadores e crie a cor exata do quadro. 48 fases e desafio do dia.",
+		"storeDescription": "Paint Plumber, que nas lojas do Brasil se chama Tinta Maluca, é um quebra-cabeça de misturar cores. No alto ficam os tubos de tinta, embaixo o quadro em branco, e você liga os canos pelos misturadores para fazer chegar ao quadro exatamente a cor pedida. Cada misturador junta duas tintas em partes iguais, então a ordem das ligações muda a proporção. São 48 fases, um desafio novo por dia que funciona sem internet e uma galeria de 12 pinturas para liberar, sem cronômetro e sem vidas. O jogo é grátis e tem anúncios, e uma compra opcional tira os anúncios e libera dicas sem limite.",
+		"category": "Jogos",
+		"icon": "🎨",
+		"accentColor": "#7B2CBF",
+		"features": [
+			{
+				"icon": "🧪",
+				"title": "A proporção importa",
+				"description": "A tinta só desce, cada tubo é usado uma vez e cada misturador junta duas tintas em partes iguais. Pense antes de ligar."
+			},
+			{
+				"icon": "🗺️",
+				"title": "48 fases",
+				"description": "Começam com vermelho, amarelo e azul e depois ganham branco e preto, com até três estrelas em cada uma."
+			},
+			{
+				"icon": "📅",
+				"title": "Desafio do dia",
+				"description": "Um quebra-cabeça novo por dia, sem internet, com sequência de dias seguidos."
+			},
+			{
+				"icon": "🔺",
+				"title": "Símbolos além das cores",
+				"description": "Cada tinta tem um símbolo, como triângulo ou círculo, então dá para jogar mesmo sem distinguir bem as cores."
+			}
+		],
+		"buildStory": {
+			"problem": "Num quebra-cabeça de mistura, uma fase pode parecer boa e não ter solução, ou ser tão frouxa que quase qualquer ligação vence.",
+			"solution": "Um app Flutter com as regras e um solver em Dart puro. O solver confere se cada uma das 48 fases tem solução e não é trivial, e o desafio do dia, gerado pela data e sem servidor, passa pela mesma régua. O Flame desenha a tinta correndo pelos canos.",
+			"learned": "O solver pegou o que eu não tinha visto: nas fases 8 e 19, uma em cada quatro ligações possíveis já vencia. Cada uma ganhou mais um tubo de distração."
+		},
+		"tags": [
+			"flutter",
+			"game",
+			"puzzle",
+			"colors",
+			"flame"
+		],
+		"iconImage": "/images/apps/paint-plumber/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/paint-plumber/br/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/br/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/br/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/br/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/br/screenshot-5.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
 		"name": "Stone World",
 		"slug": "stone-world",
 		"tagline": "Empurre as pedras rúnicas até o altar. Sem relógio, sem vidas.",
@@ -83,7 +320,7 @@
 		"slug": "wrapped-love-stories",
 		"tagline": "A conversa de vocês, contada como história de amor.",
 		"description": "Transforma a conversa do WhatsApp de um casal numa retrospectiva, uma cena por tela, e num vídeo vertical, tudo dentro do celular.",
-		"storeDescription": "O Love Wrapped lê a conversa do WhatsApp exportada entre duas pessoas e conta a história de volta como uma retrospectiva: as primeiras mensagens, o primeiro \"te amo\", a maior sequência de dias seguidos, as horas e as palavras de vocês. A conversa é lida no celular e nunca vai para a internet, o app guarda só os números da história e não é preciso criar conta. Dá para trocar os nomes e a ordem das cenas e depois transformar tudo num vídeo 9:16 com trilha sonora original. Sem anúncio, e um Premium vitalício opcional pelo Google Play libera todas as cenas e o vídeo completo em 1080p sem marca d'água.",
+		"storeDescription": "O Love Wrapped lê a conversa do WhatsApp exportada entre duas pessoas e conta a história de volta como uma retrospectiva: as primeiras mensagens, o primeiro \"te amo\", a maior sequência de dias seguidos, as horas e as palavras de vocês. A conversa é lida no celular e nunca vai para a internet, o app guarda só os números da história e não é preciso criar conta. Dá para trocar os nomes e a ordem das cenas e depois transformar tudo num vídeo 9:16 com trilha sonora original. O vídeo grátis é feito depois de um anúncio com recompensa, e um Premium vitalício opcional libera todas as cenas e o vídeo completo em 1080p sem marca d'água.",
 		"category": "Estilo de vida",
 		"icon": "💞",
 		"accentColor": "#FF3D7F",
@@ -127,6 +364,7 @@
 			"video"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862950?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/wrapped-love-stories/icon.webp",
 		"screenshots": [
 			{
@@ -165,8 +403,8 @@
 		"name": "Poker Trainer",
 		"slug": "poker-trainer",
 		"tagline": "Texas Hold'em, uma lição curta de cada vez.",
-		"description": "Lições de No Limit Hold'em para iniciantes: 58 lições em 13 fases, mais de 400 exercícios e uma explicação depois de cada resposta. Sem dinheiro real.",
-		"storeDescription": "O Poker Trainer ensina No Limit Texas Hold'em em lições de três a cinco minutos, do ranking de mãos ao push or fold de torneio. Cada exercício é uma decisão, seguida de uma explicação curta com as cartas que importam acesas. As 58 lições em 13 fases vêm dentro do app, funcionam sem internet e estão em português e em inglês. Não existe dinheiro real e fichas nunca são vendidas. Todas as lições são gratuitas, não há anúncios, e uma compra opcional acaba com a espera por vidas.",
+		"description": "Lições de No Limit Hold'em para iniciantes: 63 lições em 13 fases, mais de 400 exercícios e uma explicação depois de cada resposta. Sem dinheiro real.",
+		"storeDescription": "O Poker Trainer ensina No Limit Texas Hold'em em lições de três a cinco minutos, do ranking de mãos ao push or fold de torneio. Cada exercício é uma decisão, seguida de uma explicação curta com as cartas que importam acesas. As 63 lições em 13 fases vêm dentro do app, funcionam sem internet e estão em português e em inglês. Não existe dinheiro real e fichas nunca são vendidas. Todas as lições são gratuitas, com um vídeo opcional que dá mais uma vida. O Pro, por assinatura anual ou compra única, traz vidas ilimitadas, dicas grátis e nenhum vídeo.",
 		"category": "Educação",
 		"icon": "🃏",
 		"accentColor": "#00A857",
@@ -174,7 +412,7 @@
 			{
 				"icon": "🗺️",
 				"title": "13 fases",
-				"description": "58 lições da Mesa da Cozinha à Mesa Final. Cada fase termina com um desafio que mistura tudo o que ela ensinou."
+				"description": "63 lições da Mesa da Cozinha à Mesa Final. Cada fase termina com um desafio que mistura tudo o que ela ensinou."
 			},
 			{
 				"icon": "🃏",
@@ -199,7 +437,7 @@
 		],
 		"buildStory": {
 			"problem": "Material de estudo de poker é longo, denso e longe da mesa. O iniciante que sabe algumas regras e joga no feeling costuma desistir antes de os conceitos fixarem.",
-			"solution": "Um app Flutter no formato de app de idiomas: lições curtas, uma decisão por exercício e uma trilha de fases que destravam em ordem. O conteúdo é JSON empacotado em português e inglês, o progresso fica no celular, e o único uso de rede é o Firebase Analytics, um placar do Google Play Games e a compra, e nenhum deles trava o app.",
+			"solution": "Um app Flutter no formato de app de idiomas: lições curtas, uma decisão por exercício e uma trilha de fases que destravam em ordem. O conteúdo é JSON empacotado em português e inglês, o progresso fica no celular, e a rede só é usada para as métricas, o placar, o vídeo opcional e a compra, e nada disso trava o app.",
 			"learned": "Resposta escrita à mão não é confiável. Um validador em Node com avaliador de mãos próprio confere cada resposta que depende das cartas e checa se os dois idiomas batem exercício por exercício, e uma versão dele em Dart decide quais cartas acendem depois da resposta. Não vender fichas foi decisão consciente: ficha vendida por dinheiro num app de poker parece jogo de azar simulado."
 		},
 		"tags": [
@@ -210,6 +448,7 @@
 			"offline"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862444?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/poker-trainer/icon.webp",
 		"screenshots": [
 			{
@@ -241,6 +480,11 @@
 				"src": "/images/apps/poker-trainer/br/screenshot-6.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/poker-trainer/br/screenshot-7.webp",
+				"width": 720,
+				"height": 1280
 			}
 		]
 	},
@@ -249,7 +493,7 @@
 		"slug": "scoreboard",
 		"tagline": "O placar, legível do outro lado da quadra.",
 		"description": "Placar para dois times, Azul e Vermelho, com pontos de +1, +5 ou tênis, sets ou relógio, desfazer exato e o placar no relógio de pulso.",
-		"storeDescription": "O Scoreboard marca o placar de uma partida entre dois times, Azul e Vermelho. Em vez de uma lista de esportes, na primeira vez ele pergunta como vocês jogam: pontos de +1, +5 ou contagem de tênis, sets ou partida por tempo com relógio, set decisivo, ponto de ouro e rodízio de times. Toque em um lado para marcar, desfaça exatamente a última mudança, troque de lado, ouça o placar em voz alta e marque pontos pelo relógio de pulso ou pela tela bloqueada. Funciona sem internet, sem conta, sem anúncio e sem nada para comprar.",
+		"storeDescription": "O Scoreboard marca o placar de uma partida entre dois times, Azul e Vermelho. Em vez de uma lista de esportes, na primeira vez ele pergunta como vocês jogam: pontos de +1, +5 ou contagem de tênis, sets ou partida por tempo com relógio, set decisivo, ponto de ouro e rodízio de times. Toque em um lado para marcar, desfaça exatamente a última mudança, troque de lado, ouça o placar em voz alta e marque pontos pelo relógio de pulso ou pela tela bloqueada. Funciona sem internet, sem conta e sem anúncio. Quem quiser apoiar o app pode fazer uma contribuição, que não libera nada.",
 		"category": "Esportes",
 		"icon": "🏐",
 		"accentColor": "#0462D3",
@@ -282,7 +526,7 @@
 		],
 		"buildStory": {
 			"problem": "O nosso vôlei de racha tem regras próprias, como set decisivo até 15 e vencedor que sai depois de algumas vitórias seguidas. Um placar montado em cima de uma lista de esportes não consegue descrever um jogo assim.",
-			"solution": "Um app Flutter para Android e iOS em que a partida é descrita pelas respostas de um onboarding curto, não por um esporte. O placar nunca é salvo: a partida é a regra mais uma lista de eventos, e um motor puro reproduz esses eventos até chegar ao placar atual. Sem backend, sem login, só o Firebase Analytics.",
+			"solution": "Um app Flutter para Android e iOS em que a partida é descrita pelas respostas de um onboarding curto, não por um esporte. O placar nunca é salvo: a partida é a regra mais uma lista de eventos, e um motor puro reproduz esses eventos até chegar ao placar atual. Sem backend próprio e sem login.",
 			"learned": "Guardar eventos em vez do placar deixou o desfazer exato, já que ele só remove o último evento, e faz a partida sobreviver ao app sendo fechado. A parte chata foi o relógio: o Android descarta atualizações de notificação em rajada, então a sessão de mídia sem som que chega ao Wear OS agrupa as atualizações a cada 250 ms."
 		},
 		"tags": [
@@ -293,6 +537,7 @@
 			"event-sourcing"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862637?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/scoreboard/icon.webp",
 		"screenshots": [
 			{
@@ -331,8 +576,8 @@
 		"name": "Tomely",
 		"slug": "tomely",
 		"tagline": "Nunca mais esqueça uma dose.",
-		"description": "Lembrete de remédios que toca na hora certa, mesmo sem internet, guarda o histórico de doses e avisa antes de o remédio acabar.",
-		"storeDescription": "Cadastre o remédio uma vez e o Tomely toca em cada dose. Confirme ou adie direto pela notificação, acompanhe o dia dividido em manhã, tarde e noite e veja o histórico de tudo o que você tomou. Ele conta os comprimidos e avisa antes de acabarem. Sem anúncio e sem assinatura.",
+		"description": "Alarme de remédio que toca até no silencioso e espera a sua resposta, com 180 dias de histórico de doses e aviso antes de o remédio acabar.",
+		"storeDescription": "Cadastre o remédio uma vez e o Tomely toca em cada dose. Confirme ou adie direto pela notificação, acompanhe o dia dividido em manhã, tarde e noite e veja o histórico de tudo o que você tomou. Ele conta os comprimidos e avisa antes de acabarem. Não tem anúncio e não precisa de conta. O alarme, os remédios sem limite, a contagem de comprimidos e 180 dias de histórico são grátis, e uma assinatura opcional acrescenta a análise do mês e um relatório em PDF para o médico. O Tomely não é um dispositivo médico: siga sempre o seu médico ou farmacêutico.",
 		"category": "Medicina",
 		"icon": "💊",
 		"accentColor": "#14B8A6",
@@ -350,7 +595,7 @@
 			{
 				"icon": "📊",
 				"title": "Histórico e sequência",
-				"description": "Cada dose registrada com o horário em que você tomou, gráfico de adesão dos últimos 7 dias e sequência de dias sem esquecer."
+				"description": "Cada dose registrada com o horário em que você tomou, até 180 dias atrás, a semana em porcentagem e a sequência de dias sem esquecer."
 			},
 			{
 				"icon": "📦",
@@ -360,7 +605,7 @@
 		],
 		"buildStory": {
 			"problem": "Lembrete de remédio é mais útil justamente para quem tem dificuldade com letra pequena e tela cheia de coisa, e a maioria dos apps do mercado brasileiro é feita para quem já vive no celular.",
-			"solution": "Um app Flutter pensado para adultos de 25 a 60+, com botões e textos grandes, lembretes agendados no próprio aparelho com alarme exato e dados sincronizados numa conta Firebase para sobreviver à troca de celular.",
+			"solution": "Um app Flutter pensado para adultos de 25 a 60+, com botões e textos grandes, lembretes agendados no próprio aparelho e uma conta opcional que guarda os dados na troca de celular.",
 			"learned": "Dado de saúde muda cada decisão. O ID da conta nunca chega ao Analytics nem ao Crashlytics, os logs são limpos antes de sair do celular e apagar a conta apaga tudo, de dentro do app."
 		},
 		"tags": [
@@ -396,16 +641,22 @@
 				"src": "/images/apps/tomely/br/screenshot-5.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/tomely/br/screenshot-6.webp",
+				"width": 720,
+				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852954001?pt=130089374&ct=site&mt=8"
 	},
 	{
 		"name": "FlyControl",
 		"slug": "flycontrol",
 		"tagline": "Seus apps do Fly.io no bolso.",
 		"description": "Cliente não oficial do Fly.io para ver apps e máquinas, ler logs ao vivo, acompanhar CPU e memória e reiniciar uma máquina pelo celular.",
-		"storeDescription": "O FlyControl é um cliente não oficial do Fly.io para Android. Ele mostra se seus apps e máquinas estão rodando e deixa você agir pelo celular: ligar, desligar ou reiniciar uma máquina, acompanhar os logs e ver os gráficos de CPU, memória, rede e disco. O login é com um token de organização do Fly.io, que fica no armazenamento criptografado do aparelho e só é enviado para a API do Fly.io. Não é afiliado ao Fly.io.",
+		"storeDescription": "O FlyControl é um cliente não oficial do Fly.io para Android e iPhone. Ele mostra se seus apps e máquinas estão rodando e deixa você agir pelo celular: ligar, desligar ou reiniciar uma máquina, acompanhar os logs e ver os gráficos de CPU, memória, rede e disco. O login é com um token de organização do Fly.io, que fica no armazenamento criptografado do aparelho e só é enviado para a API do Fly.io. Não é afiliado ao Fly.io.",
 		"category": "Ferramentas",
 		"icon": "🎈",
 		"accentColor": "#7C3AED",
@@ -449,6 +700,7 @@
 			"ios"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852861650?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/flycontrol/icon.webp",
 		"screenshots": [
 			{
@@ -478,21 +730,22 @@
 		"slug": "cam-covers",
 		"tagline": "Transforme suas fotos em capas de álbum de verdade.",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Transforma uma foto numa tela de player de música, com o título e o artista que você quiser, pronta para compartilhar.",
-		"storeDescription": "O CAM Covers transforma suas fotos em capas de álbum inspiradas em players de música de verdade, de um disco de rock grunge a um single lo-fi. Escolha um estilo de player, coloque uma foto, digite o título da música e o artista, e compartilhe no Instagram, WhatsApp, Facebook ou TikTok. Tudo é montado no seu celular, sem conta.",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953734?pt=130089374&ct=site&mt=8",
+		"description": "Criador de capa de música: ponha sua foto na tela de um player, com a música e o artista que quiser, em 12 estilos prontos para os stories.",
+		"storeDescription": "O CAM Covers é um criador de capas que põe a sua foto na tela de um player de música. Escolha uma foto e um dos 12 estilos, digite o título da música e o artista e salve uma imagem de 1080 x 1920, do tamanho de um story. A capa é montada no celular, a foto nunca é enviada e não há conta. É grátis, com anúncios e uma marca pequena em cada capa, e um pagamento único tira os dois de vez.",
 		"category": "Fotografia",
 		"icon": "🎵",
 		"accentColor": "#EC4899",
 		"features": [
 			{
 				"icon": "🎨",
-				"title": "Seis estilos de player",
-				"description": "Green, Red, Minimalist, Blur, Anime e Metal, cada um inspirado num player de música de verdade."
+				"title": "12 estilos de player",
+				"description": "Telas clássicas de player e também toca-discos, fita cassete, tela de bloqueio, letra da música, player de bolso e figurinha para o story."
 			},
 			{
 				"icon": "✏️",
 				"title": "Seu texto, suas cores",
-				"description": "Edite o título da música, o artista e a linha extra, e troque a cor do player."
+				"description": "Edite o título da música, o artista e a linha extra, e escolha a cor do player entre 13 opções."
 			},
 			{
 				"icon": "📷",
@@ -550,8 +803,9 @@
 		"slug": "direcao-facil",
 		"tagline": "Passe na prova da CNH. 5 minutos por dia.",
 		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "App gamificado para passar na prova teórica da CNH, com lições curtas e simulados no estilo do DETRAN.",
-		"storeDescription": "O Direção Fácil é o app completo para passar na prova teórica da CNH e aprender legislação de trânsito de verdade. Estude por tema em trilhas, pratique com questões no estilo do DETRAN baseadas no CTB e veja quais temas ainda te custam pontos. A prova tem 30 questões de múltipla escolha e aprova quem acerta 21. Não é afiliado ao DETRAN, à SENATRAN nem a nenhum órgão do governo.",
+		"appStoreUrl": "https://apps.apple.com/app/id6852836853?pt=130089374&ct=site&mt=8",
+		"description": "Simulado da prova teórica da CNH com mais de 400 questões comentadas, placas de trânsito, lições curtas e revisão dos seus erros.",
+		"storeDescription": "O Direção Fácil é um app de estudo para a prova teórica da CNH. São mais de 400 questões escritas a partir do Código de Trânsito Brasileiro, das Resoluções do Contran e do Manual Brasileiro de Sinalização, cada uma com a explicação e a base legal. O simulado segue a prova: 30 questões, 60 minutos e aprovação com 20 acertos. As lições e a revisão de erros são grátis, com um simulado incluído, e o Premium, por compra única ou assinatura mensal, traz vidas e simulados sem limite. É um app independente, sem vínculo com o governo, a Senatran, o Contran ou qualquer Detran, e não garante aprovação.",
 		"category": "Educação",
 		"icon": "🚗",
 		"accentColor": "#F59E0B",
@@ -559,27 +813,27 @@
 			{
 				"icon": "📝",
 				"title": "Simulado no estilo DETRAN",
-				"description": "Questões baseadas no Código de Trânsito Brasileiro (CTB), no formato da prova oficial. Faça quantos quiser."
+				"description": "30 questões misturadas pelo peso de cada tema, 60 minutos no relógio e cada erro explicado no fim. O primeiro é grátis."
 			},
 			{
 				"icon": "📚",
 				"title": "Trilhas por tema",
-				"description": "Legislação, placas, direção defensiva, primeiros socorros, mecânica básica, e infrações e penalidades, numa ordem que faz sentido."
+				"description": "Sinalização, infrações e penalidades, primeiros socorros, direção defensiva e preferência, e mecânica e meio ambiente, em lições curtas."
 			},
 			{
 				"icon": "📊",
-				"title": "Acompanhamento de desempenho",
-				"description": "Sua evolução em cada tema, para saber onde focar antes que um ponto fraco te custe pontos na prova."
+				"title": "Seus erros voltam",
+				"description": "A questão que você erra volta um, três e sete dias depois, até você acertar três vezes seguidas."
 			},
 			{
 				"icon": "🏆",
-				"title": "Progresso gamificado",
-				"description": "XP, níveis, sequências, missões diárias e conquistas, além de um mapa semanal dos seus dias de estudo."
+				"title": "Dia da prova e preparo",
+				"description": "Marque o dia da prova para ver quantos dias faltam e o seu preparo, uma estimativa pelas lições, simulados e revisões."
 			},
 			{
 				"icon": "❤️",
 				"title": "Vidas",
-				"description": "Até cinco vidas que voltam com o tempo. Assista a um anúncio para ganhar mais uma, ou vire Premium para ter vidas infinitas."
+				"description": "Sete vidas que voltam com o tempo. Assista a um anúncio para ganhar mais uma, ou vire Premium para ter vidas infinitas."
 			}
 		],
 		"buildStory": {
@@ -621,6 +875,21 @@
 				"src": "/images/apps/direcao-facil/screenshot-5.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-6.webp",
+				"width": 720,
+				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-7.webp",
+				"width": 720,
+				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-8.webp",
+				"width": 720,
+				"height": 1280
 			}
 		]
 	},
@@ -629,8 +898,9 @@
 		"slug": "idle-elevator",
 		"tagline": "Até onde seu elevador consegue subir?",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852884319?pt=130089374&ct=site&mt=8",
 		"description": "Jogo idle clicker em que você cuida de um elevador que nunca para de subir. Melhore atributos, junte moedas e desbloqueie bônus de prestígio.",
-		"storeDescription": "Idle Elevator é um jogo idle clicker em que você cuida de um elevador que sobe sem parar. Toque para ganhar moedas extras enquanto ele sobe sozinho, pegue passageiros para triplicar a renda, emende combos para multiplicar os ganhos e acione o BOOST para deixar o elevador 5x mais rápido. Invista em Velocidade, Capacidade e Lucro, comprando de 10x, 100x ou MAX. Chegue longe o bastante para liberar o prestígio e recomeçar com bônus de renda permanentes. O elevador continua rendendo offline por até 4 horas.",
+		"storeDescription": "Idle Elevator é um jogo idle clicker em que você cuida de um elevador que sobe sem parar. Toque para ganhar moedas extras enquanto ele sobe sozinho, pegue passageiros para triplicar a renda, emende combos para multiplicar os ganhos e acione o BOOST para subir duas vezes mais rápido. Invista em Velocidade, Capacidade e Lucro, comprando de 10x, 100x ou MAX. Passe do seu andar mais alto e faça o prestígio para ganhar estrelas, que aumentam a renda e a velocidade para sempre. O elevador continua rendendo offline por até 8 horas. Grátis, com vídeos opcionais com recompensa, um anúncio depois de alguns prestígios, pacotes de moedas e um Premium vitalício que tira os anúncios.",
 		"category": "Jogos",
 		"icon": "🛗",
 		"accentColor": "#6366F1",
@@ -643,7 +913,7 @@
 			{
 				"icon": "⚡",
 				"title": "Combos e Boost",
-				"description": "Emende combos para multiplicar os ganhos e acione o BOOST para deixar o elevador 5x mais rápido."
+				"description": "Emende combos para multiplicar os ganhos e acione o BOOST para subir duas vezes mais rápido."
 			},
 			{
 				"icon": "📈",
@@ -653,12 +923,12 @@
 			{
 				"icon": "🏆",
 				"title": "Prestígio",
-				"description": "Chegue longe o bastante para liberar o prestígio e recomeçar com bônus de renda permanentes que se acumulam a cada rodada."
+				"description": "Passe do seu andar mais alto e faça o prestígio para ganhar estrelas. Cada uma aumenta a renda e a velocidade para sempre."
 			},
 			{
 				"icon": "💤",
 				"title": "Ganhos offline",
-				"description": "O elevador continua trabalhando por até 4 horas com o app fechado. Recolha as moedas quando voltar, e dobre o valor."
+				"description": "O elevador continua trabalhando por até 8 horas com o app fechado. Recolha as moedas quando voltar, e dobre o valor."
 			}
 		],
 		"buildStory": {
@@ -707,8 +977,8 @@
 		"slug": "the-slime-dungeon",
 		"tagline": "Cercado de um perigo fofo. Quanto tempo você aguenta?",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Sobreviva numa masmorra cheia de slimes! Você está preso com criaturas adoráveis. Quanto tempo consegue sobreviver?",
-		"storeDescription": "Você acorda preso numa masmorra cheia de slimes: fofos, incansáveis e cada vez mais perto. Ande com o joystick, mire as bolas de fogo e fique de olho na sua energia. Abra baús para achar poções, sobreviva às ondas que só crescem e coloque sua pontuação no ranking do Google Play Games. Feito com Flutter e o motor de jogo Bonfire.",
+		"description": "Jogo de sobrevivência em pixel art: um cavaleiro contra ondas de slimes numa masmorra, com bolas de fogo, espada, melhorias e ranking.",
+		"storeDescription": "Você acorda preso numa masmorra cheia de slimes: fofos, incansáveis e cada vez mais perto. Ande com o joystick, mire as bolas de fogo, deixe a espada acertar quem chega perto e fique de olho na sua energia. A cada alguns slimes você sobe de nível e escolhe uma melhoria que vale até o fim da partida. Abra baús para achar poções, sobreviva às ondas que só crescem e coloque sua pontuação no ranking do Google Play Games. Grátis com anúncios, e um Premium vitalício tira os anúncios e dá a vida extra sem vídeo. Feito com Flutter e o motor de jogo Bonfire.",
 		"category": "Jogos",
 		"icon": "🟢",
 		"accentColor": "#10B981",
@@ -716,12 +986,12 @@
 			{
 				"icon": "🎮",
 				"title": "Sobrevivência",
-				"description": "Ondas de slimes que só crescem. Slime grande vale 5 pontos, pequeno vale 3. Fique vivo o máximo que puder."
+				"description": "Ondas que só crescem. Slime pequeno vale 3 pontos, o laranja que cospe gosma vale 4 e o grande vale 5. Fique vivo o máximo que puder."
 			},
 			{
 				"icon": "🔥",
-				"title": "Bolas de fogo e energia",
-				"description": "Mire com o joystick e atire, mas cada disparo gasta energia."
+				"title": "Bolas de fogo, espada e melhorias",
+				"description": "Toque para mirar no slime mais perto ou arraste para mirar você mesmo. Cada nível oferece três melhorias, como tiro múltiplo, armadura ou botas."
 			},
 			{
 				"icon": "🧪",
@@ -780,16 +1050,16 @@
 		"slug": "virtual-pocket-air-conditioning",
 		"tagline": "O barulhinho do ar-condicionado, no bolso.",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Um ar-condicionado virtual no bolso: um botão, uma animação de vento e o zumbido contínuo de um aparelho de ar.",
-		"storeDescription": "O Ar Condicionado Virtual de Bolso transforma o celular num ar-condicionado de mentira. Aperte o botão e o zumbido do aparelho vai subindo, com ondas de ar frio na tela. Ele não esfria nada, mas muita gente dorme melhor com esse som ao fundo. Nasceu como projeto para estudar animações no Flutter.",
+		"description": "Um ar-condicionado de mentira, que não esfria nada: três aparelhos, cada um com seu zumbido, timer para dormir e som em segundo plano.",
+		"storeDescription": "O Ar Condicionado Virtual de Bolso transforma o celular num ar-condicionado de mentira. Aperte o botão, o aparelho acende, o ar frio atravessa a tela e o zumbido toca até você desligar. Ele não esfria nada, mas muita gente pega no sono com esse som. Deslize para escolher entre um split, um aparelho antigo de janela e um portátil mais silencioso, e use o timer para desligar depois de 15 minutos a 2 horas. Sem anúncios, sem compras e sem conta.",
 		"category": "Saúde e fitness",
 		"icon": "❄️",
 		"accentColor": "#3B82F6",
 		"features": [
 			{
 				"icon": "🎵",
-				"title": "Som de ar-condicionado",
-				"description": "O zumbido de um aparelho em loop, que sobe quando você liga e some aos poucos quando desliga."
+				"title": "Três aparelhos",
+				"description": "O split clássico, um de janela com som grave e meio chacoalhado, e um portátil mais suave para dormir."
 			},
 			{
 				"icon": "🌬️",
@@ -798,13 +1068,13 @@
 			},
 			{
 				"icon": "🔘",
-				"title": "Um botão",
-				"description": "Liga, desliga. Nada mais para configurar."
+				"title": "Timer para dormir",
+				"description": "De 15 minutos a 2 horas, sumindo aos poucos como um aparelho de verdade. O som continua em segundo plano."
 			},
 			{
 				"icon": "🔒",
-				"title": "Nada coletado",
-				"description": "Sem anúncio, sem conta, sem acesso à internet. A única permissão serve para o som continuar tocando."
+				"title": "Nada para pagar",
+				"description": "Sem anúncios, sem compras e sem conta."
 			}
 		],
 		"buildStory": {
@@ -848,7 +1118,7 @@
 		"slug": "ciclogravura",
 		"tagline": "Arte em areia dentro da garrafa.",
 		"description": "Jogo inspirado nas garrafas de areia do Nordeste: despeje areia colorida, incline o celular e modele paisagens no vidro, grão por grão.",
-		"storeDescription": "Ciclogravura é um jogo em retrato inspirado num artesanato do Nordeste: desenhar paisagens dentro de uma garrafa de vidro com areia colorida. Você despeja a areia pelo canudo, inclina o celular para as camadas correrem, empurra com o palito, tira um pouco com a colher e coloca pequenos itens lá dentro. O Modo Livre não tem objetivo nem pontuação, e a campanha pede que você recrie uma paisagem de referência e dá estrelas para a sua garrafa. Algumas garrafas e itens abrem depois de um vídeo que você escolhe assistir, e um Premium vitalício opcional pelo Google Play abre todos eles, dispensa os vídeos e tira a marca d'água das imagens compartilhadas.",
+		"storeDescription": "Ciclogravura é um jogo em retrato inspirado num artesanato do Nordeste: desenhar paisagens dentro de uma garrafa de vidro com areia colorida. Você despeja a areia pelo canudo, inclina o celular para as camadas correrem, empurra com o palito, tira um pouco com a colher e coloca pequenos itens lá dentro. O Modo Livre não tem objetivo nem pontuação, e a campanha pede que você recrie uma paisagem de referência e dá estrelas para a sua garrafa. Algumas garrafas e itens abrem depois de um vídeo que você escolhe assistir, e um Premium vitalício opcional abre todos eles, dispensa os vídeos e tira a marca d'água das imagens compartilhadas.",
 		"category": "Jogos",
 		"icon": "🏜️",
 		"accentColor": "#E8762D",
@@ -924,7 +1194,8 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883222?pt=130089374&ct=site&mt=8"
 	},
 	{
 		"name": "Mini Cenários",
@@ -976,6 +1247,7 @@
 		],
 		"iconImage": "/images/apps/mini-cenarios/icon.webp",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883182?pt=130089374&ct=site&mt=8",
 		"screenshots": [
 			{
 				"src": "/images/apps/mini-cenarios/br/screenshot-1.webp",
@@ -1013,7 +1285,7 @@
 		"name": "Desert Run",
 		"slug": "desert-run",
 		"tagline": "Troque a marcha na hora certa. Vença os quatro chefões do deserto.",
-		"description": "Um jogo de arrancada lado a lado com cara de roguelike: largue no verde, troque na faixa verde, escolha o caminho num mapa novo a cada jornada e vença quatro chefões.",
+		"description": "Jogo de arrancada com cara de roguelike: largue no verde, troque a marcha na hora certa, escolha o caminho num mapa novo e vença quatro chefões.",
 		"storeDescription": "Desert Run é um jogo de arrancada lado a lado com mapa de roguelike. Espere a luz verde, troque a marcha quando o ponteiro estiver na faixa verde e use nitro, pulso e sobregiro na reta. Cada jornada tem um mapa novo de corridas, rachas, lojas, oficinas e paradas de mistério, e perder uma única corrida manda você de volta ao capítulo 1, com uma segunda chance por jornada. Cada uma das quatro terras tem um chefão que muda uma regra da corrida, e o dinheiro das vitórias compra melhorias permanentes de motor, câmbio, nitro e pneus. As corridas funcionam sem internet, em português e inglês.",
 		"category": "Jogos",
 		"icon": "🏁",
@@ -1052,6 +1324,7 @@
 			"roguelike",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.desertrun&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/desert-run/icon.webp",
 		"screenshots": [
 			{
@@ -1128,6 +1401,8 @@
 			"strategy",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.deadline&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953770?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/deadline/icon.webp",
 		"screenshots": [
 			{
@@ -1216,6 +1491,8 @@
 			"brazil",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ver_o_guia_belem&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953565?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/ver-o-guia-belem/icon.webp",
 		"screenshots": [
 			{
@@ -1255,7 +1532,7 @@
 		"slug": "swipeclean",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.swipe_clean&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"tagline": "Limpe sua galeria com um deslize.",
-		"description": "Um limpador de fotos e vídeos: deslize para manter ou marcar, compare fotos parecidas lado a lado, ache cópias idênticas por origem e comprima em vez de excluir.",
+		"description": "Limpador de fotos e vídeos: deslize para manter ou marcar, compare fotos parecidas, ache cópias idênticas e comprima em vez de excluir.",
 		"storeDescription": "O SwipeClean mostra uma foto ou vídeo por vez: deslize para um lado para manter, para o outro para marcar para excluir. Nada é apagado até você revisar a lista Para excluir e confirmar, e no Android 11 ou mais novo o que você exclui vai para a lixeira do sistema. Fotos parecidas aparecem lado a lado e você escolhe a que fica. Cópias idênticas são encontradas pelo conteúdo do arquivo e mostradas por origem (Câmera, WhatsApp, Downloads), com a original da câmera sugerida. Vídeos e fotos podem ser comprimidos em vez de excluídos, no mesmo álbum e com a mesma data. A análise acontece no celular e a galeria não sai dele. Grátis, com anúncios depois de muitas decisões e um Premium vitalício, em português e inglês.",
 		"category": "Ferramentas",
 		"icon": "🧹",
@@ -1331,7 +1608,7 @@
 		"name": "Emoji Memory Jetpack",
 		"slug": "emoji-memory-jetpack",
 		"tagline": "Treine a memória. Encontre os pares.",
-		"description": "Encontre os emojis iguais. Jogo da memória de código aberto, feito com Jetpack Compose para Android.",
+		"description": "Jogo da memória de código aberto: vire as cartas e encontre os seis pares de emoji. Feito em Kotlin com Jetpack Compose.",
 		"storeDescription": "Um jogo da memória colorido, feito inteiro com Jetpack Compose. Vire as cartas, encontre os seis pares de emoji e jogue de novo. As cartas giram em 3D e brilham quando você inclina o celular. De volta ao Google Play desde setembro de 2026, e o código está no GitHub.",
 		"category": "Jogos",
 		"icon": "🧠",
@@ -1394,49 +1671,5 @@
 			}
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
-	},
-	{
-		"name": "Petmob",
-		"slug": "petmob",
-		"tagline": "Encontre o melhor cuidado para o seu pet.",
-		"description": "Encontre o melhor prestador de serviços para pets perto de você, ou cadastre-se como prestador e ganhe uma renda extra.",
-		"storeDescription": "O Petmob conecta tutores de pets a prestadores de serviço da região: banho e tosa, veterinário, hospedagem, passeios e mais. Gosta de bicho? Cadastre-se como prestador e comece a ganhar no seu horário.",
-		"category": "Estilo de vida",
-		"icon": "🐾",
-		"accentColor": "#8B5CF6",
-		"features": [
-			{
-				"icon": "🔍",
-				"title": "Encontre prestadores",
-				"description": "Busque serviços para pets perto de você: banho e tosa, veterinário, hospedagem, passeios e mais."
-			},
-			{
-				"icon": "💰",
-				"title": "Ganhe uma renda extra",
-				"description": "Cadastre-se como prestador e atenda pets da sua região no seu horário."
-			},
-			{
-				"icon": "⭐",
-				"title": "Avaliações verificadas",
-				"description": "Escolha prestadores pelas avaliações reais de outros tutores da sua região."
-			},
-			{
-				"icon": "📅",
-				"title": "Agendamento fácil",
-				"description": "Agende serviços direto no app, com confirmação na hora."
-			}
-		],
-		"buildStory": {
-			"problem": "Achar alguém de confiança para cuidar do pet é difícil. A maioria das indicações ainda acontece no boca a boca.",
-			"solution": "Um marketplace de serviços para pets que conecta tutores e prestadores, com avaliações, agendamento e pagamento integrado.",
-			"learned": "O maior desafio de um marketplace de serviços locais é o ovo e a galinha: o app só tem valor quando há gente suficiente dos dois lados."
-		},
-		"tags": [
-			"pets",
-			"marketplace",
-			"services",
-			"android",
-			"brazil"
-		]
 	}
 ]

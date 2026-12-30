@@ -300,6 +300,7 @@ export interface GoogleplayEntry {
   slug: string;
   tagline: string;
   url: HttpUrl;
+  appStoreUrl: HttpUrl;
   description: string;
   storeDescription: string;
   category: string;
@@ -315,7 +316,7 @@ export interface GoogleplayEntry {
     solution: string;
     learned: string;
   };
-  tags: Array<"unity" | "game" | "puzzle" | "sokoban" | "pixel-art" | "android" | "flutter" | "whatsapp" | "kotlin" | "privacy" | "video" | "poker" | "education" | "gamification" | "offline" | "sports" | "scoreboard" | "event-sourcing" | "health" | "medication" | "reminder" | "firebase" | "fly.io" | "devops" | "cloud" | "ios" | "photography" | "creative" | "instagram" | "CNH" | "DETRAN" | "brazil" | "idle" | "clicker" | "prestige" | "survival" | "arcade" | "bonfire" | "relaxation" | "sleep" | "white noise" | "ambient" | "flame" | "falling sand" | "cozy" | "isometric" | "decorating" | "racing" | "roguelike" | "strategy">;
+  tags: Array<"flutter" | "skincare" | "beauty" | "mediapipe" | "ios" | "bingo" | "3d" | "family" | "tv" | "game" | "idle" | "tycoon" | "flame" | "puzzle" | "colors" | "unity" | "sokoban" | "pixel-art" | "android" | "whatsapp" | "kotlin" | "privacy" | "video" | "poker" | "education" | "gamification" | "offline" | "sports" | "scoreboard" | "event-sourcing" | "health" | "medication" | "reminder" | "firebase" | "fly.io" | "devops" | "cloud" | "photography" | "creative" | "instagram" | "CNH" | "DETRAN" | "brazil" | "clicker" | "prestige" | "survival" | "arcade" | "bonfire" | "relaxation" | "sleep">;
   iconImage: string;
   screenshots: Array<{
     src: string;
@@ -416,6 +417,7 @@ export interface PostsEntry {
   originalUrl: string;
   lang: string;
   cover: string;
+  tags: Array<"Security" | "Mobile" | "Android" | "Article" | "Flutter" | "iOS" | "UI/UX" | "Video" | "JavaScript" | "Tools" | "React Native" | "DevOps" | "Tutorial" | "Testing" | "Web" | "Frontend" | "AI" | "GitHub" | "Career" | "Design System" | "Widgetbook" | "Linux" | "React" | "Performance">;
   variants: Array<{
     id: string;
     label: string;
@@ -423,7 +425,6 @@ export interface PostsEntry {
     seoTitle: string;
     description: string;
   }>;
-  tags: Array<"Flutter" | "Android" | "iOS" | "Mobile" | "UI/UX" | "Article" | "Video" | "JavaScript" | "React Native" | "DevOps" | "Tutorial" | "Testing" | "Web" | "Frontend" | "AI" | "Tools" | "GitHub" | "Career" | "Design System" | "Widgetbook" | "Linux" | "Security" | "React" | "Performance">;
 }
 
 /** Data shape for the "press" collection. */
@@ -464,6 +465,22 @@ export interface ProjectsEntry {
 export interface PypiEntry {
   name: string;
   description: string;
+}
+
+/** Data shape for the "shortlinks" collection. */
+export interface ShortlinksEntry {
+  code: string;
+  name: string;
+  slug: string;
+  androidPackage: string;
+  linkId: string;
+  appleId: string;
+}
+
+/** Data shape for the "shortlinksources" collection. */
+export interface ShortlinksourcesEntry {
+  code: string;
+  source: string;
 }
 
 /** Data shape for the "sitemap" collection. */
@@ -581,6 +598,8 @@ declare module 'nextjs-studio' {
     "private": PrivateEntry;
     "projects": ProjectsEntry;
     "pypi": PypiEntry;
+    "shortlinks": ShortlinksEntry;
+    "shortlinksources": ShortlinksourcesEntry;
     "sitemap": SitemapEntry;
     "skills": SkillsEntry;
     "sociallinks": SociallinksEntry;
@@ -618,6 +637,8 @@ declare module 'nextjs-studio/server' {
     "private": PrivateEntry;
     "projects": ProjectsEntry;
     "pypi": PypiEntry;
+    "shortlinks": ShortlinksEntry;
+    "shortlinksources": ShortlinksourcesEntry;
     "sitemap": SitemapEntry;
     "skills": SkillsEntry;
     "sociallinks": SociallinksEntry;

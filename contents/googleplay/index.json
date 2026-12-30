@@ -1,5 +1,242 @@
 [
 	{
+		"name": "Skinda",
+		"slug": "skinda",
+		"tagline": "Your skincare routine, in the right order.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.skinda&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852954184?pt=130089374&ct=site&mt=8",
+		"description": "A morning and evening skincare routine for your skin type, a warning when two products clash, a skin score from a selfie and a product scanner.",
+		"storeDescription": "Skinda builds a morning and evening skincare routine for your skin type and tells you what to put on first. A few questions are enough to start, and a selfie adds a skin analysis if you want one. It warns you when two products clash, like retinol and an acid on the same night, and moves them to different nights. Free: one product of your routine, the skin score and the warnings. The complete routine, the AI coach, the face in 3D, the photo comparison and the product scanner are part of a monthly or yearly subscription. For ages 14 and older. Skinda gives cosmetic guidance: it is not a medical device and does not diagnose or treat any condition.",
+		"category": "Beauty",
+		"icon": "💧",
+		"accentColor": "#7C3AED",
+		"features": [
+			{
+				"icon": "🧴",
+				"title": "A routine in order",
+				"description": "Steps for oily, combination, normal or dry skin, one per screen, with the time each layer needs to dry. Retinol and acids come in one at a time."
+			},
+			{
+				"icon": "⚠️",
+				"title": "Ingredient checker",
+				"description": "It warns you when two products clash or when something is missing, such as sunscreen, and explains more than 100 ingredients in a few sentences."
+			},
+			{
+				"icon": "🤳",
+				"title": "Skin analysis by selfie",
+				"description": "A score for what shows in the photo, such as dark spots, redness, pores and shine, with a heat map on the photo and on your face in 3D."
+			},
+			{
+				"icon": "🔎",
+				"title": "Product scanner",
+				"description": "Scan the barcode or photograph the ingredient list to see if a cosmetic suits your skin and why."
+			},
+			{
+				"icon": "📔",
+				"title": "Day by day",
+				"description": "An AI coach that knows your routine, a skin diary, the UV index of your city and reminders only on days the routine is not done yet."
+			}
+		],
+		"buildStory": {
+			"problem": "Plenty of people have the products in the bathroom and do not know the order, how often to use each one or what should not go together. Others want to start without spending much, or without taking a selfie.",
+			"solution": "A Flutter app for Android and iPhone where the routine can come from the questions alone. The skin reading is written twice, in Kotlin and in Swift, and the numbers of both have to match. Every rule about skin comes from a research file with its source, and the safety rules have tests.",
+			"learned": "Two selfies of the same skin never give the same numbers. The app only calls something a change when the difference is bigger than what that person's photos already vary by on their own."
+		},
+		"tags": [
+			"flutter",
+			"skincare",
+			"beauty",
+			"mediapipe",
+			"ios"
+		],
+		"iconImage": "/images/apps/skinda/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/skinda/en/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-6.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-7.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/skinda/en/screenshot-8.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Bingo 3D",
+		"slug": "bingo-3d",
+		"tagline": "A real bingo cage on your phone, and on the TV.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.bingo3d&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6853910108?pt=130089374&ct=site&mt=8",
+		"description": "A bingo caller with a 3D cage: spin it, a ball drops and the app says the number. Draw 65, 75 or 90 balls and show the board on the TV.",
+		"storeDescription": "Bingo 3D is a bingo caller with a cage in 3D. Spin it, a ball drops, and the app says the number out loud, so you can play at home with the paper cards you already have. The cage and the board can go to the TV, through Google Cast, screen mirroring or the TV's own browser, and the first round on the TV is free. The round is saved at every ball, the draw works offline, and there are no ads and no account. One optional payment adds the TV in every round, any number of balls from 5 to 120 and your own photo behind the cage. It only draws numbers: no betting, no money and no prizes.",
+		"category": "Entertainment",
+		"icon": "🎱",
+		"accentColor": "#D93A2B",
+		"features": [
+			{
+				"icon": "🎱",
+				"title": "A cage that feels real",
+				"description": "Pull the cage or shake the phone to spin it. The balls roll, bounce and make noise, with vibration to match each hit."
+			},
+			{
+				"icon": "📺",
+				"title": "Bingo on the TV",
+				"description": "The cage and the board on the big screen, with numbers the whole room can read, on the same Wi-Fi."
+			},
+			{
+				"icon": "👵",
+				"title": "Easy for grandparents",
+				"description": "Big letters, big buttons, strong colors and a calm voice that calls every number."
+			},
+			{
+				"icon": "💾",
+				"title": "No lost rounds",
+				"description": "Every ball is saved before it drops. Close the app and go on later, with every number already called on the table."
+			},
+			{
+				"icon": "🎲",
+				"title": "Fair draw",
+				"description": "Each number is picked at random, with the same chance for every ball left in the cage. The 3D scene only shows the result."
+			}
+		],
+		"buildStory": {
+			"problem": "The bingo callers I studied were flat screens, or a recorded video of a cage that does not answer to the finger. Their reviews complain about rounds lost when the app closes and numbers called without the letter.",
+			"solution": "A Flutter app with native 3D through flutter_scene and its own physics, spheres inside a sphere, because sound and vibration need the force and the side of every hit. The number is picked by a secure random generator and saved before the animation starts. For the TV, the phone serves a three.js page over the Wi-Fi.",
+			"learned": "Glass over a 3D scene is expensive. Four separate blur layers dropped the emulator to 42 frames per second, and grouping them brought it back to 60. The release build also closed on launch because the code shrinker removed a constructor, which neither debug nor profile showed."
+		},
+		"tags": [
+			"flutter",
+			"bingo",
+			"3d",
+			"family",
+			"tv"
+		],
+		"iconImage": "/images/apps/bingo-3d/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/bingo-3d/en/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/en/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/en/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/en/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/en/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/bingo-3d/en/screenshot-6.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Idle Airport Tycoon",
+		"slug": "idle-airport-tycoon",
+		"tagline": "Find where the line stalls and fill every plane.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_airport_tycoon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883140?pt=130089374&ct=site&mt=8",
+		"description": "An idle airport game: upgrade check-in and security, build a café and a VIP lounge, open new gates and watch full planes take off.",
+		"storeDescription": "Idle Airport Tycoon Simulator is an idle game about a small airport that grows. Passengers arrive by taxi and van, check in, go through the X-ray, stop at the café or the shops and walk to the gate, and a full plane runs down the runway and takes off. Every station pays coins, and whoever waits too long pays less, so your job is to find where the line stalls and fix it. The airport keeps earning for up to 8 hours with the game closed, and it plays offline with no account. Rewarded videos are optional, and the shop sells diamond packs and a one-time purchase that gives the video rewards without watching.",
+		"category": "Games",
+		"icon": "✈️",
+		"accentColor": "#1D6FE0",
+		"features": [
+			{
+				"icon": "🛂",
+				"title": "Stations to upgrade",
+				"description": "Three upgrades each, such as counters, belts, seats and price, plus lots for a café, restrooms, shops and a VIP lounge."
+			},
+			{
+				"icon": "🌎",
+				"title": "Twelve destinations",
+				"description": "Pick one at each gate, from Salvador to Tokyo. Long flights carry more people and pay more, but take longer to come back."
+			},
+			{
+				"icon": "⏱️",
+				"title": "Rush hour and charter flights",
+				"description": "One minute of a packed airport, or a plane to fill by tapping the apron before it leaves."
+			},
+			{
+				"icon": "🧹",
+				"title": "A staff you place",
+				"description": "Drag attendants, guides and cleaners to where they help most, and watch the satisfaction stars to see what is missing."
+			},
+			{
+				"icon": "🏙️",
+				"title": "New cities",
+				"description": "When the wings are done, move to another city with a coin bonus that lasts forever, and keep your diamonds."
+			}
+		],
+		"buildStory": {
+			"problem": "An idle game about lines only works if the player can see, at a glance, which station is holding everybody back. I had the game rebuilt from zero around new reference art after a first version that never reached the store.",
+			"solution": "A Flutter app with Flame drawing the airport and a simulation in pure Dart that does not know about the screen. The art is SVG written by a script and compiled into vectors, drawn once and cached on the phone, and a simulated player checked the pace of the prices.",
+			"learned": "The first cache, one image per piece, took 0.9 s to read, slower than redrawing part of the world. The cost was per image and not per byte: packed into a few pages, it fell to between 0.15 and 0.25 s."
+		},
+		"tags": [
+			"flutter",
+			"game",
+			"idle",
+			"tycoon",
+			"flame"
+		],
+		"iconImage": "/images/apps/idle-airport-tycoon/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-5.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-6.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/idle-airport-tycoon/en/screenshot-7.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
+		"name": "Paint Plumber",
+		"slug": "paint-plumber",
+		"tagline": "Connect the pipes, mix the paint, match the color.",
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.paint_plumber&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883572?pt=130089374&ct=site&mt=8",
+		"description": "A color mixing puzzle: connect paint tubes through mixers and deliver the exact color the canvas asks for. 48 levels and a daily challenge.",
+		"storeDescription": "Paint Plumber is a color mixing puzzle. Paint tubes sit at the top and a blank canvas at the bottom, and you connect the pipes through the mixers to deliver exactly the color the card asks for. Each mixer blends two paints in equal parts, so the order of the pipes changes the proportions. There are 48 levels, a new daily challenge that works offline and a gallery of 12 paintings to unlock, with no timer and no lives. The game is free and has ads, and one optional purchase removes them and makes hints unlimited.",
+		"category": "Games",
+		"icon": "🎨",
+		"accentColor": "#7B2CBF",
+		"features": [
+			{
+				"icon": "🧪",
+				"title": "Proportions matter",
+				"description": "Paint only flows down, each tube is used once and each mixer blends two paints in equal parts. Think before you connect."
+			},
+			{
+				"icon": "🗺️",
+				"title": "48 levels",
+				"description": "They start with red, yellow and blue and later bring in white and black, with up to three stars each."
+			},
+			{
+				"icon": "📅",
+				"title": "Daily challenge",
+				"description": "A new puzzle every day, offline, with a streak for the days you solve in a row."
+			},
+			{
+				"icon": "🔺",
+				"title": "Symbols besides colors",
+				"description": "Every paint has a symbol, such as a triangle or a circle, so you can play even if colors are hard to tell apart."
+			}
+		],
+		"buildStory": {
+			"problem": "In a mixing puzzle a level can look fine and still have no solution, or be so loose that almost any connection wins.",
+			"solution": "A Flutter app with the rules and a solver in pure Dart. The solver checks that each of the 48 levels has a solution and is not trivial, and the daily challenge, generated from the date with no server, goes through the same check. Flame draws the paint running through the pipes.",
+			"learned": "The solver caught what I had not seen: in levels 8 and 19, one in every four possible connections already won. Each got one more tube as a distraction."
+		},
+		"tags": [
+			"flutter",
+			"game",
+			"puzzle",
+			"colors",
+			"flame"
+		],
+		"iconImage": "/images/apps/paint-plumber/icon.webp",
+		"screenshots": [
+			{ "src": "/images/apps/paint-plumber/en/screenshot-1.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/en/screenshot-2.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/en/screenshot-3.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/en/screenshot-4.webp", "width": 720, "height": 1280 },
+			{ "src": "/images/apps/paint-plumber/en/screenshot-5.webp", "width": 720, "height": 1280 }
+		]
+	},
+	{
 		"name": "Stone World",
 		"slug": "stone-world",
 		"tagline": "Push the rune stones home. No timers, no lives.",
@@ -83,7 +320,7 @@
 		"slug": "wrapped-love-stories",
 		"tagline": "Your chat, told back as a love story.",
 		"description": "Turns a WhatsApp chat between two people into a Wrapped of the relationship, one scene per screen, and a vertical video, all on the phone.",
-		"storeDescription": "Love Wrapped reads a WhatsApp chat export between two people and tells the story back as a Wrapped: the first messages, the first \"I love you\", the longest run of days in a row, the hours and words that are yours. The chat is read on the phone and never uploaded, only the numbers of the story are kept, and there is no account to create. The story can be renamed and reordered, then turned into a 9:16 video with an original soundtrack. No ads, and one optional lifetime Premium through Google Play unlocks every scene and the full 1080p video without the watermark.",
+		"storeDescription": "Love Wrapped reads a WhatsApp chat export between two people and tells the story back as a Wrapped: the first messages, the first \"I love you\", the longest run of days in a row, the hours and words that are yours. The chat is read on the phone and never uploaded, only the numbers of the story are kept, and there is no account to create. The story can be renamed and reordered, then turned into a 9:16 video with an original soundtrack. The free video is made after a rewarded ad, and one optional lifetime Premium unlocks every scene and the full 1080p video without the watermark.",
 		"category": "Lifestyle",
 		"icon": "💞",
 		"accentColor": "#FF3D7F",
@@ -127,6 +364,7 @@
 			"video"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.wrapped_love&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862950?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/wrapped-love-stories/icon.webp",
 		"screenshots": [
 			{
@@ -158,6 +396,11 @@
 				"src": "/images/apps/wrapped-love-stories/en/screenshot-6.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/wrapped-love-stories/en/screenshot-7.webp",
+				"width": 720,
+				"height": 1280
 			}
 		]
 	},
@@ -165,8 +408,8 @@
 		"name": "Poker Trainer",
 		"slug": "poker-trainer",
 		"tagline": "Texas Hold'em, one short lesson at a time.",
-		"description": "No Limit Hold'em lessons for beginners: 58 lessons in 13 phases, over 400 exercises and an explanation after every answer. No real money.",
-		"storeDescription": "Poker Trainer teaches No Limit Texas Hold'em in lessons of three to five minutes, from hand rankings to push or fold in tournaments. Each exercise is one decision, followed by a short explanation with the cards that matter lit up. The 58 lessons in 13 phases are bundled in the app, work offline and come in English and Portuguese. There is no real money and chips are never sold. Every lesson is free, there are no ads, and one optional purchase removes the wait for lives.",
+		"description": "No Limit Hold'em lessons for beginners: 63 lessons in 13 phases, over 400 exercises and an explanation after every answer. No real money.",
+		"storeDescription": "Poker Trainer teaches No Limit Texas Hold'em in lessons of three to five minutes, from hand rankings to push or fold in tournaments. Each exercise is one decision, followed by a short explanation with the cards that matter lit up. The 63 lessons in 13 phases are bundled in the app, work offline and come in English and Portuguese. There is no real money and chips are never sold. Every lesson is free, with an optional video that gives one more life. Pro, a yearly subscription or a one-time purchase, brings unlimited lives, free hints and no videos.",
 		"category": "Education",
 		"icon": "🃏",
 		"accentColor": "#00A857",
@@ -174,7 +417,7 @@
 			{
 				"icon": "🗺️",
 				"title": "13 phases",
-				"description": "58 lessons from the Kitchen Table to the Final Table. Each phase ends with a challenge that mixes everything it taught."
+				"description": "63 lessons from the Kitchen Table to the Final Table. Each phase ends with a challenge that mixes everything it taught."
 			},
 			{
 				"icon": "🃏",
@@ -199,7 +442,7 @@
 		],
 		"buildStory": {
 			"problem": "Poker study material is long, dense and far from the table. A beginner who knows some rules and plays by feel tends to give up before the concepts stick.",
-			"solution": "A Flutter app shaped like a language app: short lessons, one decision per exercise, a path of phases that unlock in order. The content is bundled JSON in English and Portuguese, progress stays on the phone, and the only network use is Firebase Analytics, a Google Play Games leaderboard and the purchase, none of which blocks the app.",
+			"solution": "A Flutter app shaped like a language app: short lessons, one decision per exercise, a path of phases that unlock in order. The content is bundled JSON in English and Portuguese, progress stays on the phone, and the network is only used for analytics, the leaderboard, the optional video and the purchase, none of which blocks the app.",
 			"learned": "Authored answers cannot be trusted. A Node validator with its own hand evaluator scores every hand-based answer and checks that both languages match exercise by exercise, and a Dart port of it decides which cards light up after an answer. Keeping chips off sale was deliberate: chips sold for money in a poker app read as simulated gambling."
 		},
 		"tags": [
@@ -210,6 +453,7 @@
 			"offline"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.poker_trainer&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862444?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/poker-trainer/icon.webp",
 		"screenshots": [
 			{
@@ -241,6 +485,11 @@
 				"src": "/images/apps/poker-trainer/en/screenshot-6.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/poker-trainer/en/screenshot-7.webp",
+				"width": 720,
+				"height": 1280
 			}
 		]
 	},
@@ -249,7 +498,7 @@
 		"slug": "scoreboard",
 		"tagline": "The score, readable from across the court.",
 		"description": "Scoreboard for two teams, Blue and Red, with +1, +5 or tennis scoring, sets or a timed clock, exact undo and the score on your watch.",
-		"storeDescription": "Scoreboard keeps the score of a match between two teams, Blue and Red. Instead of a list of sports, the first launch asks how you play: +1, +5 or tennis scoring, sets or a timed match with a clock, a deciding set, a golden point and team rotation. Tap a side to score, undo the exact last change, swap sides, hear the score out loud and add points from a watch or the lock screen. It works offline, with no account, no ads and nothing to buy.",
+		"storeDescription": "Scoreboard keeps the score of a match between two teams, Blue and Red. Instead of a list of sports, the first launch asks how you play: +1, +5 or tennis scoring, sets or a timed match with a clock, a deciding set, a golden point and team rotation. Tap a side to score, undo the exact last change, swap sides, hear the score out loud and add points from a watch or the lock screen. It works offline, with no account and no ads. Whoever wants to support the app can make a contribution, which unlocks nothing.",
 		"category": "Sports",
 		"icon": "🏐",
 		"accentColor": "#0462D3",
@@ -282,7 +531,7 @@
 		],
 		"buildStory": {
 			"problem": "Our pickup volleyball has its own rules, like a deciding set to 15 and a winner who leaves after a few wins in a row. A scoreboard built around a list of sports cannot describe a game like that.",
-			"solution": "A Flutter app for Android and iOS where a match is described by the answers to a short onboarding instead of a sport. The score is never stored: a match is its rules plus a list of events, and a pure engine replays them into the current score. No backend, no login, only Firebase Analytics.",
+			"solution": "A Flutter app for Android and iOS where a match is described by the answers to a short onboarding instead of a sport. The score is never stored: a match is its rules plus a list of events, and a pure engine replays them into the current score. No backend of its own and no login.",
 			"learned": "Storing events instead of the score made undo exact, since it only drops the last event, and it lets a match survive the app being killed. The fiddly part was the watch: Android drops bursts of notification updates, so the silent media session that reaches Wear OS coalesces them every 250 ms."
 		},
 		"tags": [
@@ -293,6 +542,7 @@
 			"event-sourcing"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.scoreboard&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852862637?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/scoreboard/icon.webp",
 		"screenshots": [
 			{
@@ -331,8 +581,8 @@
 		"name": "Tomely",
 		"slug": "tomely",
 		"tagline": "Never miss a dose.",
-		"description": "Medication reminder that rings on time, even offline, keeps a dose history and warns you before a medication runs out.",
-		"storeDescription": "Add a medication once and Tomely rings at every dose. Confirm or postpone straight from the notification, follow your day split into morning, afternoon and evening, and see a history of everything you took. It counts your pills and warns you before they run out. No ads, no subscription.",
+		"description": "A pill alarm that rings even on silent and waits for your answer, with 180 days of dose history and a warning before a medication runs out.",
+		"storeDescription": "Add a medication once and Tomely rings at every dose. Confirm or postpone straight from the notification, follow your day split into morning, afternoon and evening, and see a history of everything you took. It counts your pills and warns you before they run out. There are no ads and no account is needed. The alarm, unlimited medications, the pill count and 180 days of history are free, and an optional subscription adds the month review and a PDF report for your doctor. Tomely is not a medical device: always follow your doctor or pharmacist.",
 		"category": "Medical",
 		"icon": "💊",
 		"accentColor": "#14B8A6",
@@ -350,7 +600,7 @@
 			{
 				"icon": "📊",
 				"title": "History and streaks",
-				"description": "Every dose logged with the time you took it, a 7-day adherence chart and a streak of days without a missed dose."
+				"description": "Every dose logged with the time you took it, up to 180 days back, your week as a percentage and a streak of days without a missed dose."
 			},
 			{
 				"icon": "📦",
@@ -360,7 +610,7 @@
 		],
 		"buildStory": {
 			"problem": "Medication reminders are most useful to people who struggle with small text and busy screens, and most apps in the Brazilian market are built for people who already live on their phones.",
-			"solution": "A Flutter app designed for adults from 25 to 60+, with large touch targets and text, reminders scheduled on the device with exact alarms, and data synced to a Firebase account so it survives a new phone.",
+			"solution": "A Flutter app designed for adults from 25 to 60+, with large touch targets and text, reminders scheduled on the device, and an optional account that keeps the data when the phone changes.",
 			"learned": "Health data changes every decision. The account ID never reaches Analytics or Crashlytics, logs are scrubbed before they leave the phone, and deleting the account erases everything from inside the app."
 		},
 		"tags": [
@@ -396,16 +646,22 @@
 				"src": "/images/apps/tomely/en/screenshot-5.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/tomely/en/screenshot-6.webp",
+				"width": 720,
+				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.medication_reminder&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852954001?pt=130089374&ct=site&mt=8"
 	},
 	{
 		"name": "FlyControl",
 		"slug": "flycontrol",
 		"tagline": "Your Fly.io apps, in your pocket.",
 		"description": "Unofficial Fly.io client to check apps and machines, read live logs, follow CPU and memory, and restart a machine from your phone.",
-		"storeDescription": "FlyControl is an unofficial Fly.io client for Android. It shows whether your apps and machines are running and lets you act on them from your phone: start, stop or restart a machine, follow its logs and read its CPU, memory, network and disk charts. It signs in with a Fly.io organization token that stays in encrypted storage on the device and is sent only to the Fly.io API. Not affiliated with Fly.io.",
+		"storeDescription": "FlyControl is an unofficial Fly.io client for Android and iPhone. It shows whether your apps and machines are running and lets you act on them from your phone: start, stop or restart a machine, follow its logs and read its CPU, memory, network and disk charts. It signs in with a Fly.io organization token that stays in encrypted storage on the device and is sent only to the Fly.io API. Not affiliated with Fly.io.",
 		"category": "Tools",
 		"icon": "🎈",
 		"accentColor": "#7C3AED",
@@ -449,6 +705,7 @@
 			"ios"
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.fly_control&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852861650?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/flycontrol/icon.webp",
 		"screenshots": [
 			{
@@ -478,21 +735,22 @@
 		"slug": "cam-covers",
 		"tagline": "Make your photos look like real music album covers.",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.camcovers.cam_covers&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Turns a photo into a music player screen with your own song title and artist, ready to share.",
-		"storeDescription": "CAM Covers turns your photos into music album covers inspired by real music players, from a grunge rock album to a dreamy lo-fi single. Pick a player style, drop in a photo, type the song title and artist, and share the result on Instagram, WhatsApp, Facebook or TikTok. Everything is rendered on your phone, with no account.",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953734?pt=130089374&ct=site&mt=8",
+		"description": "An album cover maker: put your photo on the now playing screen of a music player, with your song and artist, in 12 styles ready for stories.",
+		"storeDescription": "CAM Covers is an album cover maker that puts your photo on the now playing screen of a music player. Pick a photo, choose one of 12 styles, type the song title and the artist, and save a 1080 x 1920 image, the size of a story. The cover is drawn on your phone, the photo is never uploaded and there is no account. It is free with ads and a small mark on each cover, and one single payment removes both for good.",
 		"category": "Photography",
 		"icon": "🎵",
 		"accentColor": "#EC4899",
 		"features": [
 			{
 				"icon": "🎨",
-				"title": "Six player styles",
-				"description": "Green, Red, Minimalist, Blur, Anime and Metal, each inspired by a real music player."
+				"title": "12 player styles",
+				"description": "Classic player screens such as Green, Minimalist and Blur, plus Vinyl, Cassette, Lock Screen, Lyrics, Pocket and Sticker."
 			},
 			{
 				"icon": "✏️",
 				"title": "Your text, your colours",
-				"description": "Edit the song title, the artist and the extra line, and change the player colour."
+				"description": "Edit the song title, the artist and the extra line, and pick the player colour from 13 swatches."
 			},
 			{
 				"icon": "📷",
@@ -550,8 +808,9 @@
 		"slug": "direcao-facil",
 		"tagline": "Pass your CNH exam. 5 minutes a day.",
 		"url": "https://play.google.com/store/apps/details?id=com.direcaofacil&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Gamified app to help Brazilians pass the CNH theory exam with short lessons and DETRAN-style quizzes.",
-		"storeDescription": "Direção Fácil is the complete app for passing the theory test of the Brazilian driver's license (CNH) and actually learning traffic law. Study by topic in learning trails, practise with DETRAN-style questions based on the traffic code, and see which topics still cost you points. The real test has 30 multiple-choice questions and you pass with 21. Not affiliated with DETRAN, SENATRAN or any government agency.",
+		"appStoreUrl": "https://apps.apple.com/app/id6852836853?pt=130089374&ct=site&mt=8",
+		"description": "Practice for the Brazilian driver's license theory test (CNH): over 400 explained questions, road signs, short lessons and a review of your mistakes.",
+		"storeDescription": "Direção Fácil is a study app, in Portuguese, for the theory test of the Brazilian driver's license (CNH). It has more than 400 questions written from the traffic code, the Contran resolutions and the Brazilian road sign manual, each with its explanation and legal basis. The mock test follows the real one: 30 questions, 60 minutes and 20 right answers to pass. Lessons and the review of mistakes are free, with one mock test included, and Premium, bought once or by monthly subscription, brings unlimited lives and mock tests. It is an independent app, not affiliated with the government, Senatran, Contran or any Detran, and it does not guarantee a pass.",
 		"category": "Education",
 		"icon": "🚗",
 		"accentColor": "#F59E0B",
@@ -559,27 +818,27 @@
 			{
 				"icon": "📝",
 				"title": "DETRAN-style practice",
-				"description": "Questions based on the Brazilian Traffic Code (CTB), in the format of the official test. Take as many as you want."
+				"description": "30 questions mixed by the weight of each topic, a 60-minute clock and every mistake explained at the end. The first one is free."
 			},
 			{
 				"icon": "📚",
 				"title": "Themed trails",
-				"description": "Legislation, road signs, defensive driving, first aid, basic mechanics, and infractions and penalties, in an order that builds on itself."
+				"description": "Road signs, infractions and penalties, first aid, defensive driving and right of way, and mechanics and the environment, in short lessons."
 			},
 			{
 				"icon": "📊",
-				"title": "Performance tracking",
-				"description": "Your progress in each topic, so you know where to focus before a weak area costs you points on the test."
+				"title": "Mistakes come back",
+				"description": "A question you miss returns after one, three and seven days, until you get it right three times in a row."
 			},
 			{
 				"icon": "🏆",
-				"title": "Gamified progress",
-				"description": "XP, levels, streaks, daily quests and achievements, plus a weekly heat map of your study days."
+				"title": "Exam day and readiness",
+				"description": "Mark the day of the exam to see how many days are left and how ready you are, an estimate from your lessons, mock tests and reviews."
 			},
 			{
 				"icon": "❤️",
 				"title": "Lives",
-				"description": "Up to five lives that refill over time. Watch an ad for one more, or go Premium for unlimited lives."
+				"description": "Seven lives that refill over time. Watch an ad for one more, or go Premium for unlimited lives."
 			}
 		],
 		"buildStory": {
@@ -621,6 +880,21 @@
 				"src": "/images/apps/direcao-facil/screenshot-5.webp",
 				"width": 720,
 				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-6.webp",
+				"width": 720,
+				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-7.webp",
+				"width": 720,
+				"height": 1280
+			},
+			{
+				"src": "/images/apps/direcao-facil/screenshot-8.webp",
+				"width": 720,
+				"height": 1280
 			}
 		]
 	},
@@ -629,8 +903,9 @@
 		"slug": "idle-elevator",
 		"tagline": "How high can your elevator go?",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.idle_elevator&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852884319?pt=130089374&ct=site&mt=8",
 		"description": "Idle clicker game where you manage an elevator that never stops climbing. Upgrade attributes, collect coins, and unlock prestige bonuses.",
-		"storeDescription": "Idle Elevator is an idle clicker game where you manage an elevator that climbs endlessly. Tap to earn extra coins while the elevator rises automatically, pick up passengers for a 3x income bonus, chain combos to multiply earnings, and hit BOOST to accelerate the elevator by 5x. Invest in Speed, Capacity and Profit upgrades, buying in bulk with 10x, 100x or MAX. Reach enough floors to unlock prestige and restart with permanent income bonuses. Your elevator keeps earning offline for up to 4 hours.",
+		"storeDescription": "Idle Elevator is an idle clicker game where you manage an elevator that climbs endlessly. Tap to earn extra coins while the elevator rises automatically, pick up passengers for a 3x income bonus, chain combos to multiply earnings, and hit BOOST to climb twice as fast. Invest in Speed, Capacity and Profit upgrades, buying in bulk with 10x, 100x or MAX. Beat your highest floor and prestige to earn stars, which add income and speed for good. Your elevator keeps earning offline for up to 8 hours. Free, with optional rewarded videos, an ad after some prestiges, coin packs and one lifetime Premium that removes the ads.",
 		"category": "Games",
 		"icon": "🛗",
 		"accentColor": "#6366F1",
@@ -643,7 +918,7 @@
 			{
 				"icon": "⚡",
 				"title": "Combos & Boost",
-				"description": "Chain combos to multiply your earnings and activate BOOST to accelerate the elevator by 5x."
+				"description": "Chain combos to multiply your earnings and activate BOOST to climb twice as fast."
 			},
 			{
 				"icon": "📈",
@@ -653,12 +928,12 @@
 			{
 				"icon": "🏆",
 				"title": "Prestige System",
-				"description": "Reach enough floors to unlock prestige and restart with permanent income bonuses that compound run after run."
+				"description": "Beat your highest floor and prestige to earn stars. Every star adds income and speed for good, so each run reaches the old record faster."
 			},
 			{
 				"icon": "💤",
 				"title": "Offline Earnings",
-				"description": "Your elevator keeps working for up to 4 hours while the app is closed. Collect the coins when you return, and double them."
+				"description": "Your elevator keeps working for up to 8 hours while the app is closed. Collect the coins when you return, and double them."
 			}
 		],
 		"buildStory": {
@@ -707,8 +982,8 @@
 		"slug": "the-slime-dungeon",
 		"tagline": "Surrounded by adorable danger. How long can you last?",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.the_slime_dungeon&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "Survive in a dungeon full of slimes! You are stuck with adorable creatures. How long can you survive?",
-		"storeDescription": "You wake up trapped in a dungeon filled with slimes: cute, relentless and closing in. Move with the joystick, aim your fireballs and keep an eye on your stamina. Open chests for potions, survive the growing waves and put your score on the Google Play Games leaderboard. Built with Flutter and the Bonfire game engine.",
+		"description": "A pixel art survival game: a knight against waves of slimes in a dungeon, with fireballs, a sword, upgrades to pick and a leaderboard.",
+		"storeDescription": "You wake up trapped in a dungeon filled with slimes: cute, relentless and closing in. Move with the joystick, aim your fireballs, let the sword hit whatever gets close and keep an eye on your stamina. Every few slimes you level up and pick an upgrade that lasts the run. Open chests for potions, survive the growing waves and put your score on the Google Play Games leaderboard. Free with ads, and one lifetime Premium removes them and gives the extra life without a video. Built with Flutter and the Bonfire game engine.",
 		"category": "Games",
 		"icon": "🟢",
 		"accentColor": "#10B981",
@@ -716,12 +991,12 @@
 			{
 				"icon": "🎮",
 				"title": "Survival Gameplay",
-				"description": "Waves of slimes that keep growing. Big slimes are worth 5 points, small ones 3. Stay alive as long as you can."
+				"description": "Waves that keep growing. Small slimes are worth 3 points, orange ones that spit goo 4 and big ones 5. Stay alive as long as you can."
 			},
 			{
 				"icon": "🔥",
-				"title": "Fireballs and stamina",
-				"description": "Aim with the joystick and fire, but every shot costs stamina."
+				"title": "Fireballs, sword and upgrades",
+				"description": "Tap to aim at the nearest slime or drag to aim yourself. Each level offers three upgrades, such as multi shot, armor or boots."
 			},
 			{
 				"icon": "🧪",
@@ -780,16 +1055,16 @@
 		"slug": "virtual-pocket-air-conditioning",
 		"tagline": "An air conditioner hum, in your pocket.",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.apps.virtual_pocket_air_conditioning&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
-		"description": "A virtual air conditioner in your pocket: one button, a wind animation and the continuous hum of an AC unit.",
-		"storeDescription": "Virtual Pocket Air Conditioning turns your phone into a pretend air conditioner. Press the power button and the hum of an AC unit fades in, with cool air waves on screen. It does not cool anything, but plenty of people sleep better with that sound in the background. Built as a fun project to study animations in Flutter.",
+		"description": "A pretend air conditioner that cools nothing: three units, each with its own hum, a sleep timer and sound that keeps playing in the background.",
+		"storeDescription": "Virtual Pocket Air Conditioning turns your phone into a pretend air conditioner. Press the button, the unit lights up, cold air crosses the screen and the hum plays until you turn it off. It does not cool anything, but plenty of people fall asleep with that sound. Swipe to pick a split, an old window unit or a quieter portable one, and set the sleep timer to turn it off after 15 minutes to 2 hours. No ads, no purchases and no account.",
 		"category": "Health & Fitness",
 		"icon": "❄️",
 		"accentColor": "#3B82F6",
 		"features": [
 			{
 				"icon": "🎵",
-				"title": "AC sound",
-				"description": "A looped air conditioner hum that fades in when you turn it on and fades out when you turn it off."
+				"title": "Three units",
+				"description": "The classic split, a deep and rattly window unit, and a soft portable one for sleeping."
 			},
 			{
 				"icon": "🌬️",
@@ -798,13 +1073,13 @@
 			},
 			{
 				"icon": "🔘",
-				"title": "One button",
-				"description": "Power on, power off. Nothing else to configure."
+				"title": "Sleep timer",
+				"description": "From 15 minutes to 2 hours, fading out like a real unit. The sound keeps playing in the background."
 			},
 			{
 				"icon": "🔒",
-				"title": "Nothing collected",
-				"description": "No ads, no account, no internet access. The only permission keeps the sound playing."
+				"title": "Nothing to pay",
+				"description": "No ads, no purchases and no account."
 			}
 		],
 		"buildStory": {
@@ -848,7 +1123,7 @@
 		"slug": "ciclogravura",
 		"tagline": "Sand art inside a glass bottle.",
 		"description": "A game based on the Brazilian sand bottle craft: pour colored sand, tilt the phone and shape landscapes against the glass, grain by grain.",
-		"storeDescription": "Ciclogravura is a portrait game based on a craft from the Brazilian Northeast: drawing landscapes inside a glass bottle with colored sand. Pour sand through a straw, tilt the phone to make the layers slide, push them with a skewer, take some out with a spoon and set small items inside. Free mode has no goal and no score, and the campaign asks you to recreate a reference landscape and grades your bottle in stars. Some bottles and items open after a rewarded video you choose to watch, and one optional lifetime Premium through Google Play opens all of them, skips the videos and removes the watermark from shared pictures.",
+		"storeDescription": "Ciclogravura is a portrait game based on a craft from the Brazilian Northeast: drawing landscapes inside a glass bottle with colored sand. Pour sand through a straw, tilt the phone to make the layers slide, push them with a skewer, take some out with a spoon and set small items inside. Free mode has no goal and no score, and the campaign asks you to recreate a reference landscape and grades your bottle in stars. Some bottles and items open after a rewarded video you choose to watch, and one optional lifetime Premium opens all of them, skips the videos and removes the watermark from shared pictures.",
 		"category": "Games",
 		"icon": "🏜️",
 		"accentColor": "#E8762D",
@@ -924,7 +1199,8 @@
 				"height": 1280
 			}
 		],
-		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ciclogravura&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883222?pt=130089374&ct=site&mt=8"
 	},
 	{
 		"name": "Mini Cenários",
@@ -976,6 +1252,7 @@
 		],
 		"iconImage": "/images/apps/mini-cenarios/icon.webp",
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.mini_scene&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852883182?pt=130089374&ct=site&mt=8",
 		"screenshots": [
 			{
 				"src": "/images/apps/mini-cenarios/en/screenshot-1.webp",
@@ -1052,6 +1329,7 @@
 			"roguelike",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.desertrun&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
 		"iconImage": "/images/apps/desert-run/icon.webp",
 		"screenshots": [
 			{
@@ -1128,6 +1406,8 @@
 			"strategy",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.deadline&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953770?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/deadline/icon.webp",
 		"screenshots": [
 			{
@@ -1216,6 +1496,8 @@
 			"brazil",
 			"android"
 		],
+		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.ver_o_guia_belem&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial",
+		"appStoreUrl": "https://apps.apple.com/app/id6852953565?pt=130089374&ct=site&mt=8",
 		"iconImage": "/images/apps/ver-o-guia-belem/icon.webp",
 		"screenshots": [
 			{
@@ -1331,7 +1613,7 @@
 		"name": "Emoji Memory Jetpack",
 		"slug": "emoji-memory-jetpack",
 		"tagline": "Train your brain. Match your emojis.",
-		"description": "Match similar emojis. Memory game open-source, built with Android Jetpack Compose.",
+		"description": "An open source memory game: flip the cards and find the six matching emoji pairs. Built in Kotlin with Jetpack Compose.",
 		"storeDescription": "A colourful memory card game built entirely with Jetpack Compose. Flip cards, find the six matching emoji pairs and play again. The cards flip in 3D and shine as you tilt the phone. Back on Google Play since September 2026, and the source code is on GitHub.",
 		"category": "Games",
 		"icon": "🧠",
@@ -1394,49 +1676,5 @@
 			}
 		],
 		"url": "https://play.google.com/store/apps/details?id=com.tiagodanin.games.emoji_memory_jetpack&referrer=utm_source%3Dsite%26utm_medium%3Dwebsite%26utm_campaign%3Dsocial"
-	},
-	{
-		"name": "Petmob",
-		"slug": "petmob",
-		"tagline": "Find the best care for your pet.",
-		"description": "Find the best pet care provider near you, or register as a service provider and earn extra income.",
-		"storeDescription": "Petmob connects pet owners with service providers in their area: grooming, vet visits, boarding, walks and more. Love animals? Register as a provider and start earning on your own schedule.",
-		"category": "Lifestyle",
-		"icon": "🐾",
-		"accentColor": "#8B5CF6",
-		"features": [
-			{
-				"icon": "🔍",
-				"title": "Find Providers",
-				"description": "Search for pet services near you: grooming, vet, boarding, walks and more."
-			},
-			{
-				"icon": "💰",
-				"title": "Earn Extra Income",
-				"description": "Register as a provider and start serving pets in your area on your own schedule."
-			},
-			{
-				"icon": "⭐",
-				"title": "Verified Reviews",
-				"description": "Choose providers based on real reviews from other pet owners in your area."
-			},
-			{
-				"icon": "📅",
-				"title": "Easy Scheduling",
-				"description": "Book services directly in the app with instant confirmation."
-			}
-		],
-		"buildStory": {
-			"problem": "Finding a reliable pet caregiver is hard. Most recommendations still happen by word of mouth.",
-			"solution": "A pet services marketplace connecting owners and providers with ratings, scheduling, and integrated payments.",
-			"learned": "The biggest challenge in local services marketplaces is the bootstrap problem: the app only has value when there's density on both sides."
-		},
-		"tags": [
-			"pets",
-			"marketplace",
-			"services",
-			"android",
-			"brazil"
-		]
 	}
 ]
