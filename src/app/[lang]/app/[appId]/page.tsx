@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AppIcon } from "@/components/ui/AppIcon";
+import { StoreLinks } from "@/components/ui/StoreLinks";
 import { AppScreenshots } from "@/components/sections/AppScreenshots";
 import { CallToAction } from "@/components/sections/CallToAction";
 import { getCallToActionData } from "@/lib/sections";
@@ -192,12 +193,13 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
                 {app.url ? (
-                  <Button size="lg" asChild style={{ backgroundColor: app.accentColor, color: "#fff" }}>
-                    <a href={app.url} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-5 w-5 mr-2" />
-                      <Trans>Download on Google Play</Trans>
-                    </a>
-                  </Button>
+                  <StoreLinks
+                    playUrl={app.url}
+                    appStoreUrl={app.appStoreUrl}
+                    playLabel={t(i18n)`Download on Google Play`}
+                    appStoreLabel={t(i18n)`Download on the App Store`}
+                    accentColor={app.accentColor}
+                  />
                 ) : wasRemoved(app) ? (
                   <Button size="lg" disabled variant="secondary">
                     <Trans>No longer on Google Play</Trans>
@@ -205,14 +207,6 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
                 ) : (
                   <Button size="lg" disabled variant="secondary">
                     <Trans>Coming Soon to Google Play</Trans>
-                  </Button>
-                )}
-                {app.appStoreUrl && (
-                  <Button size="lg" variant="outline" asChild>
-                    <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-5 w-5 mr-2" />
-                      <Trans>Download on the App Store</Trans>
-                    </a>
                   </Button>
                 )}
               </div>
@@ -337,21 +331,14 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
             />
             <h2 className="text-3xl md:text-4xl font-bold">{app.tagline}</h2>
             <p className="text-xl text-muted-foreground">{app.description}</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button size="lg" asChild style={{ backgroundColor: app.accentColor, color: "#fff" }}>
-                <a href={app.url} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="h-5 w-5 mr-2" />
-                  <Trans>Get it free on Google Play</Trans>
-                </a>
-              </Button>
-              {app.appStoreUrl && (
-                <Button size="lg" variant="outline" asChild>
-                  <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="h-5 w-5 mr-2" />
-                    <Trans>Get it free on the App Store</Trans>
-                  </a>
-                </Button>
-              )}
+            <div className="flex justify-center">
+              <StoreLinks
+                playUrl={app.url}
+                appStoreUrl={app.appStoreUrl}
+                playLabel={t(i18n)`Get it free on Google Play`}
+                appStoreLabel={t(i18n)`Get it free on the App Store`}
+                accentColor={app.accentColor}
+              />
             </div>
           </div>
         </section>

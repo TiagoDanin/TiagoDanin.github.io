@@ -34,6 +34,14 @@ const KEY_EVENTS_SCRIPT = `document.addEventListener("click", function (event) {
 });`;
 
 /**
+ * Which store the visitor's device buys from, on `<html data-store>`, so the
+ * highlighted store button is right from the first paint. Only WebKit names
+ * Apple as its vendor: Safari on a Mac, and every browser on iPhone and iPad.
+ * Everything else, Chrome on a Mac included, keeps Google Play first.
+ */
+const DEVICE_STORE_SCRIPT = `if (/^Apple/.test(navigator.vendor)) document.documentElement.dataset.store = "apple";`;
+
+/**
  * Root layout for every locale.
  *
  * There is no `app/layout.tsx`: this file and `(legacy)/layout.tsx` are two
@@ -140,8 +148,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   };
 
   return (
-    <html lang={HTML_LANG[locale]}>
+    // The script below sets data-store before React hydrates.
+    <html lang={HTML_LANG[locale]} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: DEVICE_STORE_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}

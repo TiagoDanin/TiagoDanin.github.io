@@ -154,8 +154,8 @@ export default async function AppsPage({ params }: PageProps<'/[lang]/apps'>) {
                       </Link>
                     </Button>
                     {app.url && (
-                      <Button variant="outline" className="flex-1" asChild>
-                        <a href={app.url} target="_blank" rel="noopener noreferrer">
+                      <Button variant="outline" className="flex-1 in-[[data-store=apple]]:order-1" asChild>
+                        <a href={app.url}target="_blank" rel="noopener noreferrer">
                           Google Play <ExternalLink className="h-4 w-4 ml-2" />
                         </a>
                       </Button>
