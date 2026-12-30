@@ -325,6 +325,209 @@ export interface GoogleplayEntry {
   }>;
 }
 
+/** Data shape for the "landingpage" collection. */
+export interface LandingpageEntry {
+  name: string;
+  headline: string;
+  headlinePlate: string;
+  lead: string;
+  playLabel: string;
+  appStoreLabel: string;
+  quiz: {
+    title: string;
+    progress: string;
+    right: string;
+    wrong: string;
+    answerLabel: string;
+    next: string;
+    finish: string;
+    again: string;
+    score: string;
+    scoreText: string;
+    questions: Array<{
+      sign: string;
+      signAlt: string;
+      title: string;
+      options: Array<"Reduzir a velocidade e passar sem parar se não houver pedestres." | "Parar totalmente e seguir só quando houver segurança." | "Parar somente se houver veículos vindo pela via transversal." | "Não entrar por esse acesso e buscar outro caminho permitido." | "Entrar com o pisca-alerta ligado para avisar os outros." | "Entrar se não houver veículo vindo no sentido contrário." | "Frear forte só quando as rodas estiverem sobre a saliência." | "Desviar pelo acostamento para não passar pela lombada." | "Reduzir antes de chegar e passar devagar." | "Slow down and pass without stopping if there are no pedestrians." | "Stop completely and go only when it is safe." | "Stop only if a vehicle is coming on the other road." | "Do not enter there and find another way." | "Enter with the hazard lights on." | "Enter if no vehicle is coming." | "Brake hard once the wheels are on the bump." | "Go around it on the shoulder." | "Slow down before you get there and pass slowly.">;
+      answer: number;
+      why: string;
+    }>;
+  };
+  exam: {
+    title: string;
+    text: string;
+    signs: Array<{
+      number: string;
+      label: string;
+    }>;
+    source: string;
+  };
+  road: Array<{
+    image: string;
+    plate: string;
+    text: string;
+    alt: string;
+  }>;
+  plans: {
+    title: string;
+    free: {
+      title: string;
+      items: Array<"Todas as lições e temas" | "A revisão dos seus erros" | "Sete vidas que voltam com o tempo" | "Um simulado" | "Every lesson and topic" | "The review of your mistakes" | "Seven lives that come back over time" | "One mock test" | "Um produto da sua rotina" | "O score da pele" | "Avisos de conflito e de reação" | "One product of your routine" | "The skin score" | "Warnings about clashes and reactions">;
+    };
+    premium: {
+      title: string;
+      items: Array<"Vidas ilimitadas" | "Simulados sem limite" | "Simulado por tema" | "Unlimited lives" | "Unlimited mock tests" | "Mock tests by topic">;
+      note: string;
+    };
+    paid: {
+      title: string;
+      items: Array<"A rotina completa" | "O coach com IA" | "Seu rosto em 3D e a comparação de fotos" | "O scanner de produtos" | "The complete routine" | "The AI coach" | "Your face in 3D and the photo comparison" | "The product scanner">;
+      note: string;
+    };
+  };
+  sources: {
+    title: string;
+    text: string;
+    links: Array<{
+      label: string;
+      url: HttpUrl;
+    }>;
+  };
+  closing: {
+    title: string;
+    plate: string;
+    mark: string;
+    script: string;
+  };
+  policy: string;
+  allApps: string;
+  headlineMark: string;
+  clash: {
+    title: string;
+    titleMark: string;
+    text: string;
+    empty: string;
+    tonight: string;
+    nightA: string;
+    nightB: string;
+    again: string;
+    products: Array<{
+      id: string;
+      name: string;
+    }>;
+    pairs: Array<{
+      ids: Array<"acid" | "retinol" | "benzoyl" | "moisturizer">;
+      ok: boolean;
+      title: string;
+      text: string;
+      fix: string;
+    }>;
+    note: string;
+  };
+  routine: {
+    title: string;
+    text: string;
+    steps: Array<{
+      image: string;
+      name: string;
+    }>;
+  };
+  screens: Array<{
+    image: string;
+    title: string;
+    mark: string;
+    text: string;
+    alt: string;
+  }>;
+  screensNote: string;
+  care: {
+    title: string;
+    items: Array<"Para quem tem 14 anos ou mais, com uma conta." | "Para menores de 18, não há número de score nem chat com IA, e nenhuma foto é enviada ao nosso servidor." | "Você apaga tudo quando quiser." | "O Skinda dá orientações cosméticas. Ele não é um dispositivo médico e não diagnostica, trata, cura nem previne nenhuma condição: consulte um profissional de saúde para orientação médica." | "For people aged 14 and older, with an account." | "Under 18 there is no score number, no AI chat, and no photo is sent to our server." | "You can delete everything whenever you want." | "Skinda gives cosmetic guidance. It is not a medical device and does not diagnose, treat, cure or prevent any condition: consult a health professional for medical advice.">;
+  };
+  player: {
+    label: string;
+    previous: string;
+    next: string;
+    pause: string;
+    play: string;
+    note: string;
+  };
+  scenes: {
+    start: {
+      title: string;
+      time: string;
+      date: string;
+      messages: Array<{
+        from: string;
+        text: string;
+      }>;
+    };
+    messages: {
+      title: string;
+      number: string;
+      unit: string;
+      note: string;
+    };
+    hour: {
+      title: string;
+      number: string;
+      note: string;
+    };
+    love: {
+      title: string;
+      number: string;
+      unit: string;
+      note: string;
+    };
+    laughs: {
+      title: string;
+      number: string;
+      unit: string;
+      sound: string;
+    };
+    streak: {
+      title: string;
+      number: string;
+      note: string;
+    };
+  };
+  privacy: {
+    title: string;
+    text: string;
+    bubbles: Array<"bom dia meu amor" | "chegou bem em casa?" | "te amo" | "kkkkkkk para" | "boa noite ❤️" | "good morning my love" | "did you get home ok?" | "I love you" | "hahahaha stop" | "good night ❤️">;
+    results: Array<{
+      number: string;
+      label: string;
+    }>;
+  };
+  never: {
+    title: string;
+    items: Array<"quem manda mais mensagem" | "quem responde mais rápido" | "quem pede desculpa" | "aquele dia ruim" | "who texts more" | "who replies faster" | "who says sorry" | "that one bad day">;
+    text: string;
+  };
+  steps: {
+    title: string;
+    items: Array<{
+      title: string;
+      text: string;
+    }>;
+    note: string;
+  };
+  video: {
+    title: string;
+    text: string;
+    alts: Array<"Tela em que as cenas da história mudam de ordem" | "Tela com o vídeo da história pronto" | "Screen where the scenes of the story are reordered" | "Screen with the finished video of the story">;
+    plans: Array<{
+      title: string;
+      text: string;
+    }>;
+  };
+  legal: {
+    policy: string;
+    notice: string;
+  };
+}
+
 /** Data shape for the "legal" collection. */
 export interface LegalEntry {
   title: string;
@@ -585,6 +788,7 @@ declare module 'nextjs-studio' {
     "faq": FaqEntry;
     "github": GithubEntry;
     "googleplay": GoogleplayEntry;
+    "landingpage": LandingpageEntry;
     "legal": LegalEntry;
     "links": LinksEntry;
     "llms": LlmsEntry;
@@ -624,6 +828,7 @@ declare module 'nextjs-studio/server' {
     "faq": FaqEntry;
     "github": GithubEntry;
     "googleplay": GoogleplayEntry;
+    "landingpage": LandingpageEntry;
     "legal": LegalEntry;
     "links": LinksEntry;
     "llms": LlmsEntry;

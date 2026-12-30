@@ -1,0 +1,537 @@
+/* Skinda: white paper, near-black ink and lilac, in a wide Archivo. */
+.page {
+  --ink: #141414;
+  --soft: #5e5e5e;
+  --lilac: #a78bfa;
+  --lilac-text: #5b33b8;
+  --lilac-soft: #f1ecfe;
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.page h2 {
+  font-size: clamp(1.625rem, 3.4vw, 2.625rem);
+}
+
+.page h3 {
+  font-size: 1.125rem;
+}
+
+.page mark {
+  display: inline-block;
+  padding: 0.04em 0.28em 0.08em;
+  border-radius: 0.24em;
+  background: var(--lilac);
+  color: var(--ink);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--lilac-text);
+  outline-offset: 3px;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-top: 7rem;
+  background: var(--lilac);
+}
+
+.heroText {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 700;
+  font-stretch: 125%;
+}
+
+.brand img {
+  border-radius: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(2.125rem, 5.8vw, 4.5rem);
+}
+
+.hero mark {
+  background: #fff;
+}
+
+.lead {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.stores a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 250ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.stores a:active {
+  transform: scale(0.96);
+}
+
+/* The store of the device is filled and comes first (data-store, root layout) */
+.stores a:only-child,
+:global(html:not([data-store="apple"])) .stores a:first-child,
+:global(html[data-store="apple"]) .stores a + a {
+  order: -1;
+  background: var(--ink);
+  color: #fff;
+}
+
+.heroShelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 14px solid #fff;
+}
+
+.heroShelf img {
+  flex: 0 1 auto;
+  width: clamp(5.5rem, 14vw, 12.5rem);
+  height: auto;
+  margin-inline: -0.4vw;
+  margin-bottom: -0.35rem;
+  animation: land 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+/* Do these two clash */
+.dark {
+  padding: 6rem 1.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.clash {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.clashText {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.shelf button {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border: 3px solid transparent;
+  border-radius: 24px;
+  background: #262523;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 200ms, background-color 200ms;
+}
+
+.shelf button:hover {
+  background: #34312e;
+}
+
+.shelf button[aria-pressed="true"] {
+  border-color: var(--lilac);
+  background: #34312e;
+}
+
+.shelf img {
+  width: 5.5rem;
+  height: auto;
+}
+
+.nights {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.nights[data-split] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.nights > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--ink);
+  animation: arrive 450ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+.nights h3 {
+  grid-column: 1 / -1;
+}
+
+.nights[data-split] > div {
+  grid-template-columns: 1fr;
+}
+
+.slotFull,
+.slotEmpty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 13rem;
+  padding: 0.75rem;
+  border-radius: 20px;
+  background: var(--lilac-soft);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.slotFull img {
+  width: 6.5rem;
+  height: auto;
+  animation: land 450ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.slotEmpty {
+  border: 2px dashed #b9b3c9;
+  background: none;
+  color: var(--soft);
+}
+
+.verdict {
+  display: grid;
+  align-content: start;
+  min-height: 8.5rem;
+  margin-top: 0.75rem;
+}
+
+.verdict > div {
+  padding: 1.125rem 1.25rem;
+  border-radius: 20px;
+  background: #fde7e5;
+  color: #5c1009;
+  animation: arrive 350ms ease-out both;
+}
+
+.verdict > div[data-ok] {
+  background: #e4f4ea;
+  color: #0f4d2a;
+}
+
+.verdict strong {
+  font-weight: 700;
+}
+
+.verdict button {
+  min-height: 44px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.clashNote {
+  margin-top: 0.75rem;
+  color: #c9c5bf;
+  font-size: 0.9375rem;
+}
+
+/* The steps of a morning, in order */
+.routine {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 7rem 1.5rem;
+}
+
+.routine > p {
+  max-width: 38rem;
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
+.routine ol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 3rem;
+  counter-reset: step;
+}
+
+.routine li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 1.5rem;
+  counter-increment: step;
+}
+
+.routine li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 6%;
+  color: var(--lilac);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  font-stretch: 125%;
+  line-height: 1;
+}
+
+.routine img {
+  width: min(78%, 11rem);
+  height: auto;
+}
+
+.routine span {
+  width: 100%;
+  padding-top: 0.875rem;
+  border-top: 4px solid var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Screens */
+.screens {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 6rem;
+}
+
+.screens article {
+  display: flex;
+  flex-direction: column;
+  height: 40rem;
+  padding: 2rem 2rem 0;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--lilac-soft);
+}
+
+.screens article:nth-child(2) {
+  background: var(--lilac);
+}
+
+.screens article:nth-child(2) mark {
+  background: #fff;
+}
+
+.screens h2 {
+  font-size: 1.5rem;
+}
+
+.screens article p {
+  margin: 0.75rem 0 1.75rem;
+}
+
+.screens img {
+  width: min(100%, 17rem);
+  height: auto;
+  margin: auto auto 0;
+  margin-top: 0;
+  border: 7px solid var(--ink);
+  border-radius: 38px;
+}
+
+.screensNote {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+/* Free and paid */
+.plans {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 7rem;
+}
+
+.plans ul {
+  margin-top: 0.75rem;
+}
+
+.plans li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.plans p {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
+/* Closing */
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 4rem;
+  padding: 5rem 1.5rem;
+  background: var(--lilac);
+}
+
+.closing mark {
+  background: #fff;
+}
+
+.closing img {
+  width: 10rem;
+  height: auto;
+  animation: float 3.2s ease-in-out infinite;
+}
+
+.care {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.care h2 {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+.care ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.care a {
+  color: var(--lilac-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 56rem) {
+  .clash {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .routine ol {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .screens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .screensNote {
+    grid-column: 1 / -1;
+  }
+
+  .plans {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* One row, so the bottles and the verdict fit on the same screen */
+  .clash {
+    gap: 1.25rem;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.375rem;
+  }
+
+  .shelf button {
+    align-content: start;
+    padding: 0.5rem 0.125rem;
+    border-radius: 16px;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  .shelf img {
+    width: 3.25rem;
+  }
+
+  .slotFull,
+  .slotEmpty {
+    min-height: 10rem;
+  }
+
+  .slotFull img {
+    width: 4.5rem;
+  }
+
+  .heroShelf img:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@keyframes land {
+  from { opacity: 0; transform: translateY(-40px); }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

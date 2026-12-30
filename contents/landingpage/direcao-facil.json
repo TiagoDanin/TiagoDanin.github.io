@@ -1,0 +1,50 @@
+{
+	"name": "Direção Fácil",
+	"headline": "Over 400 questions",
+	"headlinePlate": "for the CNH test",
+	"lead": "Study for the theory test of the Brazilian driver's license in short lessons, with every mistake explained. The app is in Portuguese.",
+	"playLabel": "Get it on Google Play",
+	"appStoreLabel": "Download on the App Store",
+	"quiz": {
+		"title": "Try three real questions",
+		"progress": "Question {n} of {total}",
+		"right": "Correct!",
+		"wrong": "Almost!",
+		"answerLabel": "Right answer:",
+		"next": "Next question",
+		"finish": "See the result",
+		"again": "Try again",
+		"score": "{n} of {total} right",
+		"scoreText": "The app has more than 400, in lessons and mock tests.",
+		"questions": [
+			{ "sign": "r-1", "signAlt": "Octagonal red stop sign", "title": "You are getting close to this sign. What do you do?", "options": ["Slow down and pass without stopping if there are no pedestrians.", "Stop completely and go only when it is safe.", "Stop only if a vehicle is coming on the other road."], "answer": 1, "why": "The R-1 sign requires a full stop before the line, with or without traffic. Just slowing down is a very serious violation (art. 208 of the traffic code)." },
+			{ "sign": "r-3", "signAlt": "Round no entry sign", "title": "It stands at the street you want to enter. What now?", "options": ["Do not enter there and find another way.", "Enter with the hazard lights on.", "Enter if no vehicle is coming."], "answer": 0, "why": "The R-3 sign forbids going that way. Hazard lights or an empty street change nothing: entering is driving on the wrong side, a very serious violation (art. 186, II)." },
+			{ "sign": "a-18", "signAlt": "Yellow diamond sign with a speed bump", "title": "What is the right thing to do as you approach?", "options": ["Brake hard once the wheels are on the bump.", "Go around it on the shoulder.", "Slow down before you get there and pass slowly."], "answer": 2, "why": "The sign warns of a speed bump ahead, and speed has to drop before it. Using the shoulder to avoid it is a very serious violation (art. 193)." }
+		]
+	},
+	"exam": {
+		"title": "The real test, in three signs",
+		"text": "The mock test in the app follows the same rules, with the weight each topic has in the exam.",
+		"signs": [{ "number": "30", "label": "multiple-choice questions" }, { "number": "60", "label": "minutes on the clock" }, { "number": "20", "label": "right answers to pass" }],
+		"source": "Resolução Contran 1.020/2025"
+	},
+	"road": [
+		{ "image": "crossing", "plate": "Who goes first?", "text": "Seven animated crossings to practice right of way: no sign, a stop sign, a roundabout and others. You decide, see what happens and read the rule.", "alt": "Crossing with two cars and the question of who goes first" },
+		{ "image": "review", "plate": "Mistakes come back", "text": "A question you miss returns one, three and seven days later, until you get it right three times in a row.", "alt": "List of missed questions to review today" },
+		{ "image": "readiness", "plate": "How ready are you?", "text": "Mark the day of the test and see how your lessons, mock tests and reviews add up. It is a study estimate, not a prediction of the result.", "alt": "Readiness for the test at 73%" },
+		{ "image": "exam-result", "plate": "Test day, rehearsed", "text": "Hand in the mock test and see your score by topic, with each mistake explained and its article of the law.", "alt": "Mock test result with 26 of 30 right" }
+	],
+	"plans": {
+		"title": "Lessons are free",
+		"free": { "title": "Free", "items": ["Every lesson and topic", "The review of your mistakes", "Seven lives that come back over time", "One mock test"] },
+		"premium": { "title": "Premium", "items": ["Unlimited lives", "Unlimited mock tests", "Mock tests by topic"], "note": "Buy it once, or subscribe by the month with 7 days free for new subscribers." }
+	},
+	"sources": {
+		"title": "Where the questions come from",
+		"text": "Direção Fácil is an independent study app. It is not official, has no connection with the government, Senatran, Contran or any Detran, and does not guarantee a pass.",
+		"links": [{ "label": "Código de Trânsito Brasileiro", "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm" }, { "label": "Resoluções do Contran", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran" }, { "label": "Manual Brasileiro de Sinalização de Trânsito", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran/manuais-brasileiros-de-sinalizacao-de-transito" }, { "label": "Senatran", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito" }]
+	},
+	"closing": { "title": "Your first lesson takes", "plate": "five minutes" },
+	"policy": "Privacy policy and terms",
+	"allApps": "All apps"
+}

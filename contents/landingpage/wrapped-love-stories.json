@@ -1,0 +1,48 @@
+{
+	"name": "Love Wrapped",
+	"headline": "Your chat, told back as a love story.",
+	"lead": "Export the WhatsApp chat you two share and watch it turn into a story, one discovery per screen, with a video at the end.",
+	"playLabel": "Get it on Google Play",
+	"appStoreLabel": "Download on the App Store",
+	"player": {
+		"label": "Example story",
+		"previous": "Previous scene",
+		"next": "Next scene",
+		"pause": "Pause the story",
+		"play": "Play the story",
+		"note": "Example story. Yours comes from your own chat."
+	},
+	"scenes": {
+		"start": { "title": "It all started like this...", "time": "22:14", "date": "Saturday, February 10, 2024", "messages": [{ "from": "Ana", "text": "hi, it's Ana, from Bia's party" }, { "from": "Leo", "text": "hi Ana! of course I remember" }, { "from": "Ana", "text": "you left so early yesterday" }] },
+		"messages": { "title": "Together, you sent", "number": "38,584", "unit": "messages", "note": "An average of 52 a day" },
+		"hour": { "title": "Your hour", "number": "10 pm", "note": "Around 10 pm, the chat comes alive" },
+		"love": { "title": "“I love you”", "number": "2,089", "unit": "times", "note": "The first one: February 11, 2024" },
+		"laughs": { "title": "You laughed together", "number": "2,111", "unit": "times", "sound": "haha" },
+		"streak": { "title": "Not one day without talking", "number": "378 days in a row", "note": "February 10, 2024 to February 21, 2025" }
+	},
+	"privacy": {
+		"title": "Your messages stay on your phone. Only the numbers are kept.",
+		"text": "The app reads the chat on the device and deletes its copy as soon as the reading ends. The chat is never uploaded, and there is no account to create.",
+		"bubbles": ["good morning my love", "did you get home ok?", "I love you", "hahahaha stop", "good night ❤️"],
+		"results": [{ "number": "985", "label": "good mornings" }, { "number": "2,089", "label": "times “I love you”" }, { "number": "1,046", "label": "good nights" }]
+	},
+	"never": {
+		"title": "What it will never tell you",
+		"items": ["who texts more", "who replies faster", "who says sorry", "that one bad day"],
+		"text": "The story is about the couple. Nobody wins, and no bad moment comes back."
+	},
+	"steps": {
+		"title": "From the chat to the story",
+		"items": [{ "title": "Export", "text": "In WhatsApp, open the chat, tap the menu, choose “Export chat” and pick “Without media”." }, { "title": "Share", "text": "Send the file to Love Wrapped. In a few seconds your chat is read." }, { "title": "Watch", "text": "Tap through your story, together or before showing it to them." }],
+		"note": "Works with chats between two people, exported from Android or iPhone in English, Portuguese or Spanish."
+	},
+	"video": {
+		"title": "Make it yours, then send the video.",
+		"text": "Change the names, reorder the scenes and hide the ones you do not want. The story becomes a vertical video with an original soundtrack, ready for stories and reels.",
+		"alts": ["Screen where the scenes of the story are reordered", "Screen with the finished video of the story"],
+		"plans": [{ "title": "Free", "text": "The strongest scenes and a short 720p video with a watermark, made after a rewarded ad." }, { "title": "Premium", "text": "Every scene, the full 1080p video without the watermark, a color per scene and your photo. You pay once, with no subscription." }]
+	},
+	"closing": { "script": "And the story goes on...", "title": "See yours today." },
+	"legal": { "policy": "Privacy policy and terms", "notice": "Love Wrapped is not affiliated with, endorsed by or connected to WhatsApp or Meta." },
+	"allApps": "All apps"
+}

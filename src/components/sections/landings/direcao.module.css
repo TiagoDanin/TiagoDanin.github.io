@@ -1,0 +1,577 @@
+/* Direção Fácil: the blue of the buttons, asphalt, and the frame of a road sign. */
+.page {
+  --blue: #0d7ff2;
+  --blue-dark: #0a5fb8;
+  --yellow: #ffc107;
+  --asphalt: #3f4144;
+  --green: #22c55e;
+  --red: #f20d46;
+  color: #101418;
+  background: #f5f7f8;
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.page h2 {
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid #101418;
+  outline-offset: 3px;
+}
+
+/* The framed line of the store images: a yellow plate with an inner border */
+.plate {
+  display: inline-block;
+  padding: 0.16em 0.42em;
+  border-radius: 0.28em;
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 0.07em var(--yellow), inset 0 0 0 0.13em #101418;
+  color: #101418;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0.5rem 1.75rem;
+  border-radius: 50px;
+  background: #101418;
+  box-shadow: 0 5px 0 #000;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 120ms, box-shadow 120ms;
+}
+
+.key:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #000;
+}
+
+.stores {
+  --edge: #b9d4ef;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2rem;
+}
+
+.closing .stores {
+  --edge: #b5dec4;
+}
+
+.stores .key {
+  background: #fff;
+  box-shadow: 0 5px 0 var(--edge);
+  color: #101418;
+}
+
+/* The store of the device is dark and comes first (data-store, root layout) */
+.stores .key:only-child,
+:global(html:not([data-store="apple"])) .stores .key:first-child,
+:global(html[data-store="apple"]) .stores .key + .key {
+  --edge: #000;
+  order: -1;
+  background: #101418;
+  color: #fff;
+}
+
+.stores .key:active {
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+/* Hero */
+.hero {
+  padding: 7rem 1.5rem 5rem;
+  background: #0b72da;
+  color: #fff;
+}
+
+.heroGrid {
+  display: grid;
+  gap: 3rem;
+  max-width: 74rem;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.brand img {
+  border-radius: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5.2vw, 4rem);
+}
+
+.hero h1 .plate {
+  margin-top: 0.18em;
+}
+
+.lead {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.heroMascot {
+  display: none;
+}
+
+/* Quiz */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  padding: 1.5rem;
+  border-radius: 28px;
+  background: #fff;
+  color: #101418;
+}
+
+.quizTitle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-weight: 600;
+}
+
+.quizTitle span {
+  color: #59626b;
+  font-weight: 500;
+}
+
+.quizSign {
+  align-self: center;
+  width: 132px;
+  height: 132px;
+  margin: 1.25rem 0;
+  object-fit: contain;
+  animation: plant 500ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.question {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.options {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 60px;
+  padding: 0.75rem 1rem;
+  border: 2px solid #dfe5ea;
+  border-bottom-width: 5px;
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.options button:hover:not([aria-disabled="true"]) {
+  border-color: var(--blue);
+}
+
+.options button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.options b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #eaeff3;
+  font-weight: 600;
+}
+
+.options button[data-state="right"] {
+  border-color: #15803d;
+  background: #e6f8ed;
+}
+
+.options button[data-state="wrong"] {
+  border-color: var(--red);
+  background: #fff0f3;
+}
+
+.options button[data-state="off"] {
+  color: #59626b;
+}
+
+.reply {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #fff0f3;
+  font-size: 0.9375rem;
+  animation: rise 300ms ease-out both;
+}
+
+.reply[data-right] {
+  background: #e6f8ed;
+}
+
+.reply strong {
+  font-weight: 600;
+}
+
+.replyTitle {
+  color: #c40836;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.reply[data-right] .replyTitle {
+  color: #15703a;
+}
+
+.reply .key {
+  grid-column: 1 / -1;
+  margin: 0.5rem 0 5px;
+}
+
+.quizEnd {
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 30rem;
+  text-align: center;
+}
+
+.quizEnd .key {
+  margin-top: 1rem;
+}
+
+.score {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* The exam as three round signs on their posts */
+.exam {
+  padding: 5rem 1.5rem;
+  background: #fff;
+  text-align: center;
+}
+
+.exam ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem clamp(2rem, 7vw, 6rem);
+  margin: 3rem 0 2.5rem;
+}
+
+.exam li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  width: 11rem;
+  font-weight: 600;
+}
+
+.exam li i {
+  width: 10px;
+  height: 64px;
+  margin-bottom: 1rem;
+  background: #9aa3ab;
+}
+
+.roundSign {
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border: 1.15rem solid #d0021b;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 3.75rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.source {
+  margin-top: 0.25rem;
+  color: #59626b;
+  font-size: 0.875rem;
+}
+
+/* The road */
+.road {
+  position: relative;
+  display: grid;
+  gap: 5rem;
+  padding: 6rem 1.5rem;
+  background: #7fc58a;
+}
+
+.lane {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: min(40vw, 15rem);
+  border-inline: 6px solid #fff;
+  box-shadow: -16px 0 var(--asphalt), 16px 0 var(--asphalt);
+  background: linear-gradient(var(--yellow) 58%, transparent 0) center top / 9px 84px repeat-y var(--asphalt);
+  transform: translateX(-50%);
+}
+
+/* Going down the page, its right-hand lane is the one on the left */
+.car {
+  position: absolute;
+  top: 4%;
+  left: 18%;
+  width: 15%;
+  min-width: 30px;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.stop img {
+  width: 15rem;
+  height: auto;
+  border: 7px solid #101418;
+  border-radius: 32px;
+}
+
+.stop > div {
+  max-width: 27rem;
+  padding: 1.5rem;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.stop h2 {
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+}
+
+.stop p {
+  margin-top: 0.875rem;
+}
+
+/* Free and Premium */
+.plans {
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+
+.plans > div {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 56rem;
+  margin: 2.5rem auto 0;
+  text-align: left;
+}
+
+.plans article {
+  padding: 2rem;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.plans .premium {
+  background: var(--yellow);
+}
+
+.plans h3 {
+  font-size: 1.5rem;
+}
+
+.plans ul {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+.plans li {
+  padding-left: 1.75rem;
+  background: radial-gradient(circle, #15803d 0 6px, transparent 6.5px) 0 0.3rem / 14px 14px no-repeat;
+}
+
+.plans .premium li {
+  background-image: radial-gradient(circle, #101418 0 6px, transparent 6.5px);
+}
+
+.plans article p {
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+/* Closing: the green light */
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 3rem;
+  padding: 4rem 1.5rem;
+  background: var(--green);
+}
+
+.closing h2 {
+  max-width: 16em;
+}
+
+.sources {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.sources h2 {
+  font-size: 1.25rem;
+}
+
+.sources p,
+.sources ul {
+  margin-top: 0.875rem;
+}
+
+.sources a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 40rem) {
+  .exam ul {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+
+  .exam li {
+    flex: 1;
+    width: auto;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .roundSign {
+    width: 100%;
+    max-width: 7rem;
+    border-width: 0.75rem;
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 58rem) {
+  .heroGrid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 4rem;
+  }
+
+  .heroMascot {
+    display: block;
+    margin: 1.5rem 0 -5rem 4rem;
+  }
+
+  .stop {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 22rem;
+  }
+
+  .stop > :first-child {
+    justify-self: end;
+  }
+
+  .stop > :last-child {
+    justify-self: start;
+  }
+
+  .stop:nth-of-type(even) > :first-child {
+    order: 2;
+    justify-self: start;
+  }
+
+  .stop:nth-of-type(even) > :last-child {
+    justify-self: end;
+  }
+
+  .plans > div {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@keyframes plant {
+  from { opacity: 0; transform: translateY(20px) rotate(-8deg) scale(0.8); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes drive {
+  from { top: 0; }
+  to { top: 94%; }
+}
+
+/* The car goes down the road with the scroll, where the browser can do it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .road {
+      view-timeline: --road block;
+    }
+
+    .car {
+      animation: drive linear both;
+      animation-timeline: --road;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

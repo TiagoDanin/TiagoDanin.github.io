@@ -1,0 +1,48 @@
+{
+	"name": "Love Wrapped",
+	"headline": "A conversa de vocês virou história de amor.",
+	"lead": "Exporte a conversa do WhatsApp de vocês dois e veja ela virar uma história, com uma descoberta por tela e um vídeo no final.",
+	"playLabel": "Baixar no Google Play",
+	"appStoreLabel": "Baixar na App Store",
+	"player": {
+		"label": "História de exemplo",
+		"previous": "Cena anterior",
+		"next": "Próxima cena",
+		"pause": "Pausar a história",
+		"play": "Tocar a história",
+		"note": "História de exemplo. A de vocês sai da conversa de vocês."
+	},
+	"scenes": {
+		"start": { "title": "E tudo começou assim...", "time": "22:14", "date": "sábado, 10 de fevereiro de 2024", "messages": [{ "from": "Ana", "text": "oi, aqui é a Ana, da festa da Bia" }, { "from": "Léo", "text": "oi Ana! lembro sim" }, { "from": "Ana", "text": "você sumiu rápido ontem" }] },
+		"messages": { "title": "Juntos, vocês trocaram", "number": "38.584", "unit": "mensagens", "note": "Uma média de 52 por dia" },
+		"hour": { "title": "A hora de vocês", "number": "22h", "note": "Por volta das 22h, a conversa ganha vida" },
+		"love": { "title": "“Te amo”", "number": "2.089", "unit": "vezes", "note": "O primeiro: 11 de fevereiro de 2024" },
+		"laughs": { "title": "Vocês riram juntos", "number": "2.111", "unit": "vezes", "sound": "kkkk" },
+		"streak": { "title": "Nenhum dia sem se falar", "number": "378 dias seguidos", "note": "10 de fevereiro de 2024 a 21 de fevereiro de 2025" }
+	},
+	"privacy": {
+		"title": "As mensagens ficam no seu celular. Só os números são guardados.",
+		"text": "O app lê a conversa no aparelho e apaga a cópia dele assim que a leitura termina. A conversa nunca é enviada para a internet, e não é preciso criar conta.",
+		"bubbles": ["bom dia meu amor", "chegou bem em casa?", "te amo", "kkkkkkk para", "boa noite ❤️"],
+		"results": [{ "number": "985", "label": "“bom dia”" }, { "number": "2.089", "label": "“te amo”" }, { "number": "1.046", "label": "“boa noite”" }]
+	},
+	"never": {
+		"title": "O que ele nunca vai contar",
+		"items": ["quem manda mais mensagem", "quem responde mais rápido", "quem pede desculpa", "aquele dia ruim"],
+		"text": "A história é do casal. Ninguém ganha de ninguém, e nenhum momento ruim volta."
+	},
+	"steps": {
+		"title": "Da conversa até a história",
+		"items": [{ "title": "Exporte", "text": "No WhatsApp, abra a conversa, toque no menu, escolha “Exportar conversa” e depois “Sem mídia”." }, { "title": "Compartilhe", "text": "Mande o arquivo para o Love Wrapped. Em poucos segundos a conversa está lida." }, { "title": "Assista", "text": "Passe as cenas com o seu amor, ou veja antes de mostrar." }],
+		"note": "Para conversas entre duas pessoas, exportadas do Android ou do iPhone em português, inglês ou espanhol."
+	},
+	"video": {
+		"title": "Deixe do jeito de vocês e mande o vídeo.",
+		"text": "Troque os nomes, mude a ordem das cenas e esconda as que não quiser. A história vira um vídeo vertical com trilha sonora original, pronto para os stories.",
+		"alts": ["Tela em que as cenas da história mudam de ordem", "Tela com o vídeo da história pronto"],
+		"plans": [{ "title": "Grátis", "text": "As cenas mais fortes e um vídeo curto em 720p com marca d'água, feito depois de um anúncio com recompensa." }, { "title": "Premium", "text": "Todas as cenas, o vídeo completo em 1080p sem marca d'água, uma cor por cena e a foto de vocês. Você paga uma vez, sem assinatura." }]
+	},
+	"closing": { "script": "E a história continua...", "title": "Veja a de vocês hoje." },
+	"legal": { "policy": "Política de privacidade e termos", "notice": "O Love Wrapped não é afiliado, endossado nem ligado ao WhatsApp ou à Meta." },
+	"allApps": "Todos os apps"
+}

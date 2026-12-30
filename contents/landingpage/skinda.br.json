@@ -1,0 +1,51 @@
+{
+	"name": "Skinda",
+	"headline": "Seu skincare,",
+	"headlineMark": "na ordem certa",
+	"lead": "Você responde algumas perguntas sobre a sua pele e o Skinda monta a sua manhã e a sua noite: o que passar primeiro, o que pode esperar e o que não combina.",
+	"playLabel": "Baixar no Google Play",
+	"appStoreLabel": "Baixar na App Store",
+	"clash": {
+		"title": "Esses dois podem",
+		"titleMark": "na mesma noite?",
+		"text": "Escolha dois produtos da prateleira.",
+		"empty": "Escolha um produto",
+		"tonight": "Hoje à noite",
+		"nightA": "Uma noite",
+		"nightB": "Outra noite",
+		"again": "Limpar a prateleira",
+		"products": [{ "id": "retinol", "name": "Sérum de retinol" }, { "id": "acid", "name": "Ácido glicólico" }, { "id": "benzoyl", "name": "Peróxido de benzoíla" }, { "id": "moisturizer", "name": "Hidratante" }],
+		"pairs": [
+			{ "ids": ["acid", "retinol"], "ok": false, "title": "Retinol e ácido na mesma noite", "text": "Juntos irritam. Use em noites diferentes.", "fix": "Separar em noites diferentes" },
+			{ "ids": ["benzoyl", "retinol"], "ok": false, "title": "Retinol e peróxido de benzoíla juntos", "text": "O peróxido pode enfraquecer o retinol.", "fix": "Separar os dois" },
+			{ "ids": ["acid", "benzoyl"], "ok": false, "title": "Peróxido de benzoíla com ácido", "text": "Os dois ressecam a pele. Dê um horário para cada um.", "fix": "Separar os dois" },
+			{ "ids": ["moisturizer", "retinol"], "ok": true, "title": "Esses dois combinam", "text": "O hidratante ajuda a pele a tolerar o retinol." },
+			{ "ids": ["acid", "moisturizer"], "ok": true, "title": "Esses dois combinam", "text": "O hidratante ajuda a pele a tolerar o ácido." },
+			{ "ids": ["benzoyl", "moisturizer"], "ok": true, "title": "Esses dois combinam", "text": "O hidratante ajuda com o ressecamento do peróxido." }
+		],
+		"note": "O app confere isso na sua rotina inteira e explica mais de 100 ingredientes."
+	},
+	"routine": {
+		"title": "Um passo por tela",
+		"text": "A rotina guiada mostra cada produto na ordem e conta o tempo de secar. Uma manhã pode ser assim:",
+		"steps": [{ "image": "cleanser", "name": "Limpar" }, { "image": "vitamin-c", "name": "Vitamina C" }, { "image": "moisturizer", "name": "Hidratar" }, { "image": "sunscreen", "name": "Protetor solar" }]
+	},
+	"screens": [
+		{ "image": "analysis", "title": "Veja o score", "mark": "da sua pele", "text": "Uma selfie, se você quiser, mostra onde a sua pele precisa de mais cuidado: manchas, vermelhidão, linhas, poros, textura e brilho.", "alt": "Análise da pele com score 72 e mapa de calor sobre um rosto" },
+		{ "image": "product", "title": "Esse produto", "mark": "combina com você?", "text": "Leia o código de barras ou fotografe a lista de ingredientes para saber se o cosmético combina com a sua pele, e por quê.", "alt": "Página de um produto com o quanto ele combina com a pele" },
+		{ "image": "coach", "title": "Pergunte", "mark": "para o coach", "text": "Um coach com IA que conhece a sua rotina responde as suas dúvidas de skincare.", "alt": "Conversa com o coach de skincare" }
+	],
+	"screensNote": "O rosto do exemplo foi gerado por IA.",
+	"plans": {
+		"title": "De graça e com o plano",
+		"free": { "title": "De graça", "items": ["Um produto da sua rotina", "O score da pele", "Avisos de conflito e de reação"] },
+		"paid": { "title": "Com o plano", "items": ["A rotina completa", "O coach com IA", "Seu rosto em 3D e a comparação de fotos", "O scanner de produtos"], "note": "Assinatura mensal ou anual, com 7 dias grátis para testar." }
+	},
+	"care": {
+		"title": "Bom saber",
+		"items": ["Para quem tem 14 anos ou mais, com uma conta.", "Para menores de 18, não há número de score nem chat com IA, e nenhuma foto é enviada ao nosso servidor.", "Você apaga tudo quando quiser.", "O Skinda dá orientações cosméticas. Ele não é um dispositivo médico e não diagnostica, trata, cura nem previne nenhuma condição: consulte um profissional de saúde para orientação médica."]
+	},
+	"closing": { "title": "Hoje à noite já", "mark": "na ordem" },
+	"policy": "Política de privacidade e termos",
+	"allApps": "Todos os apps"
+}

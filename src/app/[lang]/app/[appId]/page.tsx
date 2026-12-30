@@ -11,6 +11,9 @@ import { AppIcon } from "@/components/ui/AppIcon";
 import { StoreLinks } from "@/components/ui/StoreLinks";
 import { AppScreenshots } from "@/components/sections/AppScreenshots";
 import { CallToAction } from "@/components/sections/CallToAction";
+import { DirecaoLanding, type DirecaoCopy } from "@/components/sections/landings/DirecaoLanding";
+import { SkindaLanding, type SkindaCopy } from "@/components/sections/landings/SkindaLanding";
+import { WrappedLanding, type LandingProps, type WrappedCopy } from "@/components/sections/landings/WrappedLanding";
 import { getCallToActionData } from "@/lib/sections";
 import { queryCollection } from "nextjs-studio/server";
 import { getAppLegalApps } from "@/lib/legal";
@@ -25,6 +28,23 @@ function getApps(locale: Locale) {
 /** An entry without a store link is unreleased unless it says it was pulled. */
 function wasRemoved(app: { status?: string }): boolean {
   return app.status === "removed";
+}
+
+/** The apps with a landing page of their own, in their own look. The rest share the template below. */
+function renderLanding(props: Omit<LandingProps<never>, "copy">, slug: string) {
+  // One file per app: contents/landingpage/<slug>.json and <slug>.br.json.
+  const copy: unknown = [...queryCollection("landingpage").locale(props.locale)].find((entry) => entry.slug === slug);
+
+  switch (slug) {
+    case "wrapped-love-stories":
+      return <WrappedLanding {...props} copy={copy as WrappedCopy} />;
+    case "direcao-facil":
+      return <DirecaoLanding {...props} copy={copy as DirecaoCopy} />;
+    case "skinda":
+      return <SkindaLanding {...props} copy={copy as SkindaCopy} />;
+    default:
+      return null;
+  }
 }
 
 export const dynamicParams = false;
@@ -130,6 +150,17 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
       ],
     },
   ];
+
+  const landing = renderLanding({ locale, icon: app.iconImage, playUrl: app.url, appStoreUrl: app.appStoreUrl }, app.slug);
+
+  if (landing) {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {landing}
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen">

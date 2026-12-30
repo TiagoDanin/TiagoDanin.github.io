@@ -1,0 +1,50 @@
+{
+	"name": "Direção Fácil",
+	"headline": "Mais de 400 questões",
+	"headlinePlate": "para a prova da CNH",
+	"lead": "Estude para a prova teórica em lições curtas, com cada erro explicado e a base legal de cada resposta.",
+	"playLabel": "Baixar no Google Play",
+	"appStoreLabel": "Baixar na App Store",
+	"quiz": {
+		"title": "Responda três questões do app",
+		"progress": "Questão {n} de {total}",
+		"right": "Correto!",
+		"wrong": "Quase!",
+		"answerLabel": "Resposta certa:",
+		"next": "Próxima questão",
+		"finish": "Ver o resultado",
+		"again": "Tentar de novo",
+		"score": "{n} de {total} certas",
+		"scoreText": "No app são mais de 400, em lições e simulados.",
+		"questions": [
+			{ "sign": "r-1", "signAlt": "Placa vermelha octogonal PARE", "title": "Você está chegando nesta placa. Qual conduta evita infração?", "options": ["Reduzir a velocidade e passar sem parar se não houver pedestres.", "Parar totalmente e seguir só quando houver segurança.", "Parar somente se houver veículos vindo pela via transversal."], "answer": 1, "why": "A placa R-1 obriga a imobilizar o veículo antes da linha de retenção, haja ou não tráfego. Só reduzir é infração gravíssima (art. 208 do CTB)." },
+			{ "sign": "r-3", "signAlt": "Placa redonda de sentido proibido", "title": "Ela está no acesso da via em que você pretende entrar. O que fazer?", "options": ["Não entrar por esse acesso e buscar outro caminho permitido.", "Entrar com o pisca-alerta ligado para avisar os outros.", "Entrar se não houver veículo vindo no sentido contrário."], "answer": 0, "why": "A R-3 proíbe seguir naquele sentido. Pisca-alerta ou rua vazia não mudam nada: entrar é transitar na contramão, infração gravíssima (art. 186, II)." },
+			{ "sign": "a-18", "signAlt": "Placa amarela em losango com uma lombada", "title": "Qual conduta está correta ao se aproximar do trecho?", "options": ["Frear forte só quando as rodas estiverem sobre a saliência.", "Desviar pelo acostamento para não passar pela lombada.", "Reduzir antes de chegar e passar devagar."], "answer": 2, "why": "A placa avisa que há uma lombada adiante, e a velocidade deve cair antes dela. Usar o acostamento para fugir é infração gravíssima (art. 193)." }
+		]
+	},
+	"exam": {
+		"title": "A prova, em três placas",
+		"text": "O simulado do app segue as mesmas regras, com o peso que cada tema tem no exame.",
+		"signs": [{ "number": "30", "label": "questões de múltipla escolha" }, { "number": "60", "label": "minutos no relógio" }, { "number": "20", "label": "acertos para passar" }],
+		"source": "Resolução Contran 1.020/2025"
+	},
+	"road": [
+		{ "image": "crossing", "plate": "Quem passa primeiro?", "text": "Sete cruzamentos animados para treinar preferência: sem placa, com PARE, na rotatória e outros. Você decide, vê o que acontece e lê a regra.", "alt": "Cruzamento com dois carros e a pergunta de quem passa primeiro" },
+		{ "image": "review", "plate": "Seus erros voltam", "text": "A questão que você erra volta um, três e sete dias depois, até você acertar três vezes seguidas.", "alt": "Lista de questões erradas para revisar hoje" },
+		{ "image": "readiness", "plate": "Seu preparo", "text": "Marque o dia da prova e veja quanto as lições, os simulados e as revisões já somam. É uma estimativa de estudo, não uma previsão do resultado.", "alt": "Preparo para a prova em 73%" },
+		{ "image": "exam-result", "plate": "A prova, ensaiada", "text": "Entregue o simulado e veja seus acertos por tema, com cada erro explicado e o artigo da lei.", "alt": "Resultado do simulado com 26 de 30 acertos" }
+	],
+	"plans": {
+		"title": "As lições são grátis",
+		"free": { "title": "Grátis", "items": ["Todas as lições e temas", "A revisão dos seus erros", "Sete vidas que voltam com o tempo", "Um simulado"] },
+		"premium": { "title": "Premium", "items": ["Vidas ilimitadas", "Simulados sem limite", "Simulado por tema"], "note": "Compre uma vez só, ou assine por mês com 7 dias grátis para quem nunca assinou." }
+	},
+	"sources": {
+		"title": "De onde vêm as questões",
+		"text": "O Direção Fácil é um app independente de estudo. Não é oficial, não tem vínculo com o governo, a Senatran, o Contran ou qualquer Detran, e não garante aprovação.",
+		"links": [{ "label": "Código de Trânsito Brasileiro", "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm" }, { "label": "Resoluções do Contran", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/resolucoes-contran" }, { "label": "Manual Brasileiro de Sinalização de Trânsito", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito/senatran/manuais-brasileiros-de-sinalizacao-de-transito" }, { "label": "Senatran", "url": "https://www.gov.br/transportes/pt-br/assuntos/transito" }]
+	},
+	"closing": { "title": "A primeira lição leva", "plate": "cinco minutos" },
+	"policy": "Política de privacidade e termos",
+	"allApps": "Todos os apps"
+}
