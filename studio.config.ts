@@ -522,6 +522,7 @@ const config: StudioConfig = {
           { name: "code", type: "text", required: true },
           { name: "name", type: "text", required: true },
           { name: "slug", type: "text", required: true },
+          { name: "linkId", type: "text" },
           { name: "androidPackage", type: "text" },
           { name: "appleId", type: "text" },
           { name: "fallbackPath", type: "text" },

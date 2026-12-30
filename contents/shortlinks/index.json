@@ -1,6 +1,6 @@
 [
   { "code": "0001", "name": "Direção Fácil", "slug": "direcao-facil", "androidPackage": "com.direcaofacil" },
-  { "code": "0002", "name": "Wrapped Love Stories", "slug": "wrapped-love-stories", "androidPackage": "com.tiagodanin.wrapped_love" },
+  { "code": "0002", "name": "Wrapped Love Stories", "slug": "wrapped-love-stories", "linkId": "wrapped-love", "androidPackage": "com.tiagodanin.wrapped_love", "appleId": "6852862950" },
   { "code": "0003", "name": "Idle Airport Tycoon", "slug": "idle-airport-tycoon", "androidPackage": "com.tiagodanin.idle_airport_tycoon", "fallbackPath": "/apps/" },
   { "code": "0004", "name": "Idle Elevator", "slug": "idle-elevator", "androidPackage": "com.tiagodanin.idle_elevator" },
   { "code": "0005", "name": "Poker Trainer", "slug": "poker-trainer", "androidPackage": "com.tiagodanin.poker_trainer" },

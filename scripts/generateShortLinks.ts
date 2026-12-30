@@ -1,11 +1,12 @@
 // Generates the short links to the apps into public/r/.
 //
-//   /r/0002001/   app 0002 (4 digits) + network 001 (3 digits)
+//   /r/0002001/            app 0002 (4 digits) + network 001 (3 digits)
+//   /r/wrapped-love/001/   the same page, by the app's readable id
 //
-// One small HTML file per app and network. GitHub Pages cannot answer with a
-// redirect that depends on the device, so the page picks the store itself, with
-// no React or navbar to load first. Codes are pasted into social bios: never
-// renumber or reuse one.
+// One small HTML file per address. GitHub Pages cannot answer with a redirect
+// that depends on the device, so the page picks the store itself, with no React
+// or navbar to load first. Codes and ids are pasted into social bios: never
+// change or reuse one.
 
 import fs from 'fs';
 import path from 'path';
@@ -24,6 +25,8 @@ interface ShortLink {
   code: string;
   name: string;
   slug: string;
+  /** Readable id in /r/<linkId>/<network>/; the slug when absent. */
+  linkId?: string;
   /** Absent until the app is live on Google Play. */
   androidPackage?: string;
   /** Absent until the app is live on the App Store. */
@@ -42,6 +45,14 @@ function assertCodes(label: string, codes: string[], digits: number): void {
   const invalid = codes.filter((code, index) => !format.test(code) || codes.indexOf(code) !== index);
   if (codes.length === 0 || invalid.length > 0) {
     throw new Error(`${label}: codes must be unique strings of ${digits} digits. Wrong: ${invalid.join(', ') || 'no entries'}`);
+  }
+}
+
+/** An id starts with a letter, so it never lands on a numeric code's folder. */
+function assertLinkIds(ids: string[]): void {
+  const invalid = ids.filter((id, index) => !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id) || ids.indexOf(id) !== index);
+  if (invalid.length > 0) {
+    throw new Error(`shortlinks: ids must be unique lowercase slugs. Wrong: ${invalid.join(', ')}`);
   }
 }
 
@@ -109,6 +120,7 @@ const appPages = new Set([...queryCollection('googleplay').locale('en')].map((ap
 
 assertCodes('shortlinks', apps.map((app) => app.code), 4);
 assertCodes('shortlinksources', sources.map((source) => source.code), 3);
+assertLinkIds(apps.map((app) => app.linkId ?? app.slug));
 for (const app of apps) {
   if (!app.fallbackPath && !appPages.has(app.slug)) {
     throw new Error(`shortlinks ${app.code}: there is no /app/${app.slug}/ page, so it needs a fallbackPath`);
@@ -118,9 +130,11 @@ for (const app of apps) {
 fs.rmSync(outDir, { recursive: true, force: true });
 for (const app of apps) {
   for (const { code, source } of sources) {
-    const dir = path.join(outDir, `${app.code}${code}`);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), page(app, source), 'utf8');
+    for (const address of [`${app.code}${code}`, `${app.linkId ?? app.slug}/${code}`]) {
+      const dir = path.join(outDir, address);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, 'index.html'), page(app, source), 'utf8');
+    }
   }
 }
 
