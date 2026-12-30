@@ -18,6 +18,11 @@ msgstr ""
 msgid "{0} - Android App"
 msgstr "{0} - App Android"
 
+#. placeholder {0}: app.name
+#: src/app/[lang]/app/[appId]/page.tsx
+msgid "{0} - App for Android and iPhone"
+msgstr "{0} - App para Android e iPhone"
+
 #. placeholder {0}: contact.label
 #: src/app/[lang]/social/[network]/page.tsx
 msgid "{0} - Contact & Profile"
@@ -27,16 +32,6 @@ msgstr "{0}, contato e perfil"
 #: src/app/[lang]/social/[network]/page.tsx
 msgid "{0} - Tiago Danin"
 msgstr "{0}, Tiago Danin"
-
-#. placeholder {0}: app.name
-#: src/app/[lang]/app/[appId]/page.tsx
-msgid "{0} | Android App"
-msgstr "{0} | App Android"
-
-#. placeholder {0}: app.name
-#: src/app/[lang]/app/[appId]/page.tsx
-msgid "{0} | Android App by Tiago Danin"
-msgstr "{0} | App Android por Tiago Danin"
 
 #. placeholder {0}: taggedPosts.length
 #: src/app/[lang]/tags/[tag]/page.tsx
@@ -604,6 +599,15 @@ msgstr "Um processo com opinião, pensado para passar na revisão de primeira."
 msgid "Analytics & conversion tracking"
 msgstr "Analytics e rastreamento de conversão"
 
+#: src/app/[lang]/apps/page.tsx
+#: src/app/[lang]/projects/page.tsx
+msgid "Android and iPhone Apps"
+msgstr "Apps para Android e iPhone"
+
+#: src/app/[lang]/apps/page.tsx
+msgid "Android and iPhone apps by Tiago Danin: games, health, education and tools, with screenshots, features and links to Google Play and the App Store."
+msgstr "Apps para Android e iPhone de Tiago Danin: jogos, saúde, educação e ferramentas, com imagens, recursos e links para a Google Play e a App Store."
+
 #: src/app/[lang]/project/[type]/[slug]/page.tsx
 #: src/app/[lang]/tags/[tag]/page.tsx
 msgid "Android App"
@@ -612,38 +616,6 @@ msgstr "App Android"
 #: src/app/[lang]/cybersecurity/page.tsx
 msgid "Android App Analysis"
 msgstr "Análise de apps Android"
-
-#: src/app/[lang]/projects/page.tsx
-msgid "Android Apps"
-msgstr "Apps Android"
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android Apps - Google Play"
-msgstr "Apps Android - Google Play"
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android Apps | Tiago Danin"
-msgstr "Apps Android | Tiago Danin"
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android apps built and published on Google Play, games, productivity tools, and relaxation apps."
-msgstr "Apps Android criados e publicados no Google Play: jogos, ferramentas de produtividade e apps de relaxamento."
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android apps built and published on Google Play."
-msgstr "Apps Android criados e publicados no Google Play."
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android apps built by Tiago Danin and published on Google Play, games, productivity tools, and relaxation apps."
-msgstr "Apps Android criados por Tiago Danin e publicados no Google Play: jogos, ferramentas de produtividade e apps de relaxamento."
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android Apps by Tiago Danin"
-msgstr "Apps Android de Tiago Danin"
-
-#: src/app/[lang]/apps/page.tsx
-msgid "Android apps published on Google Play by Tiago Danin"
-msgstr "Apps Android publicados no Google Play por Tiago Danin"
 
 #: src/app/[lang]/mobile/page.tsx
 msgid "Android Development"
@@ -1593,6 +1565,10 @@ msgstr "Baixar {0}"
 msgid "Download on Google Play"
 msgstr "Baixar no Google Play"
 
+#: src/app/[lang]/app/[appId]/page.tsx
+msgid "Download on the App Store"
+msgstr "Baixar na App Store"
+
 #: src/app/[lang]/press-kit/page.tsx
 msgid "Download SVG"
 msgstr "Baixar SVG"
@@ -1933,8 +1909,8 @@ msgid "Game Development Services | Tiago Danin"
 msgstr "Serviços de desenvolvimento de jogos | Tiago Danin"
 
 #: src/app/[lang]/apps/page.tsx
-msgid "Games, utilities, and tools I've built and shipped to Google Play, each one solving a real problem or scratching a creative itch."
-msgstr "Jogos, utilitários e ferramentas que criei e publiquei no Google Play, cada um resolvendo um problema real ou tirando uma ideia da cabeça."
+msgid "Games, utilities, and tools I've built for Android and iPhone, each one solving a real problem or scratching a creative itch."
+msgstr "Jogos, utilitários e ferramentas que criei para Android e iPhone, cada um resolvendo um problema real ou matando uma vontade criativa."
 
 #: src/app/[lang]/game-development/page.tsx
 msgid "Genres where small teams can ship something polished, fast."
@@ -1952,6 +1928,10 @@ msgstr "Falar comigo"
 #: src/app/[lang]/app/[appId]/page.tsx
 msgid "Get it free on Google Play"
 msgstr "Baixe grátis no Google Play"
+
+#: src/app/[lang]/app/[appId]/page.tsx
+msgid "Get it free on the App Store"
+msgstr "Baixe grátis na App Store"
 
 #: src/app/[lang]/cybersecurity/page.tsx
 msgid "Get Security Assessment"
@@ -2002,6 +1982,11 @@ msgstr "Sessões com objetivo claro"
 #: src/app/[lang]/web-development/page.tsx
 msgid "Goals & Scope"
 msgstr "Objetivos e escopo"
+
+#: src/app/[lang]/apps/page.tsx
+#: src/app/[lang]/projects/page.tsx
+msgid "Google Play and App Store"
+msgstr "Google Play e App Store"
 
 #: src/app/[lang]/game-development/page.tsx
 msgid "Google Play release, analytics setup, and iteration based on player behavior."
@@ -2673,8 +2658,8 @@ msgid "Multiple students landed mobile developer positions after completing ment
 msgstr "Vários mentorados conseguiram vaga de mobile developer depois da mentoria"
 
 #: src/app/[lang]/apps/page.tsx
-msgid "My Android Apps"
-msgstr "Meus apps Android"
+msgid "My Apps"
+msgstr "Meus apps"
 
 #: src/components/sections/Services.tsx
 msgid "My Expertise"
@@ -3308,10 +3293,6 @@ msgstr "Publicar e iterar"
 #: src/app/[lang]/press/page.tsx
 msgid "published"
 msgstr "publicadas"
-
-#: src/app/[lang]/projects/page.tsx
-msgid "Published on Google Play"
-msgstr "Publicados na Google Play"
 
 #: src/app/[lang]/cybersecurity/page.tsx
 msgid "Published research on SaaS security vulnerabilities and database exposures"
@@ -4306,10 +4287,6 @@ msgstr "Ver meus projetos"
 #: src/app/[lang]/mentorship/page.tsx
 msgid "View My Work"
 msgstr "Ver meu trabalho"
-
-#: src/app/[lang]/apps/page.tsx
-msgid "View on Google Play"
-msgstr "Ver no Google Play"
 
 #: src/app/[lang]/game-development/page.tsx
 msgid "View Project"

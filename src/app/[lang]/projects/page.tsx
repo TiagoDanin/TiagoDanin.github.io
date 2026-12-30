@@ -175,8 +175,8 @@ const ProjectsPage = async ({ params }: PageProps<'/[lang]/projects'>) => {
                   <Smartphone className="h-6 w-6" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-semibold"><Trans>Android Apps</Trans></p>
-                  <p className="text-sm text-muted-foreground mt-0.5"><Trans>Published on Google Play</Trans></p>
+                  <p className="font-semibold"><Trans>Android and iPhone Apps</Trans></p>
+                  <p className="text-sm text-muted-foreground mt-0.5"><Trans>Google Play and App Store</Trans></p>
                 </div>
                 <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
               </CardContent>

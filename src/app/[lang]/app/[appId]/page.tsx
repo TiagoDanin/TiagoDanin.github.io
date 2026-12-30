@@ -15,7 +15,7 @@ import { queryCollection } from "nextjs-studio/server";
 import { getAppLegalApps } from "@/lib/legal";
 import { localePath, type Locale } from "@/lib/i18n/locales";
 import { getI18nInstance, initI18n, resolveLocale } from "@/lib/i18n/server";
-import { localeAlternates, openGraphDefaults, pageUrl, twitterDefaults } from "@/lib/i18n/seo";
+import { localeAlternates, openGraphDefaults, ORIGIN, pageUrl, twitterDefaults } from "@/lib/i18n/seo";
 
 function getApps(locale: Locale) {
   return [...queryCollection("googleplay").locale(locale)];
@@ -44,13 +44,24 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/app/[appId
     return { title: t(i18n)`App Not Found` };
   }
 
+  const title = app.appStoreUrl
+    ? t(i18n)`${app.name} - App for Android and iPhone`
+    : t(i18n)`${app.name} - Android App`;
+
   return {
-    title: t(i18n)`${app.name} - Android App`,
+    title,
     description: app.description,
-    keywords: [...app.tags, "android", "google play", "tiago danin", app.name.toLowerCase()],
+    keywords: [
+      ...app.tags,
+      "android",
+      "google play",
+      ...(app.appStoreUrl ? ["iphone", "app store"] : []),
+      "tiago danin",
+      app.name.toLowerCase(),
+    ],
     alternates: localeAlternates(locale, `/app/${app.slug}`),
     openGraph: {
-      title: t(i18n)`${app.name} | Android App by Tiago Danin`,
+      title,
       description: app.description,
       url: pageUrl(locale, `/app/${app.slug}`),
       type: "website",
@@ -58,40 +69,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/app/[appId
     },
     twitter: {
       ...twitterDefaults(),
-      title: t(i18n)`${app.name} | Android App`,
-      description: app.tagline,
-    },
-    other: {
-      "application/ld+json": JSON.stringify([
-        {
-          "@context": "https://schema.org",
-          "@type": "MobileApplication",
-          "name": app.name,
-          "description": app.storeDescription,
-          "operatingSystem": "Android",
-          "applicationCategory": app.category,
-          "url": app.url ?? pageUrl(locale, `/app/${app.slug}`),
-          "author": {
-            "@type": "Person",
-            "name": "Tiago Danin",
-            "url": pageUrl(locale, '/'),
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-          },
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": t(i18n)`Home`, "item": pageUrl(locale, '/') },
-            { "@type": "ListItem", "position": 2, "name": t(i18n)`Apps`, "item": pageUrl(locale, '/apps') },
-            { "@type": "ListItem", "position": 3, "name": app.name, "item": pageUrl(locale, `/app/${app.slug}`) },
-          ],
-        },
-      ]),
+      title,
+      description: app.description,
     },
   };
 }
@@ -117,8 +96,44 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
 
   const otherApps = apps.filter((a) => a.slug !== appId).slice(0, 2);
 
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": app.name,
+      "description": app.storeDescription,
+      "operatingSystem": app.appStoreUrl ? "Android, iOS" : "Android",
+      "applicationCategory": app.category,
+      "url": pageUrl(locale, `/app/${app.slug}`),
+      "downloadUrl": [app.url, app.appStoreUrl].filter(Boolean),
+      "image": `${ORIGIN}${app.iconImage}`,
+      "screenshot": screenshots.map((shot) => `${ORIGIN}${shot.src}`),
+      "author": {
+        "@type": "Person",
+        "name": "Tiago Danin",
+        "url": pageUrl(locale, '/'),
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": t(i18n)`Home`, "item": pageUrl(locale, '/') },
+        { "@type": "ListItem", "position": 2, "name": t(i18n)`Apps`, "item": pageUrl(locale, '/apps') },
+        { "@type": "ListItem", "position": 3, "name": app.name, "item": pageUrl(locale, `/app/${app.slug}`) },
+      ],
+    },
+  ];
+
   return (
     <div className="min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
       {/* Breadcrumb */}
       <div className="container mx-auto max-w-5xl px-4 pt-8">
         <Link
@@ -154,6 +169,7 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
               <div className="flex flex-wrap items-center gap-2 justify-center md:justify-start">
                 <Badge variant="outline">{app.category}</Badge>
                 <Badge variant="secondary">Android</Badge>
+                {app.appStoreUrl && <Badge variant="secondary">iPhone</Badge>}
                 {app.tags.slice(0, 2).map((tag) => (
                   <Badge key={tag} variant="secondary" className="text-xs">
                     {tag}
@@ -189,6 +205,14 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
                 ) : (
                   <Button size="lg" disabled variant="secondary">
                     <Trans>Coming Soon to Google Play</Trans>
+                  </Button>
+                )}
+                {app.appStoreUrl && (
+                  <Button size="lg" variant="outline" asChild>
+                    <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="h-5 w-5 mr-2" />
+                      <Trans>Download on the App Store</Trans>
+                    </a>
                   </Button>
                 )}
               </div>
@@ -313,12 +337,22 @@ export default async function AppLandingPage({ params }: PageProps<'/[lang]/app/
             />
             <h2 className="text-3xl md:text-4xl font-bold">{app.tagline}</h2>
             <p className="text-xl text-muted-foreground">{app.description}</p>
-            <Button size="lg" asChild style={{ backgroundColor: app.accentColor, color: "#fff" }}>
-              <a href={app.url} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="h-5 w-5 mr-2" />
-                <Trans>Get it free on Google Play</Trans>
-              </a>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button size="lg" asChild style={{ backgroundColor: app.accentColor, color: "#fff" }}>
+                <a href={app.url} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="h-5 w-5 mr-2" />
+                  <Trans>Get it free on Google Play</Trans>
+                </a>
+              </Button>
+              {app.appStoreUrl && (
+                <Button size="lg" variant="outline" asChild>
+                  <a href={app.appStoreUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="h-5 w-5 mr-2" />
+                    <Trans>Get it free on the App Store</Trans>
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
         </section>
       )}
