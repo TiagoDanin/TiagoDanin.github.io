@@ -9,7 +9,7 @@
   { "code": "0008", "name": "CAM Covers", "slug": "cam-covers", "androidPackage": "com.tiagodanin.camcovers.cam_covers" },
   { "code": "0009", "name": "Ciclogravura", "slug": "ciclogravura", "androidPackage": "com.tiagodanin.ciclogravura", "appleId": "6852883222" },
   { "code": "0010", "name": "Deadline", "slug": "deadline", "androidPackage": "com.tiagodanin.deadline" },
-  { "code": "0011", "name": "FlyControl", "slug": "flycontrol", "androidPackage": "com.tiagodanin.fly_control", "appleId": "6852861650" },
+  { "code": "0011", "name": "FlyTower", "slug": "flycontrol", "androidPackage": "com.tiagodanin.fly_control", "appleId": "6852861650" },
   { "code": "0012", "name": "Mini Cenários", "slug": "mini-cenarios", "androidPackage": "com.tiagodanin.mini_scene", "appleId": "6852883182" },
   { "code": "0013", "name": "The Slime Dungeon", "slug": "the-slime-dungeon", "androidPackage": "com.tiagodanin.games.the_slime_dungeon" },
   { "code": "0014", "name": "Tinta Maluca", "slug": "paint-plumber", "androidPackage": "com.tiagodanin.paint_plumber", "appleId": "6852883572" },

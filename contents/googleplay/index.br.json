@@ -652,11 +652,11 @@
 		"appStoreUrl": "https://apps.apple.com/app/id6852954001?pt=130089374&ct=site&mt=8"
 	},
 	{
-		"name": "FlyControl",
+		"name": "FlyTower",
 		"slug": "flycontrol",
 		"tagline": "Seus apps do Fly.io no bolso.",
 		"description": "Cliente não oficial do Fly.io para ver apps e máquinas, ler logs ao vivo, acompanhar CPU e memória e reiniciar uma máquina pelo celular.",
-		"storeDescription": "O FlyControl é um cliente não oficial do Fly.io para Android e iPhone. Ele mostra se seus apps e máquinas estão rodando e deixa você agir pelo celular: ligar, desligar ou reiniciar uma máquina, acompanhar os logs e ver os gráficos de CPU, memória, rede e disco. O login é com um token de organização do Fly.io, que fica no armazenamento criptografado do aparelho e só é enviado para a API do Fly.io. Não é afiliado ao Fly.io.",
+		"storeDescription": "O FlyTower é um cliente não oficial do Fly.io para Android e iPhone. Ele mostra se seus apps e máquinas estão rodando e deixa você agir pelo celular: ligar, desligar, suspender ou reiniciar uma máquina, buscar nos logs e ver os gráficos de CPU, memória, rede e disco. Ele também pode conferir suas máquinas em segundo plano e avisar quando uma cai. O login é na página do próprio Fly.io ou com um token, que fica no armazenamento criptografado do aparelho e só é enviado para o Fly.io. Não é afiliado ao Fly.io.",
 		"category": "Ferramentas",
 		"icon": "🎈",
 		"accentColor": "#7C3AED",
@@ -669,7 +669,7 @@
 			{
 				"icon": "⚡",
 				"title": "Aja pelo celular",
-				"description": "Ligue, desligue ou reinicie uma máquina. Destruir uma pede confirmação antes."
+				"description": "Ligue, desligue, suspenda ou reinicie uma máquina. Destruir uma pede confirmação antes."
 			},
 			{
 				"icon": "📜",

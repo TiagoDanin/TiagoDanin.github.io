@@ -657,11 +657,11 @@
 		"appStoreUrl": "https://apps.apple.com/app/id6852954001?pt=130089374&ct=site&mt=8"
 	},
 	{
-		"name": "FlyControl",
+		"name": "FlyTower",
 		"slug": "flycontrol",
 		"tagline": "Your Fly.io apps, in your pocket.",
 		"description": "Unofficial Fly.io client to check apps and machines, read live logs, follow CPU and memory, and restart a machine from your phone.",
-		"storeDescription": "FlyControl is an unofficial Fly.io client for Android and iPhone. It shows whether your apps and machines are running and lets you act on them from your phone: start, stop or restart a machine, follow its logs and read its CPU, memory, network and disk charts. It signs in with a Fly.io organization token that stays in encrypted storage on the device and is sent only to the Fly.io API. Not affiliated with Fly.io.",
+		"storeDescription": "FlyTower is an unofficial Fly.io client for Android and iPhone. It shows whether your apps and machines are running and lets you act on them from your phone: start, stop, suspend or restart a machine, search its logs and read its CPU, memory, network and disk charts. It can check your machines in the background and notify you when one goes down. You sign in on Fly.io's own page or with an API token, which stays in encrypted storage on the device and is sent only to Fly.io. Not affiliated with Fly.io.",
 		"category": "Tools",
 		"icon": "🎈",
 		"accentColor": "#7C3AED",
@@ -674,7 +674,7 @@
 			{
 				"icon": "⚡",
 				"title": "Act from your phone",
-				"description": "Start, stop or restart a machine. Destroying one asks for confirmation first."
+				"description": "Start, stop, suspend or restart a machine. Destroying one asks for confirmation first."
 			},
 			{
 				"icon": "📜",

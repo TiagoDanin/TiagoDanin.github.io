@@ -41,7 +41,7 @@ export const StoreIcon: Story = {
 /** The list card size on `/apps`. */
 export const Small: Story = {
   args: {
-    name: 'FlyControl',
+    name: 'FlyTower',
     image: '/images/apps/flycontrol/icon.webp',
     emoji: '🎈',
     accentColor: '#7C3AED',

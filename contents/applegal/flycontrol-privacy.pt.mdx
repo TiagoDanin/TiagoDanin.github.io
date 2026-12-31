@@ -2,36 +2,46 @@
 title: "Política de privacidade"
 slug: "flycontrol-privacy"
 app: "flycontrol"
-appName: "FlyControl"
+appName: "FlyTower"
 kind: "privacy"
-updatedAt: "2026-10-17"
+updatedAt: "2026-12-31"
 lang: "pt"
-description: "O FlyControl não tem conta nem servidor. Seu token do Fly.io fica criptografado no celular e vai só para a API do Fly.io. Estatísticas de uso anônimas e relatórios de falha vão para o Firebase. Sem anúncio."
+description: "O FlyTower não tem conta nem servidor. Seu token do Fly.io fica criptografado no celular e vai só para a API do Fly.io. Estatísticas de uso anônimas e relatórios de falha vão para o Firebase. Sem anúncio."
 ---
 
-O FlyControl é um cliente não oficial do Fly.io. Ele não tem conta própria nem servidor. A única coisa que guarda é o token do Fly.io que você informa, e esse token vai do seu celular direto para o Fly.io, e para nenhum outro lugar. Fora isso, o app envia um conjunto de estatísticas de uso anônimas e, quando algo quebra, um relatório de falha.
+O FlyTower é um cliente não oficial do Fly.io. Ele não tem conta própria nem servidor. Ele guarda no celular o acesso ao Fly.io que você dá e algumas configurações, e esse acesso vai do seu celular direto para o Fly.io, e para nenhum outro lugar. Fora isso, o app envia um conjunto de estatísticas de uso anônimas e, quando algo quebra, um relatório de falha.
 
-Eu, Tiago Danin, sou o desenvolvedor e o controlador desses dados, nos termos da LGPD (Lei 13.709/2018). Se você está na União Europeia, o GDPR te dá os mesmos direitos e eu respondo do mesmo jeito. Escreva para TiagoDanin@outlook.com sobre qualquer coisa disso. O FlyControl não é afiliado, endossado nem mantido pelo Fly.io.
+Eu, Tiago Danin, sou o desenvolvedor e o controlador desses dados, nos termos da LGPD (Lei 13.709/2018). Se você está na União Europeia, o GDPR te dá os mesmos direitos e eu respondo do mesmo jeito. Escreva para TiagoDanin@outlook.com sobre qualquer coisa disso. O FlyTower não é afiliado, endossado nem mantido pelo Fly.io.
 
 ### O que você informa ao app
 
 #### Seu token do Fly.io
 
-Para conectar, você cola um token do Fly.io, normalmente um token de organização gerado com `fly tokens create org`, ou a saída de `fly auth token`. Antes de salvar, o app confere com o Fly.io se o token funciona e lista as organizações dele.
+Há duas formas de conectar. Você pode entrar pela página do próprio Fly.io, que o app abre no navegador: lá você aprova o acesso e traz de volta o código que o Fly.io mostra, e o app nunca vê sua senha do Fly.io. Ou pode colar um token do Fly.io, normalmente um token de organização gerado com `fly tokens create org`, ou a saída de `fly auth token`. Antes de salvar, o app confere com o Fly.io se o token funciona e lista as organizações dele.
 
 O token fica no armazenamento criptografado do celular, o Android Keystore ou o Keychain do iOS, junto com o nome que você dá à conta e os identificadores e nomes das organizações. No iOS ele fica restrito a este aparelho e não é restaurado em outro. Dá para conectar mais de uma conta; cada uma é guardada do mesmo jeito.
 
-O token é enviado só para a API do Fly.io, em api.machines.dev e api.fly.io, no cabeçalho de autorização de cada requisição. Eu nunca o recebo.
+O token é enviado só para o Fly.io, em api.machines.dev e api.fly.io. O acesso feito pelo navegador vale poucos minutos por vez, então o app também o renova com o Fly.io, em api.fly.io e auth.fly.io. Eu nunca o recebo.
 
 ### O que o app carrega do Fly.io
 
-Com o seu token, o app pede ao Fly.io seus apps, máquinas, regiões, logs, métricas e histórico de deploys. O histórico de deploys inclui o e-mail de quem fez cada release, mostrado nos detalhes do deploy. Tudo isso fica na memória enquanto o app está aberto e não é gravado no aparelho. Quando você inicia, para, reinicia ou destrói uma máquina, o comando vai para o Fly.io do mesmo jeito.
+Com o seu token, o app pede ao Fly.io seus apps, máquinas e os processos delas, regiões, logs, métricas, volumes, certificados, bancos de dados e histórico de deploys. O histórico de deploys inclui o e-mail de quem fez cada release, mostrado nos detalhes do deploy. O custo estimado é calculado no seu celular a partir desses números. Tudo isso fica na memória enquanto o app está aberto e não é gravado no aparelho, menos o que as checagens em segundo plano precisam, descrito abaixo. Quando você inicia, para, suspende, reinicia ou destrói uma máquina, o comando vai para o Fly.io do mesmo jeito.
+
+O app também lê a página pública de status do Fly.io, em status.flyio.net, para mostrar incidentes abertos. Essa requisição não leva o seu token.
 
 O Fly.io trata essas requisições sob a [política de privacidade](https://fly.io/legal/privacy-policy) dele.
 
+### Notificações e checagens em segundo plano
+
+As notificações ficam desligadas até você ligar. Ligadas, o seu próprio celular confere o Fly.io de tempos em tempos, com o seu token e com o app fechado, e cria a notificação no aparelho. Não há servidor meu nem serviço de push no meio. Para saber o que é novidade, o app guarda no celular o que a última checagem encontrou, inclusive nomes de apps e IDs de máquinas. Desligar as notificações encerra as checagens.
+
+### Bloqueio do app
+
+Se você liga o bloqueio, quem confere seu rosto, sua digital ou a senha da tela é o próprio sistema do celular, que só diz ao app se deu certo. O app nunca recebe nem guarda dados biométricos.
+
 ### O que mais fica no seu celular
 
-O app salva sua preferência de aparência (claro, escuro ou do sistema), a organização selecionada e se você está no modo de demonstração. Ele só lê a área de transferência quando você toca em Colar na tela de conexão, e só escreve nela quando você copia uma linha de log ou um valor.
+O app salva sua preferência de aparência (claro, escuro ou do sistema), a organização selecionada, os apps e as máquinas que você fixou, o valor do seu alerta de gasto, suas escolhas de notificação e de bloqueio e se você está no modo de demonstração. Ele só lê a área de transferência quando você toca em Colar na tela de conexão, e só escreve nela quando você copia uma linha de log ou um valor.
 
 Ele também guarda alguns números para ele mesmo: quantas vezes você abriu o app, em qual abertura ele pediu avaliação pela última vez e os dias da sua primeira e da sua última abertura. Eles não saem do celular do jeito que estão; as estatísticas abaixo só levam faixas feitas a partir deles, como "2 a 7 dias desde a última abertura", e o mês da primeira abertura.
 
@@ -41,7 +51,9 @@ Na 3ª, na 5ª e na 10ª vez que você abre o app com uma conta conectada, ele p
 
 O Google Analytics para Firebase registra como o app é usado: conectar (e por que uma conexão falhou), entrar no modo demonstração, trocar, remover ou desconectar contas, mudar de organização, as telas que você abre, quantos apps ou máquinas uma lista tem (em faixas como "2 a 5"), abrir um app ou uma máquina, os comandos de máquina que você executa e se deram certo, o período de métricas que você escolhe, abrir os logs e filtrá-los por nível, puxar para atualizar, o tipo de erro que uma tela mostra e a configuração de aparência. Ele também registra se você está no modo demonstração.
 
-Na tela de conexão, ele registra se você usou o botão Colar e se a área de transferência tinha texto, o tipo de token colado (lido pelo prefixo, como um token de organização), quantas tentativas a conexão levou, mais ou menos quanto tempo você ficou na tela e se você abriu a ajuda do token ou saiu de adicionar conta sem terminar. Ele também registra a primeira busca em Apps ou Máquinas e se ela não achou nada (nunca o que você digitou), os estados de máquina que você filtra, abrir máquinas a partir de uma região, abrir um deploy (com o status dele), cancelar um comando de máquina, uma máquina que ligou ou desligou fora do app, um fluxo de logs que começa, uma linha de log que você copia (só o nível dela), métricas que não carregam, quanto tempo o Fly.io levou para responder em faixas, cada abertura com os dias desde a última e desde a primeira em faixas, e quando um cartão de avaliação foi pedido. Cada estatística leva junto se é o modo demonstração, a configuração de aparência, faixas de quantas contas, organizações, apps e máquinas você tem e o mês da sua primeira abertura. Ele nunca registra seu token, nomes ou IDs das suas organizações, apps ou máquinas, linhas de log, valores de métricas nem nada que venha do Fly.io.
+Ele registra de que forma você entrou, se o bloqueio do app, as notificações e o alerta de gasto foram ligados ou desligados (nunca o valor), que um app ou uma máquina foi fixado (nunca qual) e que linhas antigas de log foram carregadas.
+
+Na tela de conexão, ele registra se você usou o botão Colar e se a área de transferência tinha texto, o tipo de token colado (lido pelo prefixo, como um token de organização), quantas tentativas a conexão levou, mais ou menos quanto tempo você ficou na tela e se você abriu a ajuda do token ou saiu de adicionar conta sem terminar. Ele também registra a primeira busca em Apps, Máquinas ou Logs e se ela não achou nada (nunca o que você digitou), os estados de máquina que você filtra, abrir máquinas a partir de uma região, abrir um deploy (com o status dele), cancelar um comando de máquina, uma máquina que ligou ou desligou fora do app, um fluxo de logs que começa, uma linha de log que você copia (só o nível dela), métricas que não carregam, quanto tempo o Fly.io levou para responder em faixas, cada abertura com os dias desde a última e desde a primeira em faixas, e quando um cartão de avaliação foi pedido. Cada estatística leva junto se é o modo demonstração, a configuração de aparência, faixas de quantas contas, organizações, apps e máquinas você tem e o mês da sua primeira abertura. Ele nunca registra seu token, nomes ou IDs das suas organizações, apps ou máquinas, linhas de log, valores de métricas nem nada que venha do Fly.io.
 
 Quando o app trava, o Firebase Crashlytics envia um relatório de falha: o rastro técnico do erro, o modelo do aparelho, o sistema operacional, a versão do app e um ID que o Crashlytics cria para esta instalação. Um pedido de avaliação que falha também é relatado assim. O relatório não leva ID de usuário nem nada que venha do Fly.io. As versões de desenvolvimento do app não enviam nenhum.
 
@@ -49,7 +61,7 @@ Como qualquer app que usa o SDK, ele também registra eventos automáticos, como
 
 O Google opera o Firebase e trata esses dados em meu nome, em servidores que podem estar fora do Brasil, inclusive nos Estados Unidos. Os termos deles: [privacidade do Firebase](https://firebase.google.com/support/privacy) e [Política de Privacidade do Google](https://policies.google.com/privacy?hl=pt-BR). As estatísticas e os relatórios de falha são mantidos pelo prazo de retenção configurado no Firebase, depois do qual o Google os apaga.
 
-Não tem anúncio nem notificação. Não vendo, não alugo e não compartilho dados com ninguém.
+Não tem anúncio. Não vendo, não alugo e não compartilho dados com ninguém.
 
 ### Para que é usado
 
@@ -67,7 +79,7 @@ As requisições ao Fly.io são criptografadas no caminho, e o token fica no arm
 
 ### Crianças
 
-O FlyControl é feito para adultos que mantêm infraestrutura no Fly.io. Não é direcionado a crianças, e não coleto de propósito dados de menores de 18 anos.
+O FlyTower é feito para adultos que mantêm infraestrutura no Fly.io. Não é direcionado a crianças, e não coleto de propósito dados de menores de 18 anos.
 
 ### Mudanças
 
