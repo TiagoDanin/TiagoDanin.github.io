@@ -4,7 +4,7 @@ slug: "direcao-facil-privacy"
 app: "direcao-facil"
 appName: "Direção Fácil"
 kind: "privacy"
-updatedAt: "2026-12-28"
+updatedAt: "2027-01-02"
 lang: "en"
 description: "Direção Fácil keeps your study progress in your account, shows optional rewarded ads and sells Premium through your phone's store, as a one-time purchase or a subscription. What it stores and how to delete it."
 ---
@@ -19,13 +19,15 @@ I, Tiago Danin, am the developer and the controller of this data under the LGPD 
 
 Before you sign in, the app asks which state you will take the exam in, when it is, how many minutes a day you can study and which subject worries you most, and offers the first lesson. The answers and that lesson's result stay on the phone. When you sign in, the study plan, XP and mistakes move to your profile. The option you pick in each question also goes into the usage statistics below, as its position in the list.
 
+From the version after 1.10.0 the questions are different: your first name (which stays on the phone), where you heard of the app, when the exam is, whether you have failed it before, what worries you most and how many minutes a day. Instead of the first lesson there is a 10-question diagnostic. The answers, including where you came from and what you got right in the diagnostic, go into the usage statistics (in Analytics and Superwall), and the mistakes move to your review when you sign in.
+
 #### Your account
 
 Studying requires signing in: with Google on Android, with Apple on iPhone, or with an email and password on both. The account holds your email, the name you type when registering and, with Google, your profile photo. With Apple, it holds the name and email you decide to share. If you choose to hide your email, Apple passes a forwarding address instead of yours.
 
 #### Your progress
 
-Your profile stores your XP and level, your streak and the days you studied, achievements, completed modules, lessons and trails, daily quests, weekly XP, perfect quizzes, the questions you got wrong and whether the study reminder is on.
+Your profile stores your XP and level, your streak and the days you studied, achievements, completed modules, lessons and trails, daily quests, weekly XP, perfect quizzes, the questions you got wrong and whether the study reminder is on. From the version after 1.10.0, also how many mock exams you handed in (so the free one does not come back after reinstalling) and which topic is the free one in your plan.
 
 ### What the app collects on its own
 
@@ -59,11 +61,15 @@ Premium is either a one-time purchase or a monthly subscription, with a 7-day fr
 
 #### Rating request
 
-On the 3rd, 5th and 10th time you open the app, or after a lesson with no mistakes or a passed mock exam, it may ask the store (Google Play or the App Store) to show its rating card. The store decides whether the card appears. Your stars and any review go to the store under its own terms, and the app never learns whether you rated it or what you wrote.
+Up to version 1.10.0: on the 3rd, 5th and 10th time you open the app, or after a lesson with no mistakes or a passed mock exam, it may ask the store (Google Play or the App Store) to show its rating card.
+
+In later versions: after a few lessons with a good score, the app on Android may ask how many stars you give it. The 1 to 5 rating goes into the usage statistics. With 1 to 3 it offers to write me an email, which is only sent if you choose to. With 4 or 5 it may later ask the store for its rating card. On iPhone it asks for the card directly, without the question.
+
+In every case the store decides whether the card appears. Your stars and any review there go to the store under its own terms, and the app never learns whether you rated it in the store or what you wrote.
 
 ### What stays on your phone
 
-Your cached name, email and profile photo address, your sound and vibration preferences, whether you bought Premium or have an active subscription, your lives and their timers, the last day quests were generated, your onboarding answers and whether it is done, the exam state and day, the reminder hour, the scores of your latest mock exams, how many free mock exams you used, how many times you have opened the app (for the rating request and to decide when to offer the subscription) and the random installation ID used by Superwall. Uninstalling the app removes them.
+Your cached name, email and profile photo address, your sound and vibration preferences, whether you bought Premium or have an active subscription, your lives and their timers, the last day quests were generated, your onboarding answers and whether it is done, the exam state and day, the reminder hour, the scores of your latest mock exams, how many free mock exams you used, how many times you have opened the app (for the rating request and to decide when to offer the subscription) and the random installation ID used by Superwall. From the version after 1.10.0, also the first name you gave, the diagnostic answers, when each Premium offer was shown and what you answered to the stars. Uninstalling the app removes them.
 
 ### Who else receives it
 
